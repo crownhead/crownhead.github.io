@@ -4,11 +4,12 @@
 .pane-rain-far{opacity:.4;animation-duration:2.05s;animation-delay:-.71s}
 @keyframes pane-fall{from{transform:translate(0,0)}to{transform:translate(-48px,48px)}}
 .street-neon{opacity:.83;animation:street-sign 5.8s steps(1,end) infinite}
-.street-neon-alt{animation-duration:7.2s;animation-delay:-2.8s}
+.street-neon-alt{animation:street-tube 11.6s steps(1,end) infinite;animation-delay:-3.4s}
+@keyframes street-tube{0%,31%,57%,84%{opacity:.86}33%,37%{opacity:.16}35%{opacity:.72}59%,63%{opacity:.22}61%{opacity:.10}86%,88%{opacity:.34}}
 @keyframes street-sign{0%,49%,72%{opacity:.88}40%,67%{opacity:.30}44%{opacity:.14}56%{opacity:.61}}
-.drink-bubble{opacity:0;animation:drink-rise 3.3s ease-out infinite}
-.drink-bubble-late{animation-delay:-1.1s;animation-duration:3.8s}.drink-bubble-last{animation-delay:-2.2s;animation-duration:4.4s}
-@keyframes drink-rise{0%,30%{opacity:0;transform:translateY(0)}42%{opacity:.76}75%,100%{opacity:0;transform:translateY(-12px)}}
+.drink-bubble{opacity:0;animation:drink-rise 5.2s ease-out infinite}
+.drink-bubble-late{animation-delay:-2.3s;animation-duration:6.4s}.drink-bubble-last{animation-delay:-4.7s;animation-duration:7.6s}
+@keyframes drink-rise{0%,48%{opacity:0;transform:translateY(0)}58%{opacity:.68}82%,100%{opacity:0;transform:translateY(-12px)}}
 .drink-ripple{opacity:.52;animation:drink-glint 4.1s ease-in-out infinite}
 @keyframes drink-glint{0%,100%{opacity:.36;transform:translateX(-1px)}50%{opacity:.80;transform:translateX(2px)}}
 .hero .intro,.hero .sign{z-index:1}.hero .sign{color:var(--accent);border-color:var(--accent);box-shadow:0 0 12px #ff9cce65,inset 0 0 8px #ff9cce33}.wordmark span+span{text-shadow:0 0 14px #ff9cce8b}
@@ -16,4 +17,5 @@
 .prologue{margin-bottom:14px}.prologue .inside{padding:clamp(16px,3vw,28px)}.prologue h2{margin:0}.prologue-copy{max-width:68ch;font-size:.98rem;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.prologue-copy:empty{display:none}.prologue .privacy-note{font-size:.85rem;color:var(--muted)}.prologue details{margin-top:.65rem}.prologue summary{cursor:pointer;color:var(--mint);width:fit-content}.prologue textarea{display:block;width:100%;min-height:9rem;margin:10px 0;padding:10px;border:1px solid var(--line);background:var(--bg);resize:vertical}.prologue [role=status]{font-size:.8rem;color:var(--mint)}
 @media(max-width:680px){.scene-live{inset:0 auto 0 50%;width:auto;height:100%;aspect-ratio:480/128;transform:translateX(-54%)}}
 @media(max-width:360px){.scene-live{transform:translateX(-58%)}}
-@media(prefers-reduced-motion:reduce){.pane-rain,.street-neon,.drink-bubble,.drink-ripple{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.pane-rain,.street-neon,.street-neon-alt,.drink-bubble,.drink-ripple{animation:none!important}}
+.prologue-group+.prologue-group{margin-top:1.15em;padding-top:.9em;border-top:1px solid var(--line)}.prologue-date{margin:0 0 .45em;font:400 .76rem/1.4 var(--mono);letter-spacing:.12em;color:var(--lamp)}.prologue-para{margin:0 0 .75em;white-space:pre-wrap;overflow-wrap:anywhere}.prologue-para:last-child{margin-bottom:0}.prologue-copy .prologue-para:first-of-type::first-letter{float:left;font-family:var(--mono);font-size:2.25em;line-height:.92;padding:3px 8px 0 0;color:var(--accent);font-weight:700}

@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>CROWNHEAD AFTER HOURS</title>
 <meta name="description" content="The last light is mine.">
-<link rel="stylesheet" href="night.css?v=crownhead">
-<link rel="stylesheet" href="afterhours.css?v=outdoor2">
+<link rel="stylesheet" href="night.css?v=crownhead4">
+<link rel="stylesheet" href="afterhours.css?v=outdoor3">
 </head>
-<body><main class="shell">
+<body><a class="skip-link" href="#writing-panel">跳到写作台</a><main class="shell">
 <div class="topline"><span>CROWNHEAD / AFTER HOURS</span><div class="row"><b>■ 夜班营业</b><button id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停背景动效">暂停动效</button></div></div><header class="hero">
 <svg class="scene scene-live" viewBox="0 0 480 128" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
   <defs>
@@ -31,60 +31,294 @@
 <section class="panel prologue" aria-labelledby="prologue-title">
   <h2 class="panel-cap" id="prologue-title"><span lang="en">PROLOGUE</span><span>00 / PRIVATE LOG</span></h2>
   <div class="inside"><div class="prologue-copy" id="prologue-copy"></div><p class="privacy-note" id="prologue-empty">这里只显示当前浏览器里保存的序章。</p>
-  <details><summary>编辑或导入序章</summary><label class="privacy-note" for="prologue-input">私用序章 · 不会上传，也未加密</label><textarea id="prologue-input" maxlength="12000" spellcheck="false"></textarea><div class="row"><button id="prologue-save" type="button">保存到此浏览器</button><button id="prologue-import" type="button">导入 TXT</button><button id="prologue-export" type="button">下载序章</button></div><input id="prologue-file" type="file" accept=".txt,text/plain" hidden><p id="prologue-status" role="status"></p></details></div>
+  <details><summary>编辑或导入序章</summary><label class="privacy-note" for="prologue-input">私用序章 · 不会上传，也未加密</label><textarea id="prologue-input" maxlength="12000" spellcheck="false"></textarea><div class="row"><button id="prologue-save" type="button">保存到此浏览器</button><button id="prologue-import" type="button">导入 TXT</button><button id="prologue-export" type="button">下载序章</button></div><input id="prologue-file" type="file" accept=".txt,text/plain" hidden><p id="prologue-status" role="status" aria-live="polite" aria-atomic="true"></p></details></div>
 </section>
 <div class="grid">
-<aside class="panel" aria-labelledby="archive-cap"><h2 class="panel-cap" id="archive-cap">手记柜 <span>01 / LOG</span></h2><div class="inside"><button id="new" class="primary">＋ 写一篇</button><input id="search" class="search" type="search" placeholder="搜标题或正文" aria-label="搜标题或正文"><div class="row tabs" role="group" aria-label="手记分类"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="draft" aria-pressed="false">随手写</button><button data-filter="kept" aria-pressed="false">慢慢整理</button></div><p id="none" class="muted" hidden></p><ul id="list" class="list"></ul></div></aside>
-<section class="panel writing" aria-labelledby="counter-cap"><h2 class="panel-cap" id="counter-cap">吧台 <span>02 / COUNTER</span></h2><div class="inside"><div id="editor"><div class="row top"><small id="kind">随手写</small><small id="count">0 字符</small></div><input class="title" id="title" aria-label="标题" placeholder="标题可以晚点取" maxlength="180" autocomplete="off"><textarea class="body" id="body" aria-label="正文" placeholder="从这一刻想写的那一句开始。"></textarea><div class="row foot"><button id="move">移到慢慢整理</button><div class="row"><button id="markdown">下载此篇</button><button id="remove">移到废纸篓</button></div></div></div><div id="blank" class="empty" hidden><i class="pixel" aria-hidden="true"></i><strong>今晚的座位还空着。</strong><p>想写的时候，再点「写一篇」。</p></div><p id="status" role="status"></p></div></section>
+<aside class="panel" aria-labelledby="archive-cap"><h2 class="panel-cap" id="archive-cap">手记柜 <span>01 / LOG</span></h2><div class="inside"><button id="new" type="button" class="primary">＋ 写一篇</button><input id="search" class="search" type="search" placeholder="搜标题或正文" aria-label="搜标题或正文"><div class="row tabs" role="group" aria-label="手记分类"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="draft" aria-pressed="false">随手写</button><button type="button" data-filter="kept" aria-pressed="false">慢慢整理</button></div><div class="row ranges" role="group" aria-label="按时间筛选"><button type="button" data-range="all" aria-pressed="true">全部时间</button><button type="button" data-range="7d" aria-pressed="false">近 7 天</button><button type="button" data-range="30d" aria-pressed="false">近 30 天</button><button type="button" data-range="year" aria-pressed="false">今年</button></div><p id="filter-meta" class="filter-meta" aria-live="polite"></p><p id="none" class="muted" hidden></p><ul id="list" class="list" aria-label="手记列表"></ul></div></aside>
+<section class="panel writing" id="writing-panel" aria-labelledby="counter-cap"><h2 class="panel-cap" id="counter-cap">吧台 <span>02 / COUNTER</span></h2><div class="inside"><div id="editor"><div class="row top"><small id="kind">随手写</small><small id="count">0 字符</small></div><input class="title" id="title" aria-label="标题" placeholder="标题可以晚点取" maxlength="180" autocomplete="off"><textarea class="body" id="body" aria-label="正文" placeholder="从这一刻想写的那一句开始。"></textarea><div class="row foot"><button id="move" type="button">移到慢慢整理</button><div class="row"><button id="markdown" type="button">下载此篇</button><button id="remove" type="button">移到废纸篓</button></div></div></div><div id="blank" class="empty" hidden><i class="pixel" aria-hidden="true"></i><strong>今晚的座位还空着。</strong><p>想写的时候，再点「写一篇」。</p></div><div class="row top status-bar"><p id="status" role="status" aria-live="polite" aria-atomic="true"></p><small id="backup-info" aria-live="polite"></small></div></div></section>
 </div>
-<details class="utility"><summary>本机存储、备份与废纸篓</summary><p class="muted">手记只保存在当前浏览器，不上传、不跨设备同步，也未加密。清除浏览数据可能丢失，请定期下载备份。备份包含废纸篓和原文，请妥善存放。</p><div class="row"><button id="export">下载全部备份</button><button id="import">导入备份</button><input id="file" type="file" accept=".json,application/json" hidden><button id="trash" aria-pressed="false">看废纸篓</button></div></details>
+<details class="utility"><summary>本机存储、备份与废纸篓</summary><p class="muted">手记只保存在当前浏览器，不上传、不跨设备同步，也未加密。清除浏览数据可能丢失，请定期下载备份。备份包含废纸篓和原文，请妥善存放。</p><div class="row"><button id="export" type="button">下载全部备份</button><button id="copy-all-md" type="button">复制全部为 Markdown</button><button id="export-md-one" type="button">导出合并 Markdown</button><button id="export-md-zip" type="button">导出 Markdown 压缩包</button><button id="import" type="button">导入备份</button><input id="file" type="file" accept=".json,application/json" hidden><button id="trash" type="button" aria-pressed="false">看废纸篓</button><button id="storage-toggle" type="button">切回 localStorage</button></div><p id="storage-mode" class="storage-meta" aria-live="polite"></p><div id="import-preview" class="import-preview" hidden><p id="import-summary"></p><ul id="import-samples"></ul><div class="row"><button id="import-confirm" type="button" class="primary">仅导入新增（冲突不覆盖）</button><button id="import-merge-newer" type="button" hidden>导入新增并覆盖较旧冲突</button><button id="import-cancel" type="button">取消</button></div></div></details>
 </main>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), key='liubai.journal.v1', groups=['draft','kept','trash'];
-let notes=[], active=null, filter='all', storageIssue='';
+const $=id=>document.getElementById(id), key='liubai.journal.v1', prologueKey='crownhead.prologue.v1', motionKey='crownhead.motion.off', backupKey='crownhead.backup.meta.v1', modeKey='crownhead.storage.mode', dbName='crownhead.afterhours.db', dbStore='kv', groups=['draft','kept','trash'], remindEvery=10;
+let notes=[], active=null, filter='all', range='all', storageIssue='', backupMeta={lastBackupAt:0,edits:0}, lastTypeId=null, lastTypeAt=0, pendingImport=null, idb=null, useIDB=true, prologueValue='';
+
 function valid(data){return data && data.version===1 && Array.isArray(data.notes) && data.notes.every(n=>n&&typeof n.id==='string'&&n.id&&typeof n.title==='string'&&typeof n.body==='string'&&groups.includes(n.group)&&Number.isFinite(n.time)&&['draft','kept',undefined].includes(n.prior)) && new Set(data.notes.map(n=>n.id)).size===data.notes.length;}
-try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(!valid(data))throw Error('bad data');notes=data.notes;}}catch{storageIssue='无法读取旧手记；为免覆盖旧数据，本次只在内存里写。离开前请下载备份。';}
+function validMeta(m){return m&&Number.isFinite(m.lastBackupAt)&&m.lastBackupAt>=0&&Number.isFinite(m.edits)&&m.edits>=0;}
+function fmtTime(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function lsGet(k){try{return localStorage.getItem(k);}catch{return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch{return false;}}
+
+// Initial synchronous load from localStorage (guarantees instant render & zero-breaking fallback)
+try{const raw=lsGet(key);if(raw){const data=JSON.parse(raw);if(!valid(data))throw Error('bad data');notes=data.notes;}}catch{storageIssue='无法读取旧手记；为免覆盖旧数据，本次只在内存里写。离开前请下载备份。';}
+try{const raw=lsGet(backupKey);if(raw){const m=JSON.parse(raw);if(validMeta(m))backupMeta={lastBackupAt:m.lastBackupAt,edits:Math.floor(m.edits)};}}catch{}
+if(lsGet(modeKey)==='ls')useIDB=false;
+
+// IndexedDB wrapper with one-time migration from localStorage & rollback shadow
+function idbOpen(){
+ if(!globalThis.indexedDB)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  try{
+   const req=indexedDB.open(dbName,1);
+   req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(dbStore))db.createObjectStore(dbStore);};
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=()=>resolve(null);
+  }catch{resolve(null);}
+ });
+}
+function idbGet(k){
+ if(!idb)return Promise.resolve(undefined);
+ return new Promise(resolve=>{try{const tx=idb.transaction(dbStore,'readonly');const req=tx.objectStore(dbStore).get(k);req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(undefined);}catch{resolve(undefined);}});
+}
+function idbPut(k,v){
+ if(!idb)return Promise.resolve(false);
+ return new Promise(resolve=>{try{const tx=idb.transaction(dbStore,'readwrite');tx.objectStore(dbStore).put(v,k);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);}catch{resolve(false);}});
+}
+function paintStorageMode(){
+ const activeIDB=!!(useIDB&&idb);
+ $('storage-mode').textContent=activeIDB?'存储引擎：IndexedDB（保留 localStorage 回滚副本）':useIDB?'存储引擎：localStorage（IndexedDB 不可用，已自动回退）':'存储引擎：localStorage（已手动切回，随时可切回 IndexedDB）';
+ $('storage-toggle').textContent=activeIDB?'切回 localStorage':'切回 IndexedDB';
+ $('storage-toggle').disabled=!idb;
+}
+
 function status(s){$('status').textContent=storageIssue||s;}
-function save(){if(storageIssue){status('');return;}try{localStorage.setItem(key,JSON.stringify({version:1,notes}));status('已保存在当前浏览器');}catch{status('未能写入浏览器存储，离开前请下载备份。');}}
+function saveBackupMeta(){lsSet(backupKey,JSON.stringify(backupMeta));if(useIDB&&idb)idbPut('backupMeta',backupMeta);}
+function paintBackupInfo(){
+ const el=$('backup-info'),due=backupMeta.edits>=remindEvery;
+ el.textContent='上次备份：'+(backupMeta.lastBackupAt?fmtTime(backupMeta.lastBackupAt):'尚未备份')+(due?'（已改 '+backupMeta.edits+' 次，建议备份）':'');
+ el.dataset.due=due?'true':'false';
+}
+function noteEdit(mode){
+ const now=Date.now();
+ if(mode==='type'){if(lastTypeId===active&&now-lastTypeAt<15000)return;lastTypeId=active;lastTypeAt=now;}
+ backupMeta.edits+=1;saveBackupMeta();paintBackupInfo();
+}
+function save(mode='action'){
+ if(storageIssue){status('');return false;}
+ const payload={version:1,notes};
+ const lsOk=lsSet(key,JSON.stringify(payload));
+ if(useIDB&&idb){
+  idbPut('journal',payload).then(ok=>{if(!ok&&!lsOk)status('未能写入浏览器存储，离开前请下载备份。');});
+  noteEdit(mode);
+  status(backupMeta.edits>=remindEvery?'已保存在当前浏览器 · 已有 '+backupMeta.edits+' 次未备份改动，建议下载备份。':'已保存在当前浏览器');
+  return true;
+ }
+ if(!lsOk){status('未能写入浏览器存储，离开前请下载备份。');return false;}
+ noteEdit(mode);
+ status(backupMeta.edits>=remindEvery?'已保存在当前浏览器 · 已有 '+backupMeta.edits+' 次未备份改动，建议下载备份。':'已保存在当前浏览器');
+ return true;
+}
+
 const current=()=>notes.find(n=>n.id===active);
 const name=n=>n.title.trim()||'未命名手记';
 const groupName=g=>({draft:'随手写',kept:'慢慢整理',trash:'废纸篓'})[g];
 const sorted=()=>[...notes].sort((a,b)=>b.time-a.time);
+function inRange(ts){
+ if(range==='all')return true;
+ const now=Date.now();
+ if(range==='7d')return ts>=now-7*86400000;
+ if(range==='30d')return ts>=now-30*86400000;
+ if(range==='year'){const y=new Date(now).getFullYear();return new Date(ts).getFullYear()===y;}
+ return true;
+}
 function list(){
- const q=$('search').value.trim().toLowerCase(), rows=sorted().filter(n=>(filter==='all'?n.group!=='trash':n.group===filter)&&(!q||(n.title+'\n'+n.body).toLowerCase().includes(q)));
- $('list').replaceChildren();$('none').hidden=!!rows.length;$('none').textContent=q?'没有找到这段文字。':'这里还没有手记。';
- for(const n of rows){const li=document.createElement('li'), b=document.createElement('button'), label=document.createElement('small');b.type='button';b.setAttribute('aria-pressed',String(n.id===active));b.textContent=name(n);label.textContent=groupName(n.group);b.append(label);b.onclick=()=>open(n.id);li.append(b);$('list').append(li);}
+ const q=$('search').value.trim().toLowerCase();
+ const base=sorted().filter(n=>filter==='all'?n.group!=='trash':n.group===filter);
+ const rows=base.filter(n=>inRange(n.time)&&(!q||(n.title+'\n'+n.body).toLowerCase().includes(q)));
+ $('list').replaceChildren();
+ $('filter-meta').textContent=(q||range!=='all')?('匹配 '+rows.length+' / '+base.length+' 篇'):(base.length?('共 '+base.length+' 篇'):'');
+ $('none').hidden=!!rows.length;$('none').textContent=(q||range!=='all')?'当前筛选条件下没有找到手记。':'这里还没有手记。';
+ for(const n of rows){const li=document.createElement('li'), b=document.createElement('button'), label=document.createElement('small');b.type='button';b.setAttribute('aria-pressed',String(n.id===active));b.textContent=name(n);label.textContent=groupName(n.group)+' · '+fmtTime(n.time);b.append(label);b.onclick=()=>open(n.id);li.append(b);$('list').append(li);}
 }
 function count(){ $('count').textContent=[...$('body').value.replace(/\s/g,'')].length+' 字符'; }
 function open(id){
  active=id;const n=current();$('editor').hidden=!n;$('blank').hidden=!!n;
  if(n){$('title').value=n.title;$('body').value=n.body;$('kind').textContent=groupName(n.group);$('title').readOnly=$('body').readOnly=n.group==='trash';$('move').textContent=n.group==='trash'?'恢复此篇':n.group==='draft'?'移到慢慢整理':'移回随手写';$('remove').hidden=n.group==='trash';count();}list();
 }
-function view(g){filter=g;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===g)));$('trash').setAttribute('aria-pressed',String(g==='trash'));const n=sorted().find(n=>g==='all'?n.group!=='trash':n.group===g);open(n?.id??null);}
-function fresh(){const n={id:globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2),title:'',body:'',group:'draft',time:Date.now()};notes.unshift(n);$('search').value='';view('all');open(n.id);save();$('body').focus();}
-for(const f of ['title','body'])$(f).addEventListener('input',()=>{const n=current();if(!n||n.group==='trash')return;n[f]=$(f).value;n.time=Date.now();save();count();list();});
-$('new').onclick=fresh;$('search').oninput=list;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>view(b.dataset.filter));
+function view(g){filter=g;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===g)));$('trash').setAttribute('aria-pressed',String(g==='trash'));const n=sorted().find(n=>(g==='all'?n.group!=='trash':n.group===g)&&inRange(n.time));open(n?.id??null);}
+function setRange(r){range=r;document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===r)));const cur=current();if(cur&&!inRange(cur.time)){const n=sorted().find(x=>(filter==='all'?x.group!=='trash':x.group===filter)&&inRange(x.time));open(n?.id??null);}else list();}
+function fresh(){const n={id:globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2),title:'',body:'',group:'draft',time:Date.now()};notes.unshift(n);$('search').value='';range='all';document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range==='all')));view('all');open(n.id);save('action');$('body').focus();}
+for(const f of ['title','body']){$(f).addEventListener('input',()=>{const n=current();if(!n||n.group==='trash')return;n[f]=$(f).value;n.time=Date.now();save('type');count();list();});$(f).addEventListener('blur',()=>{lastTypeId=null;});}
+$('new').onclick=fresh;$('search').oninput=list;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>view(b.dataset.filter));document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>setRange(b.dataset.range));
 $('trash').onclick=()=>view(filter==='trash'?'all':'trash');
-$('move').onclick=()=>{const n=current();if(!n)return;n.group=n.group==='trash'?(n.prior||'draft'):n.group==='draft'?'kept':'draft';delete n.prior;save();if(filter!=='all')view(n.group);open(n.id);};
-$('remove').onclick=()=>{const n=current();if(!n)return;n.prior=n.group;n.group='trash';save();view(filter);};
-function download(text, type, filename){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('move').onclick=()=>{const n=current();if(!n)return;n.group=n.group==='trash'?(n.prior||'draft'):n.group==='draft'?'kept':'draft';delete n.prior;save('action');if(filter!=='all')view(n.group);open(n.id);};
+$('remove').onclick=()=>{const n=current();if(!n)return;n.prior=n.group;n.group='trash';save('action');view(filter);};
+
+function download(data, type, filename){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('markdown').onclick=()=>{const n=current();if(n)download('# '+name(n)+'\n\n'+n.body,'text/markdown;charset=utf-8','CROWNHEAD-手记.md');};
-$('export').onclick=()=>download(JSON.stringify({version:1,notes},null,2),'application/json;charset=utf-8','留白-备份-'+new Date().toISOString().slice(0,10)+'.json');
+$('export').onclick=()=>{download(JSON.stringify({version:1,notes},null,2),'application/json;charset=utf-8','留白-备份-'+new Date().toISOString().slice(0,10)+'.json');backupMeta={lastBackupAt:Date.now(),edits:0};lastTypeId=null;saveBackupMeta();paintBackupInfo();status('已下载全部备份（共 '+notes.length+' 篇）。');};
+
+function allMarkdown(){return sorted().filter(n=>n.group!=='trash').map(n=>'# '+name(n)+'\n\n- 分类：'+groupName(n.group)+'\n- 时间：'+fmtTime(n.time)+'\n\n'+n.body).join('\n\n---\n\n');}
+async function copyText(text){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return true;}catch{}}const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.className='sr-copy';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{}ta.remove();return ok;}
+$('copy-all-md').onclick=async()=>{const items=sorted().filter(n=>n.group!=='trash');if(!items.length){status('没有可复制的手记（不含废纸篓）。');return;}const ok=await copyText(allMarkdown());status(ok?'已复制全部 '+items.length+' 篇手记为 Markdown 到剪贴板（不含废纸篓）。':'未能写入剪贴板，请检查浏览器权限或改用导出。');};
+$('export-md-one').onclick=()=>{const items=sorted().filter(n=>n.group!=='trash');if(!items.length){status('没有可导出的手记（不含废纸篓）。');return;}download(allMarkdown(),'text/markdown;charset=utf-8','CROWNHEAD-全部手记-'+new Date().toISOString().slice(0,10)+'.md');status('已导出合并 Markdown（共 '+items.length+' 篇）。');};
+
+// Zero-dependency uncompressed UTF-8 ZIP builder (STORE method 0 + IEEE CRC-32)
+const crcTable=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[i]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&0xff]^(c>>>8);return(c^0xffffffff)>>>0;}
+function makeZip(files){
+ const enc=new TextEncoder(), locals=[], centrals=[];let offset=0;
+ const d=new Date(), dosTime=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xffff, dosDate=(((Math.max(1980,d.getFullYear())-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xffff;
+ for(const f of files){
+  const nb=enc.encode(f.name), db=enc.encode(f.content), crc=crc32(db);
+  const lh=new Uint8Array(30+nb.length), lv=new DataView(lh.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint16(10,dosTime,true);lv.setUint16(12,dosDate,true);lv.setUint32(14,crc,true);lv.setUint32(18,db.length,true);lv.setUint32(22,db.length,true);lv.setUint16(26,nb.length,true);lv.setUint16(28,0,true);
+  lh.set(nb,30);locals.push(lh,db);
+  const ch=new Uint8Array(46+nb.length), cv=new DataView(ch.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);cv.setUint32(16,crc,true);cv.setUint32(20,db.length,true);cv.setUint32(24,db.length,true);cv.setUint16(28,nb.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+  ch.set(nb,46);centrals.push(ch);offset+=lh.length+db.length;
+ }
+ const cSize=centrals.reduce((s,b)=>s+b.length,0), eocd=new Uint8Array(22), ev=new DataView(eocd.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+ const out=new Uint8Array(offset+cSize+22);let pos=0;
+ for(const b of locals){out.set(b,pos);pos+=b.length;}
+ for(const b of centrals){out.set(b,pos);pos+=b.length;}
+ out.set(eocd,pos);return out;
+}
+function safeFile(s){return(s||'未命名手记').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/\s+/g,' ').trim().slice(0,48)||'未命名手记';}
+$('export-md-zip').onclick=()=>{
+ const items=sorted().filter(n=>n.group!=='trash');
+ if(!items.length&&!prologueValue){status('没有可导出的手记或序章。');return;}
+ const files=items.map((n,i)=>({name:fmtTime(n.time).slice(0,10)+'-'+String(i+1).padStart(2,'0')+'-'+safeFile(name(n))+'.md',content:'# '+name(n)+'\n\n- 分类：'+groupName(n.group)+'\n- 时间：'+fmtTime(n.time)+'\n\n'+n.body}));
+ if(prologueValue)files.unshift({name:'00-PROLOGUE.txt',content:prologueValue});
+ download(makeZip(files),'application/zip','CROWNHEAD-Markdown-'+new Date().toISOString().slice(0,10)+'.zip');
+ status('已导出 Markdown 压缩包（共 '+files.length+' 个文件）。');
+};
+
+// Import with diff preview (conflicts default to NOT overwrite)
+function clearImportPreview(){pendingImport=null;$('import-preview').hidden=true;$('import-samples').replaceChildren();}
+function sameNote(a,b){return a.title===b.title&&a.body===b.body&&a.group===b.group&&a.time===b.time&&a.prior===b.prior;}
 $('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const data=JSON.parse(await file.text());if(!valid(data))throw Error('invalid');const ids=new Set(notes.map(n=>n.id));const additions=data.notes.filter(n=>!ids.has(n.id));const duplicates=data.notes.length-additions.length;if(!additions.length){status('没有新增手记；已有手记保持不变。');return;}notes.push(...additions);save();if(!storageIssue&&$('status').textContent==='已保存在当前浏览器')status('已导入 '+additions.length+' 篇'+(duplicates?'；跳过已有 '+duplicates+' 篇':'')+'。');view('all');}catch{status('未导入：这个文件不是有效的留白备份。');}};
-const prologueKey='crownhead.prologue.v1', motionKey='crownhead.motion.off';
-function paintPrologue(value){$('prologue-copy').textContent=value;$('prologue-empty').hidden=!!value;$('prologue-input').value=value;}
-try{paintPrologue(localStorage.getItem(prologueKey)||'');}catch{$('prologue-status').textContent='无法读取本机序章。';}
-function savePrologue(value){value=value.trim();try{localStorage.setItem(prologueKey,value);paintPrologue(value);$('prologue-status').textContent='序章已保存到当前浏览器。';}catch{$('prologue-status').textContent='未能保存，请先下载序章备份。';}}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());if(!valid(data))throw Error('invalid');
+  const byId=new Map(notes.map(n=>[n.id,n]));
+  const additions=[], conflicts=[], newerConflicts=[];let identical=0;
+  for(const n of data.notes){
+   const cur=byId.get(n.id);
+   if(!cur)additions.push(n);
+   else if(sameNote(cur,n))identical+=1;
+   else{conflicts.push(n);if(n.time>cur.time)newerConflicts.push(n);}
+  }
+  if(!additions.length&&!conflicts.length){clearImportPreview();status('没有差异：备份中的 '+identical+' 篇均已存在且内容一致。');return;}
+  pendingImport={additions,conflicts,newerConflicts,identical};
+  $('import-summary').textContent='导入预览（共 '+data.notes.length+' 篇）：新增 '+additions.length+' 篇 · 冲突 '+conflicts.length+' 篇（默认不覆盖本地）· 相同 '+identical+' 篇。';
+  $('import-samples').replaceChildren();
+  for(const n of additions.slice(0,3)){const li=document.createElement('li');li.textContent='[新增] '+name(n);$('import-samples').append(li);}
+  for(const n of conflicts.slice(0,3)){const li=document.createElement('li');li.textContent='[冲突·保留本地] '+name(n);$('import-samples').append(li);}
+  $('import-confirm').disabled=!additions.length;
+  $('import-confirm').textContent=additions.length?('确认仅导入新增（'+additions.length+' 篇，冲突不覆盖）'):'无可新增篇目';
+  $('import-merge-newer').hidden=!newerConflicts.length;
+  if(newerConflicts.length)$('import-merge-newer').textContent='导入新增并覆盖较旧冲突（'+newerConflicts.length+' 篇备份较新）';
+  $('import-preview').hidden=false;
+  status('已生成导入差异预览，请在下方确认。');
+ }catch{clearImportPreview();status('未导入：这个文件不是有效的留白备份。');}
+};
+$('import-cancel').onclick=()=>{clearImportPreview();status('已取消导入。');};
+$('import-confirm').onclick=()=>{
+ if(!pendingImport||!pendingImport.additions.length)return;
+ const {additions,conflicts}=pendingImport;
+ notes.push(...additions);clearImportPreview();
+ if(save('action'))status('已导入新增 '+additions.length+' 篇'+(conflicts.length?'；保留本地冲突 '+conflicts.length+' 篇未覆盖':'')+'。');
+ view('all');
+};
+$('import-merge-newer').onclick=()=>{
+ if(!pendingImport)return;
+ const {additions,newerConflicts,conflicts}=pendingImport;
+ const newerMap=new Map(newerConflicts.map(n=>[n.id,n]));
+ notes=notes.map(n=>newerMap.get(n.id)||n);
+ notes.push(...additions);clearImportPreview();
+ if(save('action'))status('已导入新增 '+additions.length+' 篇，按较新时间更新 '+newerConflicts.length+' 篇'+(conflicts.length>newerConflicts.length?'（其余 '+(conflicts.length-newerConflicts.length)+' 篇保留本地）':'')+'。');
+ view('all');
+};
+
+// Storage rollback toggle
+$('storage-toggle').onclick=async()=>{
+ if(!idb)return;
+ useIDB=!useIDB;
+ lsSet(modeKey,useIDB?'idb':'ls');
+ if(!useIDB){
+  lsSet(key,JSON.stringify({version:1,notes}));
+  lsSet(prologueKey,prologueValue);
+  lsSet(backupKey,JSON.stringify(backupMeta));
+  status('已切回 localStorage 并同步写入当前手记与序章。');
+ }else{
+  await idbPut('journal',{version:1,notes});
+  await idbPut('prologue',prologueValue);
+  await idbPut('backupMeta',backupMeta);
+  status('已切换为 IndexedDB 主存储（保留 localStorage 回滚副本）。');
+ }
+ paintStorageMode();
+};
+
+// Prologue rendering: drop-cap + date grouping using ONLY textContent & DOM nodes (textContent only)
+const dateLineRe=/^\d{4}[-/.年]\d{1,2}(?:[-/.月]\d{1,2}日?)?(?:\s*[·•—\-|：:]\s*.{0,40})?$/;
+function paintPrologue(value){
+ prologueValue=value;
+ const box=$('prologue-copy');box.replaceChildren();
+ $('prologue-empty').hidden=!!value;$('prologue-input').value=value;
+ if(!value)return;
+ const lines=value.replace(/\r\n?/g,'\n').split('\n');
+ const groupsOut=[];let curGroup={date:'',paras:[]}, buf=[];
+ const flushBuf=()=>{if(buf.length){curGroup.paras.push(buf.join('\n'));buf=[];}};
+ for(const raw of lines){
+  const t=raw.trim();
+  if(!t){flushBuf();continue;}
+  if(dateLineRe.test(t)){flushBuf();if(curGroup.date||curGroup.paras.length)groupsOut.push(curGroup);curGroup={date:t,paras:[]};}
+  else buf.push(raw);
+ }
+ flushBuf();if(curGroup.date||curGroup.paras.length)groupsOut.push(curGroup);
+ for(const g of groupsOut){
+  const wrap=document.createElement('div');wrap.className='prologue-group';
+  if(g.date){const h=document.createElement('h3');h.className='prologue-date';h.textContent=g.date;wrap.append(h);}
+  for(const text of g.paras){const p=document.createElement('p');p.className='prologue-para';p.textContent=text;wrap.append(p);}
+  box.append(wrap);
+ }
+}
+try{paintPrologue(lsGet(prologueKey)||'');}catch{$('prologue-status').textContent='无法读取本机序章。';}
+function savePrologue(value){
+ value=value.trim();
+ const lsOk=lsSet(prologueKey,value);
+ if(useIDB&&idb)idbPut('prologue',value);
+ if(!lsOk&&!(useIDB&&idb)){$('prologue-status').textContent='未能保存，请先下载序章备份。';return;}
+ paintPrologue(value);noteEdit('action');
+ $('prologue-status').textContent=backupMeta.edits>=remindEvery?'序章已保存到当前浏览器 · 已有 '+backupMeta.edits+' 次未备份改动，建议下载备份。':'序章已保存到当前浏览器。';
+}
 $('prologue-save').onclick=()=>savePrologue($('prologue-input').value);
 $('prologue-import').onclick=()=>$('prologue-file').click();
 $('prologue-file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>50000)throw Error();const text=(await file.text()).trim();if(!text||text.length>12000)throw Error();$('prologue-input').value=text;$('prologue-status').textContent='已读入编辑框，点「保存到此浏览器」后生效。';}catch{$('prologue-status').textContent='没有读入，请选择非空、少于 12000 字符的 TXT。';}};
 $('prologue-export').onclick=()=>{const text=$('prologue-input').value;if(text.trim())download(text,'text/plain;charset=utf-8','CROWNHEAD-Prologue.txt');};
+
+// Motion pause toggle (respects prefers-reduced-motion)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;
-try{paused=localStorage.getItem(motionKey)==='1';}catch{}
+try{paused=lsGet(motionKey)==='1';}catch{}
 function paintMotion(){const off=reduced.matches||paused;document.documentElement.dataset.motion=off?'off':'on';const b=$('motion-toggle');b.disabled=reduced.matches;b.textContent=reduced.matches?'系统已减少动效':off?'开启动效':'暂停动效';b.setAttribute('aria-label',b.textContent);b.setAttribute('aria-pressed',String(off));}
-$('motion-toggle').onclick=()=>{paused=!paused;paintMotion();try{localStorage.setItem(motionKey,paused?'1':'0');}catch{}};
+$('motion-toggle').onclick=()=>{paused=!paused;paintMotion();lsSet(motionKey,paused?'1':'0');};
 reduced.addEventListener('change',paintMotion);paintMotion();
-view('all');status('手记不会上传，只留在当前浏览器。');
+
+paintBackupInfo();paintStorageMode();view('all');status('手记不会上传，只留在当前浏览器。');
+
+// Async IndexedDB boot & one-time migration from localStorage
+idbOpen().then(async db=>{
+ idb=db;paintStorageMode();
+ if(!db||!useIDB)return;
+ const [idbJournal,idbPrologue,idbMeta]=await Promise.all([idbGet('journal'),idbGet('prologue'),idbGet('backupMeta')]);
+ if(idbJournal&&valid(idbJournal)){
+  if(!storageIssue){
+   // 两面都有数据时按最新手记时间取舍：localStorage 更新（IDB 上次写入失败）就回补 IDB，绝不反向覆盖较新的本地内容
+   const newest=a=>a.reduce((m,n)=>Math.max(m,n.time),0);
+   if(newest(notes)>newest(idbJournal.notes)){await idbPut('journal',{version:1,notes});}
+   else if(JSON.stringify(idbJournal.notes)!==JSON.stringify(notes)){notes=idbJournal.notes;lsSet(key,JSON.stringify(idbJournal));view(filter);}
+  }
+ }else if(!storageIssue){
+  await idbPut('journal',{version:1,notes});
+  await idbPut('migratedFromLS',Date.now());
+ }
+ if(typeof idbPrologue==='string'&&idbPrologue!==prologueValue){paintPrologue(idbPrologue);lsSet(prologueKey,idbPrologue);}
+ else if(idbPrologue===undefined){await idbPut('prologue',prologueValue);}
+ if(validMeta(idbMeta)&&idbMeta.lastBackupAt>=backupMeta.lastBackupAt&&idbMeta.edits>=backupMeta.edits){backupMeta=idbMeta;paintBackupInfo();}
+ else{await idbPut('backupMeta',backupMeta);}
+});
 </script></body></html>
