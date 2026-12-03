@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CROWNHEAD · 恐怖领带 — 夜间随笔</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-void: #0d0f11;
+      --bg-canvas: #131619;
+      --bg-panel: #191c20;
+      --bg-panel-soft: #1f2328;
+      --rust: #9e2a22;
+      --rust-hover: #b8332a;
+      --rust-deep: #6f1c16;
+      --gold: #c8a45d;
+      --gold-bright: #e6c883;
+      --gold-dim: rgba(200, 164, 93, 0.38);
+      --gold-faint: rgba(200, 164, 93, 0.16);
+      --teal: #62b1c2;
+      --teal-hover: #8bd2e2;
+      --paper: #f3ede2;
+      --paper-alt: #e8e0d1;
+      --paper-ink: #1a1816;
+      --text-main: #e7e0d4;
+      --text-sub: #a39c90;
+      --text-dim: #757068;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(44, 67, 74, 0.32), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(158, 42, 34, 0.18), transparent 60%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(200, 164, 93, 0.08), transparent 70%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 2px,
+          transparent 2px,
+          transparent 6px
+        );
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-disco {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+    }
+
+    .font-mono-disco {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* VG百科 × 极乐迪斯科 暖金装裱外框 */
+    .gold-frame {
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(180deg, rgba(25, 28, 32, 0.96) 0%, rgba(18, 21, 24, 0.98) 100%);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(230, 200, 131, 0.12),
+        0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .gold-panel {
+      border: 1px solid var(--gold-dim);
+      background: rgba(23, 26, 30, 0.92);
+      box-shadow: inset 0 1px 0 rgba(230, 200, 131, 0.08);
+    }
+
+    .gold-divider {
+      border-color: var(--gold-faint);
+    }
+
+    /* 拟物金属黑底金边圆形按钮 (VG百科标志性控件) */
+    .metal-gold-btn {
+      background: radial-gradient(circle at 35% 30%, #2d3138 0%, #141619 72%, #0a0b0d 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.85),
+        inset 0 1px 2px rgba(255, 232, 178, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.55);
+      color: var(--gold-bright);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .metal-gold-btn:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.9),
+        0 0 14px rgba(200, 164, 93, 0.35),
+        inset 0 1px 3px rgba(255, 240, 200, 0.5);
+    }
+
+    .metal-gold-btn:active {
+      transform: translateY(0);
+    }
+
+    /* VG百科拼贴纸片标题块 */
+    .collage-paper-slip {
+      background: linear-gradient(135deg, #f6f1e7 0%, #eae2d3 100%);
+      color: var(--paper-ink);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 1px rgba(26, 24, 22, 0.12);
+      transform: rotate(-1.2deg);
+    }
+
+    .collage-badge-tilt {
+      transform: rotate(-6deg);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.7),
+        0 0 0 2px rgba(200, 164, 93, 0.65);
+    }
+
+    /* 铁锈红目录选中条 */
+    .tree-item {
+      transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .tree-item:hover:not(.tree-item-active) {
+      background-color: rgba(200, 164, 93, 0.1);
+      color: var(--gold-bright);
+    }
+
+    .tree-item-active {
+      background: linear-gradient(90deg, var(--rust) 0%, #86211a 100%);
+      color: #fff8ee;
+      box-shadow: inset 3px 0 0 var(--gold-bright);
+    }
+
+    /* VG百科高对比数据表格 */
+    .vg-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .vg-table thead th {
+      background: linear-gradient(180deg, #a92f26 0%, #8a221b 100%);
+      color: #fbf6ee;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 13px;
+      border-bottom: 2px solid var(--gold);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .vg-table tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #d6ccb9;
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+
+    .vg-table tbody tr:nth-child(even) {
+      background-color: #ece5d8;
+    }
+
+    .vg-table tbody tr:hover {
+      background-color: #e2d8c5;
+    }
+
+    /* 技能色标 */
+    .voice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    /* 骰子动画 */
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.1); }
+      50% { transform: rotate(10deg) scale(1.06); }
+      75% { transform: rotate(-6deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .dice-rolling {
+      animation: diceShake 0.35s ease-in-out 2;
+    }
+
+    /* 自定义细滚动条 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121417;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 164, 93, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 164, 93, 0.6);
+    }
+
+    /* 移动端左侧目录抽屉 */
+    @media (max-width: 1023px) {
+      .mobile-drawer-closed {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#9e2a22] selection:text-[#fff7eb]">
+  <!-- 顶部极简黑金导航条 (仿 VG百科顶栏 + CROWNHEAD 原站标识) -->
+  <header class="sticky top-0 z-40 bg-[#0b0d0f]/95 backdrop-blur-md border-b border-[var(--gold-dim)]">
+    <div class="max-w-[1380px] mx-auto px-3 sm:px-5 h-13 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-[var(--gold-dim)] text-[var(--gold-bright)] hover:bg-white/5"
+          aria-label="展开目录"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <!-- 极简领带徽标 -->
+          <span class="w-7 h-7 rounded-sm bg-[#1b1e22] border border-[var(--gold)] flex items-center justify-center shadow-inner group-hover:border-[var(--gold-bright)] transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true">
+              <path d="M9 3h6l-1.5 3.5h-3L9 3Z" fill="#c8a45d"/>
+              <path d="M10.5 6.5h3l2 10.5L12 21l-3.5-4 2-10.5Z" fill="#b8332a"/>
+              <path d="M10.2 10.5l3.8-1.2M9.7 13.8l4.7-1.4M9.4 16.5l4.9-1.1" stroke="#e6c883" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="font-mono-disco text-sm sm:text-base font-bold tracking-[0.18em] text-[#f3ede2]">
+            CROWNHEAD
+          </span>
+        </a>
+
+        <!-- 面包屑路径 (VG百科青蓝色链接风) -->
+        <nav aria-label="面包屑" class="hidden md:flex items-center gap-1.5 text-xs ml-3 pl-3 border-l border-white/15 truncate">
+          <button type="button" data-nav-reset class="text-[var(--teal)] hover:text-[var(--teal-hover)] hover:underline">CROWNHEAD</button>
+          <span class="text-[var(--text-dim)]">/</span>
+          <button type="button" data-nav-reset class="text-[var(--teal)] hover:text-[var(--teal-hover)] hover:underline">极乐迪斯科</button>
+          <span class="text-[var(--text-dim)]">/</span>
+          <span id="breadcrumbCurrent" class="text-[var(--text-sub)] truncate">恐怖领带 · 夜间随笔</span>
+        </nav>
+      </div>
+
+      <!-- 右侧统计与实时时钟 -->
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <div class="hidden sm:flex items-center gap-4 text-xs border-r border-white/15 pr-4">
+          <div class="text-right leading-tight">
+            <span id="topStatCount" class="font-mono-disco text-sm font-bold text-[var(--gold-bright)]">0</span>
+            <span class="text-[var(--text-dim)] ml-1">篇手记</span>
+          </div>
+          <div class="text-right leading-tight">
+            <span id="topStatWords" class="font-mono-disco text-sm font-bold text-[#f3ede2]">0</span>
+            <span class="text-[var(--text-dim)] ml-1">字数</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#15181c] border border-[var(--gold-faint)]">
+          <span class="w-2 h-2 rounded-full bg-[#b8332a] animate-pulse"></span>
+          <span id="liveClock" class="font-mono-disco text-xs sm:text-sm font-semibold tracking-wider text-[var(--gold-bright)]">--:--</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主三栏容器 (VG百科经典三栏装裱框架) -->
+  <div id="top" class="max-w-[1380px] mx-auto px-2.5 sm:px-5 py-4 sm:py-6">
+    <!-- 顶部副横幅：中英文标题 + 标语 -->
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4 px-1">
+      <div>
+        <div class="flex items-baseline gap-3 flex-wrap">
+          <h1 class="font-serif-disco text-2xl sm:text-3xl font-bold tracking-wide text-[#f5efe4]">
+            恐怖领带
+          </h1>
+          <span class="font-mono-disco text-xs sm:text-sm tracking-[0.26em] uppercase text-[var(--gold)] font-semibold">
+            HORRIFIC NECKTIE
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--text-sub)] mt-1">
+          夜间随笔 · <span class="italic text-[var(--gold)]/90 font-serif-disco">CROWNHEAD AFTER HOURS — The last light is mine.</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--text-sub)]">
+        <span class="inline-flex items-center gap-1 px-2 py-1 bg-[#181b1f] border border-[var(--gold-faint)] rounded-sm">
+          <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-[var(--teal)]"></i>
+          纯本地存储 · 不上传云端
+        </span>
+      </div>
+    </div>
+
+    <!-- 三栏暖金外框主体 -->
+    <div class="gold-frame rounded-sm overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[780px]">
+
+        <!-- ==================== 左栏：目录导航树 + 领带低语检定 ==================== -->
+        <aside
+          id="leftSidebar"
+          class="mobile-drawer-closed lg:block lg:col-span-3 xl:col-span-2.5 border-b lg:border-b-0 lg:border-r border-[var(--gold-dim)] bg-[#14171a]/95 p-4 flex flex-col gap-5"
+        >
+          <!-- 搜索框 + VG百科黑底金边圆形放大镜按钮 -->
+          <div>
+            <label for="sidebarSearchInput" class="sr-only">搜索手记</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="sidebarSearchInput"
+                type="text"
+                placeholder="找一句旧话..."
+                class="w-full min-w-0 bg-[#f3ede2] text-[#1a1816] placeholder-[#787166] text-xs sm:text-sm px-3 py-2 rounded-full border border-[var(--gold)] focus:outline-none focus:ring-2 focus:ring-[var(--rust)]"
+              />
+              <button
+                id="sidebarSearchBtn"
+                type="button"
+                class="metal-gold-btn w-9 h-9 rounded-full shrink-0 flex items-center justify-center"
+                title="搜索手记"
+                aria-label="搜索手记"
+              >
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 目录树 -->
+          <nav aria-label="手记目录" class="space-y-3 text-sm">
+            <!-- 分组 1：档案总览 -->
+            <div>
+              <button
+                type="button"
+                data-tree-toggle="groupOverview"
+                class="w-full flex items-center justify-between text-xs font-bold tracking-widest uppercase text-[var(--gold)] pb-1.5 border-b border-[var(--gold-faint)]"
+              >
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  档案总览
+                </span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" data-chevron="groupOverview"></i>
+              </button>
+              <ul id="groupOverview" class="mt-1.5 space-y-0.5">
+                <li>
+                  <button type="button" data-filter-type="all" data-filter-value="" class="tree-item tree-item-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px]">
+                    <span>全部手记</span>
+                    <span id="cntAll" class="font-mono-disco text-xs opacity-80">0</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-filter-type="hasImage" data-filter-value="1" class="tree-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px] text-[var(--text-main)]">
+                    <span>含贴图档案</span>
+                    <span id="cntImages" class="font-mono-disco text-xs text-[var(--text-dim)]">0</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-filter-type="hasFollowup" data-filter-value="1" class="tree-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px] text-[var(--text-main)]">
+                    <span>有后续批注</span>
+                    <span id="cntFollowups" class="font-mono-disco text-xs text-[var(--text-dim)]">0</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-filter-type="trash" data-filter-value="1" class="tree-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px] text-[var(--text-sub)]">
+                    <span class="flex items-center gap-1.5">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      废纸篓
+                    </span>
+                    <span id="cntTrash" class="font-mono-disco text-xs text-[var(--text-dim)]">0</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 分组 2：思维阁 / 心声分类 -->
+            <div>
+              <button
+                type="button"
+                data-tree-toggle="groupVoices"
+                class="w-full flex items-center justify-between text-xs font-bold tracking-widest uppercase text-[var(--gold)] pb-1.5 border-b border-[var(--gold-faint)]"
+              >
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+                  思维阁 · 心声
+                </span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" data-chevron="groupVoices"></i>
+              </button>
+              <ul id="groupVoices" class="mt-1.5 space-y-0.5"></ul>
+            </div>
+
+            <!-- 分组 3：时间归档 -->
+            <div>
+              <button
+                type="button"
+                data-tree-toggle="groupMonths"
+                class="w-full flex items-center justify-between text-xs font-bold tracking-widest uppercase text-[var(--gold)] pb-1.5 border-b border-[var(--gold-faint)]"
+              >
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  月份归档
+                </span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" data-chevron="groupMonths"></i>
+              </button>
+              <ul id="groupMonths" class="mt-1.5 space-y-0.5"></ul>
+            </div>
+          </nav>
+
+          <!-- 极乐迪斯科 2d6 白色检定 · 恐怖领带低语 -->
+          <div class="mt-auto pt-3 border-t border-[var(--gold-faint)]">
+            <div class="bg-[#101215] border border-[var(--gold-dim)] p-3 rounded-sm relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono-disco text-[11px] font-bold tracking-wider uppercase text-[#e56358]">
+                  恐怖领带 · 白色检定
+                </span>
+                <span id="diceReadout" class="font-mono-disco text-[11px] px-1.5 py-0.5 bg-[#241616] border border-[#9e2a22] text-[var(--gold-bright)] rounded-sm">
+                  2d6
+                </span>
+              </div>
+              <p id="necktieWhisper" class="font-serif-disco text-xs leading-relaxed text-[#d9d1c3]">
+                “兄弟，夜深了。别把这一刻烂在肚子里——趁码头雾还没散，丢一句进本子里吧。”
+              </p>
+              <div class="mt-2.5 flex items-center gap-2">
+                <button
+                  id="rollCheckBtn"
+                  type="button"
+                  class="flex-1 text-xs font-semibold py-1.5 px-2.5 rounded-sm bg-[#21252b] hover:bg-[#2c3139] border border-[var(--gold-dim)] text-[var(--gold-bright)] flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <i data-lucide="dices" class="w-3.5 h-3.5"></i>
+                  投掷灵感检定
+                </button>
+                <button
+                  id="usePromptBtn"
+                  type="button"
+                  class="text-xs py-1.5 px-2 rounded-sm bg-[#9e2a22]/85 hover:bg-[#b8332a] text-[#fff6ea] transition-colors"
+                  title="把这句灵感填入输入框"
+                >
+                  引用
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ==================== 中栏：主内容区（拼贴头图 + 丢一句 + 往日手记） ==================== -->
+        <main class="lg:col-span-6 xl:col-span-6.5 border-b lg:border-b-0 lg:border-r border-[var(--gold-dim)] bg-[#16191d] p-4 sm:p-6 space-y-6 min-w-0">
+
+          <!-- 1. VG百科拼贴风头图卡片 -->
+          <section class="relative rounded-sm overflow-hidden border border-[var(--gold-dim)] shadow-xl">
+            <div class="relative min-h-[185px] sm:min-h-[210px] flex items-end p-5 sm:p-6">
+              <!-- 油画港口夜景背景图 -->
+              <img
+                src="art-1.jpg"
+                alt="马丁内斯港口油画夜景"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- 深墨色油画渐晕遮罩 -->
+              <div class="absolute inset-0 bg-gradient-to-r from-[#0e1114]/92 via-[#13191d]/70 to-[#111418]/45"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0f11]/90 via-transparent to-transparent"></div>
+
+              <!-- 拼贴徽章 + 倾斜米白纸片标题块 -->
+              <div class="relative z-10 flex items-center gap-4 sm:gap-5 flex-wrap">
+                <div class="collage-badge-tilt w-16 h-16 sm:w-20 sm:h-20 rounded-sm overflow-hidden shrink-0 bg-[#121417]">
+                  <img
+                    src="art-2.jpg"
+                    alt="恐怖领带油画徽章"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="collage-paper-slip px-4 py-2.5 sm:px-5 sm:py-3 rounded-[2px]">
+                  <div class="font-mono-disco text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-[#8f241d] uppercase">
+                    HORRIFIC NECKTIE · 夜间档案
+                  </div>
+                  <div class="font-serif-disco text-xl sm:text-2xl font-extrabold tracking-wide text-[#171513] leading-tight mt-0.5">
+                    恐怖领带 · 夜间随笔
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 头图下方元信息栏 (呼应 VG百科更新时间 + 分类路径 + 总计) -->
+            <div class="bg-[#121518] border-t border-[var(--gold-dim)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[var(--text-sub)]">
+                <span>
+                  分类：
+                  <span class="text-[var(--teal)]">随笔</span>
+                  <span class="mx-1 text-[var(--text-dim)]">/</span>
+                  <span id="metaActiveCategory" class="text-[var(--teal)]">全部手记</span>
+                </span>
+                <span>
+                  最近记录：<span id="metaLastUpdated" class="font-mono-disco text-[var(--text-main)]">尚无记录</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[var(--text-sub)]">
+                  总计：<strong id="metaFilteredCount" class="font-mono-disco text-[var(--gold-bright)]">0</strong>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. 手记撰写区 ("丢一句") -->
+          <section id="composerSection" class="gold-panel rounded-sm overflow-hidden">
+            <!-- 铁锈红标题栏 -->
+            <div class="bg-gradient-to-r from-[#8f241c] via-[#7b1e17] to-[#2c1918] px-4 py-2.5 border-b border-[var(--gold-dim)] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="feather" class="w-4 h-4 text-[var(--gold-bright)]"></i>
+                <h2 class="font-serif-disco text-sm sm:text-base font-bold tracking-wider text-[#fff8ee]">
+                  丢一句
+                </h2>
+              </div>
+              <span id="composerDate" class="font-mono-disco text-xs text-[#f2dfbb] tracking-wide"></span>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <!-- 可选标题栏 -->
+              <div id="titleInputWrap" class="hidden">
+                <input
+                  id="noteTitleInput"
+                  type="text"
+                  maxlength="80"
+                  placeholder="给这一刻起个档案标题（可选）..."
+                  class="w-full bg-[#111417] border border-[var(--gold-faint)] focus:border-[var(--gold)] rounded-sm px-3 py-2 text-sm text-[#f3ede2] placeholder-[#6e6961] focus:outline-none"
+                />
+              </div>
+
+              <!-- 正文输入框 -->
+              <div>
+                <label for="noteBodyInput" class="sr-only">写下此刻</label>
+                <textarea
+                  id="noteBodyInput"
+                  rows="4"
+                  placeholder="今天想留住哪一刻？"
+                  class="w-full bg-[#111417] border border-[var(--gold-faint)] focus:border-[var(--gold)] rounded-sm px-3.5 py-3 text-sm sm:text-[15px] leading-relaxed text-[#f3ede2] placeholder-[#6e6961] focus:outline-none resize-y"
+                ></textarea>
+              </div>
+
+              <!-- 极乐迪斯科心声标签选择 -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] text-[var(--text-dim)] mr-1">心声归属：</span>
+                <div id="composerVoicePicker" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- 贴图预览区 -->
+              <div id="composerImagePreview" class="hidden flex flex-wrap gap-2.5 pt-1"></div>
+
+              <!-- 底部工具栏：+ 贴图 / 加标题 / 收好 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--gold-faint)]">
+                <div class="flex items-center gap-2">
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-sm bg-[#21252a] hover:bg-[#2a2f36] border border-[var(--gold-faint)] text-[var(--text-main)] transition-colors">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[var(--teal)]"></i>
+                    + 贴图
+                    <input id="imageFileInput" type="file" accept="image/*" multiple class="hidden" />
+                  </label>
+                  <button
+                    id="toggleTitleBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-sm bg-[#21252a] hover:bg-[#2a2f36] border border-[var(--gold-faint)] text-[var(--text-main)] transition-colors"
+                  >
+                    <i data-lucide="heading" class="w-3.5 h-3.5 text-[var(--gold)]"></i>
+                    <span id="toggleTitleLabel">加标题</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <span id="composerCharCount" class="font-mono-disco text-[11px] text-[var(--text-dim)]">0 字</span>
+                  <button
+                    id="saveNoteBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-5 py-1.5 text-xs sm:text-sm font-bold tracking-wider rounded-sm bg-[var(--rust)] hover:bg-[var(--rust-hover)] text-[#fff8ee] border border-[var(--gold)]/70 shadow-md transition-colors"
+                  >
+                    <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+                    收好
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. 往日手记区（支持 档案卡片流 & VG百科高对比表格 双视图） -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2 border-b border-[var(--gold-dim)]">
+              <div class="flex items-center gap-2.5">
+                <h2 id="archiveHeading" class="font-serif-disco text-base sm:text-lg font-bold text-[#f3ede2]">
+                  往日手记
+                </h2>
+                <button
+                  id="clearFilterBtn"
+                  type="button"
+                  class="hidden text-[11px] px-2 py-0.5 rounded-sm bg-[#2a1d1c] border border-[#9e2a22] text-[#f3b6ae] hover:bg-[#3a2422]"
+                >
+                  清除筛选 ×
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- 表格/流内实时搜索 -->
+                <div class="relative">
+                  <input
+                    id="archiveSearchInput"
+                    type="text"
+                    placeholder="找一句旧话..."
+                    class="w-40 sm:w-48 bg-[#111417] border border-[var(--gold-faint)] focus:border-[var(--gold)] rounded-sm pl-7 pr-2.5 py-1 text-xs text-[#f3ede2] placeholder-[#6e6961] focus:outline-none"
+                  />
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-dim)] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+
+                <!-- 视图切换：档案流 / VG百科表格 -->
+                <div class="inline-flex rounded-sm border border-[var(--gold-dim)] overflow-hidden bg-[#111417]">
+                  <button
+                    id="viewCardsBtn"
+                    type="button"
+                    class="px-2.5 py-1 text-xs font-medium flex items-center gap-1 bg-[var(--rust)] text-[#fff8ee]"
+                    title="档案卡片视图"
+                  >
+                    <i data-lucide="layout-list" class="w-3.5 h-3.5"></i>
+                    档案流
+                  </button>
+                  <button
+                    id="viewTableBtn"
+                    type="button"
+                    class="px-2.5 py-1 text-xs font-medium flex items-center gap-1 text-[var(--text-sub)] hover:text-[#f3ede2]"
+                    title="VG百科档案表格视图"
+                  >
+                    <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+                    百科表
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 废纸篓提示栏（仅在查看废纸篓时显示） -->
+            <div id="trashBanner" class="hidden bg-[#261616] border border-[#9e2a22] px-3.5 py-2.5 rounded-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-[#f2c8c2]">当前正在查看<strong>废纸篓</strong>，你可以恢复手记或将其彻底清除。</span>
+              <button
+                id="emptyTrashBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-sm bg-[#9e2a22] hover:bg-[#b8332a] text-[#fff8ee] font-semibold"
+              >
+                清空废纸篓
+              </button>
+            </div>
+
+            <!-- 手记列表容器 -->
+            <div id="notesContainer"></div>
+          </section>
+        </main>
+
+        <!-- ==================== 右栏：今晚翻到 + 档案员卡片 + 旧手记与备份 ==================== -->
+        <aside class="lg:col-span-3 bg-[#14171a]/95 p-4 space-y-5 min-w-0">
+
+          <!-- 1. REWIND / 今晚翻到 -->
+          <section class="gold-panel rounded-sm overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-[#1b1f24] border-b border-[var(--gold-faint)] flex items-center justify-between">
+              <div>
+                <div class="font-mono-disco text-[10px] tracking-[0.2em] uppercase text-[var(--gold)]">REWIND</div>
+                <h3 class="font-serif-disco text-sm font-bold text-[#f3ede2]">今晚翻到</h3>
+              </div>
+              <button
+                id="rewindBtn"
+                type="button"
+                class="metal-gold-btn px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1"
+              >
+                <i data-lucide="shuffle" class="w-3 h-3"></i>
+                翻一张
+              </button>
+            </div>
+            <div id="rewindBody" class="p-3.5 text-xs leading-relaxed text-[var(--text-sub)]">
+              从以前的日子里，翻一张纸条。
+            </div>
+          </section>
+
+          <!-- 2. 本页档案员 / GITHUB (呼应 VG百科“本页贡献者”) -->
+          <section class="gold-panel rounded-sm overflow-hidden">
+            <div class="px-3.5 py-2 bg-[#1b1f24] border-b border-[var(--gold-faint)] flex items-center justify-between">
+              <h3 class="font-serif-disco text-xs font-bold tracking-wider text-[var(--gold)] uppercase">
+                本页档案员 · GITHUB
+              </h3>
+              <span class="font-mono-disco text-[10px] text-[var(--teal)]">LOCAL ONLY</span>
+            </div>
+            <div class="p-3.5 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[var(--teal)] shadow-md shrink-0 bg-[#101215]">
+                  <img src="tie-avatar.png" alt="HorrificNecktie 头像" class="w-full h-full object-cover" />
+                </div>
+                <div class="min-w-0">
+                  <div class="font-serif-disco text-sm font-bold text-[#f3ede2] truncate">HorrificNecktie</div>
+                  <div class="font-mono-disco text-[11px] text-[var(--text-dim)]">@crownhead</div>
+                  <div class="mt-1 flex items-center gap-2 font-mono-disco text-[11px]">
+                    <span class="text-[#7ec699]">增<span id="statAdded">0</span></span>
+                    <span class="text-[var(--gold-bright)]">续<span id="statFollows">0</span></span>
+                    <span class="text-[#e07b72]">删<span id="statDeleted">0</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs text-[var(--text-sub)] leading-relaxed bg-[#101316] border-l-2 border-[var(--gold)] px-2.5 py-2">
+                手记只存在这台设备，不会上传。
+              </p>
+
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <a
+                  href="https://github.com/crownhead/crownhead.github.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-[#1f2329] hover:bg-[#2a3038] border border-[var(--gold-faint)] text-xs text-[var(--teal)] hover:text-[var(--teal-hover)] transition-colors"
+                >
+                  <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                  打开仓库
+                </a>
+                <a
+                  href="https://github.com/crownhead"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-[#1f2329] hover:bg-[#2a3038] border border-[var(--gold-faint)] text-xs text-[var(--teal)] hover:text-[var(--teal-hover)] transition-colors"
+                >
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  GitHub 主页
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. 旧手记与备份 (可折叠面板，完整保留原站功能) -->
+          <section class="gold-panel rounded-sm overflow-hidden">
+            <button
+              id="backupToggleBtn"
+              type="button"
+              class="w-full px-3.5 py-2.5 bg-[#1b1f24] hover:bg-[#22272e] flex items-center justify-between text-left transition-colors"
+              aria-expanded="true"
+            >
+              <span class="font-serif-disco text-xs font-bold tracking-wider text-[var(--gold-bright)] flex items-center gap-1.5">
+                <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+                旧手记与备份
+              </span>
+              <i id="backupChevron" data-lucide="chevron-down" class="w-4 h-4 text-[var(--gold)] transition-transform"></i>
+            </button>
+
+            <div id="backupPanelBody" class="p-3.5 space-y-3 border-t border-[var(--gold-faint)]">
+              <p class="text-xs text-[var(--text-sub)] leading-relaxed">
+                可导入旧站的 JSON。新版备份含图片、后续和废纸篓。
+              </p>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  id="exportJsonBtn"
+                  type="button"
+                  class="px-2 py-1.5 rounded-sm bg-[#21252b] hover:bg-[#2d333b] border border-[var(--gold-dim)] text-xs text-[#f3ede2] font-medium flex items-center justify-center gap-1 transition-colors"
+                >
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-[var(--gold-bright)]"></i>
+                  导出
+                </button>
+                <label class="cursor-pointer px-2 py-1.5 rounded-sm bg-[#21252b] hover:bg-[#2d333b] border border-[var(--gold-dim)] text-xs text-[#f3ede2] font-medium flex items-center justify-center gap-1 transition-colors">
+                  <i data-lucide="upload" class="w-3.5 h-3.5 text-[var(--teal)]"></i>
+                  导入
+                  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+                </label>
+                <button
+                  id="openTrashSideBtn"
+                  type="button"
+                  class="px-2 py-1.5 rounded-sm bg-[#21252b] hover:bg-[#2d333b] border border-[var(--gold-dim)] text-xs text-[#f3ede2] font-medium flex items-center justify-center gap-1 transition-colors"
+                >
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5 text-[#e07b72]"></i>
+                  废纸篓
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-[var(--gold-faint)] flex items-center justify-between text-xs">
+                <span id="lastBackupLabel" class="text-[var(--text-dim)]">尚未导出备份</span>
+                <a
+                  href="https://crownhead.github.io/legacy.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--teal)] hover:text-[var(--teal-hover)] hover:underline inline-flex items-center gap-1"
+                >
+                  打开旧版
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- VG百科标志性右下角黑底金边圆形悬浮按钮 -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    class="metal-gold-btn fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full flex items-center justify-center"
+    title="回到顶部撰写区"
+    aria-label="回到顶部"
+  >
+    <i data-lucide="chevrons-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- 图片灯箱 Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-4xl max-h-[90vh]">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="metal-gold-btn absolute -top-3 -right-3 w-9 h-9 rounded-full flex items-center justify-center"
+        aria-label="关闭大图"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="贴图预览" class="max-w-full max-h-[85vh] rounded-sm border border-[var(--gold)] shadow-2xl" />
+    </div>
+  </div>
+
+  <!-- 自定义确认弹窗 Modal (替代 confirm) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="gold-frame max-w-sm w-full rounded-sm overflow-hidden">
+      <div class="bg-[#8f241c] px-4 py-2.5 border-b border-[var(--gold-dim)] flex items-center gap-2">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-[var(--gold-bright)]"></i>
+        <h4 id="confirmTitle" class="font-serif-disco text-sm font-bold text-[#fff8ee]">确认操作</h4>
+      </div>
+      <div class="p-4 space-y-4">
+        <p id="confirmMessage" class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button id="confirmCancelBtn" type="button" class="px-3.5 py-1.5 text-xs rounded-sm bg-[#21252b] hover:bg-[#2c323a] border border-[var(--gold-faint)] text-[var(--text-main)]">
+            取消
+          </button>
+          <button id="confirmOkBtn" type="button" class="px-4 py-1.5 text-xs font-bold rounded-sm bg-[var(--rust)] hover:bg-[var(--rust-hover)] text-[#fff8ee] border border-[var(--gold)]/60">
+            确认
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+(function(){
+  var KEY='crownhead_disco_notes_v2', FLAG='crownhead.migrated.disco.v1';
+  function read(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Array.isArray(d.notes)?d:{version:2,notes:[],trash:[],lastBackupAt:null}}catch(e){return {version:2,notes:[],trash:[],lastBackupAt:null}}}
+  function push(all,rec){
+    if(all.notes.some(function(n){return n&&n.legacyId===rec.legacyId}))return false;
+    var t=rec.createdAt||Date.now();
+    all.notes.push({id:'n_'+Math.random().toString(36).slice(2,9),legacyId:rec.legacyId,title:rec.title||'',content:rec.content||'',voice:'necktie',images:rec.images||[],followups:[],createdAt:t,updatedAt:t});
+    return true}
+  var all=read(),added=0;
+  try{var v1=JSON.parse(localStorage.getItem('liubai.journal.v1')||'null');
+    if(v1&&v1.version===1&&Array.isArray(v1.notes))v1.notes.forEach(function(n){
+      if(!n||typeof n.id!=='string'||n.group==='trash')return;
+      if(push(all,{legacyId:'v3-'+n.id,title:n.title,content:n.body,createdAt:n.time}))added++});
+  }catch(e){}
+  if(added)localStorage.setItem(KEY,JSON.stringify(all));
+  function importV4(){
+    try{
+      var q=indexedDB.open('crownhead-night-journal-v2');
+      q.onsuccess=function(){var db=q.result;
+        try{
+          if(!db.objectStoreNames.contains('events')){localStorage.setItem(FLAG,'1');return}
+          var rq=db.transaction('events').objectStore('events').getAll();
+          rq.onsuccess=function(){
+            var evs=(rq.result||[]).slice().sort(function(a,b){return a.time-b.time}),map={};
+            evs.forEach(function(e){
+              if(e.kind==='entry')map[e.target]={title:e.title,content:e.text,images:e.photo?[e.photo]:[],createdAt:e.time};
+              else if(e.kind==='edit'&&map[e.target]){map[e.target].title=e.title;map[e.target].content=e.text;map[e.target].images=e.photo?[e.photo]:[]}
+              else if(e.kind==='trash')delete map[e.target]});
+            var cur=read(),n=0;
+            Object.keys(map).forEach(function(k){var v=map[k];
+              if(push(cur,{legacyId:'v4-'+k,title:v.title,content:v.content,images:v.images,createdAt:v.createdAt}))n++});
+            localStorage.setItem(FLAG,'1');
+            if(n){localStorage.setItem(KEY,JSON.stringify(cur));location.reload()}
+          };
+          rq.onerror=function(){localStorage.setItem(FLAG,'1')};
+        }catch(e){localStorage.setItem(FLAG,'1')}
+      };
+      q.onerror=function(){};
+    }catch(e){}
+  }
+  if(!localStorage.getItem(FLAG)&&window.indexedDB){
+    if(typeof indexedDB.databases==='function'){
+      indexedDB.databases().then(function(list){
+        if(!(list||[]).some(function(d){return d&&d.name==='crownhead-night-journal-v2'})){localStorage.setItem(FLAG,'1');return}
+        importV4();
+      }).catch(function(){});
+    }else{localStorage.setItem(FLAG,'1')}
+  }
+})();
+</script>
+<script>
+    (function () {
+      const STORAGE_KEY = 'crownhead_disco_notes_v2';
+
+      // 极乐迪斯科心声分类（配色呼应智力青、心理紫、体格红、身手黄）
+      const VOICES = [
+        { id: 'necktie', name: '恐怖领带', en: 'HORRIFIC NECKTIE', bg: '#7a1f19', border: '#c8a45d', text: '#ffe8d6' },
+        { id: 'inland', name: '内陆帝国', en: 'INLAND EMPIRE', bg: '#452859', border: '#a377c4', text: '#f0e2ff' },
+        { id: 'empathy', name: '同理心', en: 'EMPATHY', bg: '#4f2c52', border: '#c483b9', text: '#fde6f8' },
+        { id: 'logic', name: '逻辑思维', en: 'LOGIC', bg: '#1d4452', border: '#62b1c2', text: '#dff7fc' },
+        { id: 'shivers', name: '天人感应', en: 'SHIVERS', bg: '#5c2320', border: '#d96b59', text: '#ffe3de' },
+        { id: 'electro', name: '食髓知味', en: 'ELECTROCHEMISTRY', bg: '#5a3a18', border: '#e0a94f', text: '#fff0d1' }
+      ];
+
+      // 2d6 白色检定夜间灵感提示词
+      const CHECK_PROMPTS = [
+        { voice: '内陆帝国', text: '“今晚房间里哪一件静物，看起来像在替你保管一个秘密？”' },
+        { voice: '天人感应', text: '“窗外的风正掠过整座城市的屋顶。写下你此刻听见的最远的声音。”' },
+        { voice: '恐怖领带', text: '“兄弟，今天有没有一瞬间，你差点做了一个既鲁莽又痛快的决定？”' },
+        { voice: '同理心', text: '“回想今天擦肩而过的一个人——如果给ta配一句内心独白，会是什么？”' },
+        { voice: '逻辑思维', text: '“把今天脑海里最乱的一团线头，拆成三条冷静的事实写下来。”' },
+        { voice: '食髓知味', text: '“此刻最能安抚神经的一口热饮、一段旋律或一种气味是什么？”' },
+        { voice: '内陆帝国', text: '“如果今晚是一张明信片，你会给它背面写哪一句寄给未来的自己？”' }
+      ];
+
+      // 应用状态
+      let state = {
+        notes: [],
+        trash: [],
+        lastBackupAt: null,
+        selectedVoice: 'necktie',
+        pendingImages: [],
+        showTitleInput: false,
+        activeFilter: { type: 'all', value: '' },
+        searchQuery: '',
+        viewMode: 'cards', // 'cards' | 'table'
+        sortField: 'createdAt',
+        sortDir: 'desc',
+        rewindNoteId: null,
+        editingNoteId: null,
+        openFollowupNoteId: null,
+        currentPromptText: ''
+      };
+
+      let confirmCallback = null;
+
+      // ---------- 存储读写 ----------
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+              state.trash = Array.isArray(parsed.trash) ? parsed.trash : [];
+              state.lastBackupAt = parsed.lastBackupAt || null;
+            }
+          }
+        } catch (e) {
+          // 忽略受限环境 localStorage 异常
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              version: 2,
+              notes: state.notes,
+              trash: state.trash,
+              lastBackupAt: state.lastBackupAt
+            })
+          );
+        } catch (e) {
+          showToast('浏览器本地存储空间不足，建议导出 JSON 备份。', 'warn');
+        }
+      }
+
+      // ---------- 工具函数 ----------
+      function uid() {
+        return 'n_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateCN(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '未知日期';
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+      }
+
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '—';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function getMonthKey(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return '未知';
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getVoiceMeta(voiceId) {
+        return VOICES.find((v) => v.id === voiceId) || VOICES[0];
+      }
+
+      function countTotalWords(notes) {
+        return notes.reduce((acc, n) => {
+          const base = (n.title || '').length + (n.content || '').length;
+          const fol = (n.followups || []).reduce((s, f) => s + (f.text || '').length, 0);
+          return acc + base + fol;
+        }, 0);
+      }
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const accent =
+          type === 'warn'
+            ? 'border-[#e0a94f] text-[#ffe9bd]'
+            : type === 'error'
+            ? 'border-[#e06c64] text-[#ffd7d4]'
+            : 'border-[var(--gold)] text-[#f5efe4]';
+        el.className = `pointer-events-auto bg-[#14171b]/95 border-l-4 ${accent} border border-[var(--gold-dim)] px-3.5 py-2.5 rounded-sm shadow-2xl text-xs max-w-xs transition-all duration-300`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onOk;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // ---------- 时钟与当前日期 ----------
+      function updateClock() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('liveClock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        document.getElementById('composerDate').textContent = formatDateCN(now.getTime());
+      }
+
+      // ---------- 筛选与排序 ----------
+      function getFilteredNotes() {
+        const isTrash = state.activeFilter.type === 'trash';
+        let list = isTrash ? [...state.trash] : [...state.notes];
+
+        if (!isTrash) {
+          if (state.activeFilter.type === 'hasImage') {
+            list = list.filter((n) => Array.isArray(n.images) && n.images.length > 0);
+          } else if (state.activeFilter.type === 'hasFollowup') {
+            list = list.filter((n) => Array.isArray(n.followups) && n.followups.length > 0);
+          } else if (state.activeFilter.type === 'voice') {
+            list = list.filter((n) => (n.voice || 'necktie') === state.activeFilter.value);
+          } else if (state.activeFilter.type === 'month') {
+            list = list.filter((n) => getMonthKey(n.createdAt) === state.activeFilter.value);
+          }
+        }
+
+        const q = state.searchQuery.trim().toLowerCase();
+        if (q) {
+          list = list.filter((n) => {
+            const inTitle = (n.title || '').toLowerCase().includes(q);
+            const inContent = (n.content || '').toLowerCase().includes(q);
+            const inVoice = getVoiceMeta(n.voice).name.toLowerCase().includes(q);
+            const inFollow = (n.followups || []).some((f) => (f.text || '').toLowerCase().includes(q));
+            return inTitle || inContent || inVoice || inFollow;
+          });
+        }
+
+        list.sort((a, b) => {
+          let cmp = 0;
+          if (state.sortField === 'createdAt') {
+            cmp = (a.createdAt || 0) - (b.createdAt || 0);
+          } else if (state.sortField === 'voice') {
+            cmp = getVoiceMeta(a.voice).name.localeCompare(getVoiceMeta(b.voice).name, 'zh-CN');
+          } else if (state.sortField === 'length') {
+            cmp = (a.content || '').length - (b.content || '').length;
+          }
+          return state.sortDir === 'asc' ? cmp : -cmp;
+        });
+
+        return list;
+      }
+
+      // ---------- 渲染函数 ----------
+      function renderComposerVoices() {
+        const wrap = document.getElementById('composerVoicePicker');
+        wrap.innerHTML = VOICES.map((v) => {
+          const active = state.selectedVoice === v.id;
+          return `
+            <button
+              type="button"
+              data-pick-voice="${v.id}"
+              class="voice-pill cursor-pointer transition-all"
+              style="
+                background:${active ? v.bg : '#16191d'};
+                border:1px solid ${active ? v.border : 'rgba(200,164,93,0.22)'};
+                color:${active ? v.text : '#9e978c'};
+                box-shadow:${active ? '0 0 0 1px rgba(230,200,131,0.35)' : 'none'};
+              "
+            >${v.name}</button>
+          `;
+        }).join('');
+      }
+
+      function renderComposerImages() {
+        const wrap = document.getElementById('composerImagePreview');
+        if (!state.pendingImages.length) {
+          wrap.classList.add('hidden');
+          wrap.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = state.pendingImages
+          .map(
+            (src, idx) => `
+            <div class="relative group w-20 h-20 rounded-sm overflow-hidden border border-[var(--gold-dim)] bg-[#0f1113]">
+              <img src="${src}" alt="待附加贴图" class="w-full h-full object-cover" />
+              <button
+                type="button"
+                data-remove-pending-img="${idx}"
+                class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-[#f3ede2] flex items-center justify-center text-xs hover:bg-[#9e2a22]"
+                aria-label="移除图片"
+              >×</button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderSidebar() {
+        document.getElementById('cntAll').textContent = state.notes.length;
+        document.getElementById('cntImages').textContent = state.notes.filter((n) => n.images && n.images.length).length;
+        document.getElementById('cntFollowups').textContent = state.notes.filter((n) => n.followups && n.followups.length).length;
+        document.getElementById('cntTrash').textContent = state.trash.length;
+
+        // 心声分类树
+        const voiceUl = document.getElementById('groupVoices');
+        voiceUl.innerHTML = VOICES.map((v) => {
+          const cnt = state.notes.filter((n) => (n.voice || 'necktie') === v.id).length;
+          const active = state.activeFilter.type === 'voice' && state.activeFilter.value === v.id;
+          return `
+            <li>
+              <button
+                type="button"
+                data-filter-type="voice"
+                data-filter-value="${v.id}"
+                class="tree-item ${active ? 'tree-item-active' : 'text-[var(--text-main)]'} w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px]"
+              >
+                <span class="flex items-center gap-2 truncate">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${v.border}"></span>
+                  <span class="truncate">${v.name}</span>
+                </span>
+                <span class="font-mono-disco text-xs ${active ? 'opacity-90' : 'text-[var(--text-dim)]'}">${cnt}</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+
+        // 月份归档树
+        const monthMap = {};
+        state.notes.forEach((n) => {
+          const mk = getMonthKey(n.createdAt);
+          monthMap[mk] = (monthMap[mk] || 0) + 1;
+        });
+        const months = Object.keys(monthMap).sort().reverse();
+        const monthUl = document.getElementById('groupMonths');
+        if (!months.length) {
+          monthUl.innerHTML = `<li class="px-2.5 py-1.5 text-xs text-[var(--text-dim)]">暂无归档月份</li>`;
+        } else {
+          monthUl.innerHTML = months
+            .map((mk) => {
+              const active = state.activeFilter.type === 'month' && state.activeFilter.value === mk;
+              return `
+                <li>
+                  <button
+                    type="button"
+                    data-filter-type="month"
+                    data-filter-value="${mk}"
+                    class="tree-item ${active ? 'tree-item-active' : 'text-[var(--teal)]'} w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-left text-[13px]"
+                  >
+                    <span class="font-mono-disco">${mk}</span>
+                    <span class="font-mono-disco text-xs ${active ? 'opacity-90' : 'text-[var(--text-dim)]'}">${monthMap[mk]}</span>
+                  </button>
+                </li>
+              `;
+            })
+            .join('');
+        }
+
+        // 同步总览组选中态
+        document.querySelectorAll('#groupOverview button[data-filter-type]').forEach((btn) => {
+          const t = btn.getAttribute('data-filter-type');
+          const active = state.activeFilter.type === t;
+          btn.classList.toggle('tree-item-active', active);
+          if (!active) {
+            btn.classList.add('text-[var(--text-main)]');
+          }
+        });
+      }
+
+      function renderStatsAndMeta(filteredList) {
+        const totalWords = countTotalWords(state.notes);
+        const totalFollowups = state.notes.reduce((s, n) => s + (n.followups ? n.followups.length : 0), 0);
+
+        document.getElementById('topStatCount').textContent = state.notes.length;
+        document.getElementById('topStatWords').textContent = totalWords.toLocaleString('zh-CN');
+        document.getElementById('statAdded').textContent = state.notes.length;
+        document.getElementById('statFollows').textContent = totalFollowups;
+        document.getElementById('statDeleted').textContent = state.trash.length;
+        document.getElementById('metaFilteredCount').textContent = filteredList.length;
+
+        if (state.notes.length) {
+          const latest = [...state.notes].sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt))[0];
+          document.getElementById('metaLastUpdated').textContent = formatDateTime(latest.updatedAt || latest.createdAt);
+        } else {
+          document.getElementById('metaLastUpdated').textContent = '尚无记录';
+        }
+
+        // 分类标签与面包屑
+        let catLabel = '全部手记';
+        if (state.activeFilter.type === 'hasImage') catLabel = '含贴图档案';
+        else if (state.activeFilter.type === 'hasFollowup') catLabel = '有后续批注';
+        else if (state.activeFilter.type === 'trash') catLabel = '废纸篓';
+        else if (state.activeFilter.type === 'voice') catLabel = getVoiceMeta(state.activeFilter.value).name;
+        else if (state.activeFilter.type === 'month') catLabel = `${state.activeFilter.value} 归档`;
+
+        document.getElementById('metaActiveCategory').textContent = catLabel;
+        document.getElementById('breadcrumbCurrent').textContent = `恐怖领带 · ${catLabel}`;
+        document.getElementById('archiveHeading').textContent =
+          state.activeFilter.type === 'trash' ? '废纸篓' : `往日手记 · ${catLabel}`;
+
+        const hasActiveFilter = state.activeFilter.type !== 'all' || state.searchQuery.trim() !== '';
+        document.getElementById('clearFilterBtn').classList.toggle('hidden', !hasActiveFilter);
+        document.getElementById('trashBanner').classList.toggle('hidden', state.activeFilter.type !== 'trash');
+
+        document.getElementById('lastBackupLabel').textContent = state.lastBackupAt
+          ? `上次导出：${formatDateTime(state.lastBackupAt)}`
+          : '尚未导出备份';
+      }
+
+      function renderNotes(filteredList) {
+        const container = document.getElementById('notesContainer');
+        const isTrash = state.activeFilter.type === 'trash';
+
+        if (!filteredList.length) {
+          const isCompletelyEmpty = !isTrash && state.notes.length === 0 && !state.searchQuery.trim();
+          container.innerHTML = `
+            <div class="gold-panel rounded-sm p-8 text-center space-y-3">
+              <div class="w-11 h-11 mx-auto rounded-full bg-[#121518] border border-[var(--gold-dim)] flex items-center justify-center text-[var(--gold)]">
+                <i data-lucide="${isTrash ? 'trash-2' : 'book-dashed'}" class="w-5 h-5"></i>
+              </div>
+              <p class="font-serif-disco text-sm text-[var(--text-main)]">
+                ${
+                  isTrash
+                    ? '废纸篓里空空如也。'
+                    : isCompletelyEmpty
+                    ? '这里会按日期收好你写下的片刻。'
+                    : '没有找到符合当前筛选或关键词的手记。'
+                }
+              </p>
+              ${
+                isCompletelyEmpty
+                  ? `
+                  <p class="text-xs text-[var(--text-dim)]">
+                    在上方“丢一句”写下今晚的第一段随笔，或先载入两条极乐迪斯科风格示例体验卡片与百科表格视图。
+                  </p>
+                  <div class="pt-1">
+                    <button
+                      id="loadSampleBtn"
+                      type="button"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-sm bg-[#21252b] hover:bg-[#2c323b] border border-[var(--gold-dim)] text-[var(--gold-bright)] transition-colors"
+                    >
+                      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                      载入 2 条示例体验
+                    </button>
+                  </div>
+                `
+                  : ''
+              }
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        if (state.viewMode === 'table') {
+          renderTableView(container, filteredList, isTrash);
+        } else {
+          renderCardsView(container, filteredList, isTrash);
+        }
+        lucide.createIcons();
+      }
+
+      function renderCardsView(container, list, isTrash) {
+        // 按日期分组
+        const groups = {};
+        list.forEach((note) => {
+          const dk = formatDateCN(note.createdAt);
+          if (!groups[dk]) groups[dk] = [];
+          groups[dk].push(note);
+        });
+
+        container.innerHTML = Object.entries(groups)
+          .map(([dateLabel, items]) => {
+            const cardsHtml = items
+              .map((note) => {
+                const v = getVoiceMeta(note.voice);
+                const isEditing = state.editingNoteId === note.id;
+                const showFollowupBox = state.openFollowupNoteId === note.id;
+                const imgs = Array.isArray(note.images) ? note.images : [];
+                const followups = Array.isArray(note.followups) ? note.followups : [];
+
+                return `
+                  <article class="gold-panel rounded-sm overflow-hidden transition-colors hover:border-[var(--gold)]/70">
+                    <!-- 卡片顶部元信息条 -->
+                    <div class="px-4 py-2 bg-[#13161a] border-b border-[var(--gold-faint)] flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="voice-pill" style="background:${v.bg}; border:1px solid ${v.border}; color:${v.text};">
+                          ${v.name}
+                        </span>
+                        <span class="font-mono-disco text-[11px] text-[var(--text-dim)]">${formatDateTime(note.createdAt)}</span>
+                        ${
+                          note.updatedAt && note.updatedAt !== note.createdAt
+                            ? `<span class="text-[10px] text-[var(--text-dim)]">(已修订)</span>`
+                            : ''
+                        }
+                      </div>
+                      <div class="flex items-center gap-1.5 text-xs">
+                        ${
+                          isTrash
+                            ? `
+                            <button type="button" data-restore-id="${note.id}" class="px-2 py-0.5 rounded-sm bg-[#1f3329] hover:bg-[#294436] text-[#9be2b8] border border-[#4a8564]">恢复</button>
+                            <button type="button" data-purge-id="${note.id}" class="px-2 py-0.5 rounded-sm bg-[#3a1b19] hover:bg-[#522421] text-[#f2a6a0] border border-[#9e2a22]">彻底删除</button>
+                          `
+                            : `
+                            <button type="button" data-toggle-followup="${note.id}" class="px-2 py-0.5 rounded-sm hover:bg-white/5 text-[var(--teal)] hover:text-[var(--teal-hover)]">
+                              + 后续${followups.length ? ` (${followups.length})` : ''}
+                            </button>
+                            <button type="button" data-edit-id="${note.id}" class="px-2 py-0.5 rounded-sm hover:bg-white/5 text-[var(--gold)] hover:text-[var(--gold-bright)]">编辑</button>
+                            <button type="button" data-trash-id="${note.id}" class="px-2 py-0.5 rounded-sm hover:bg-white/5 text-[var(--text-dim)] hover:text-[#e5736b]">删除</button>
+                          `
+                        }
+                      </div>
+                    </div>
+
+                    <!-- 卡片正文或编辑态 -->
+                    <div class="p-4 space-y-3">
+                      ${
+                        isEditing
+                          ? `
+                          <div class="space-y-2.5">
+                            <input
+                              type="text"
+                              id="editTitle_${note.id}"
+                              value="${escapeHtml(note.title || '')}"
+                              placeholder="标题（可选）"
+                              class="w-full bg-[#101316] border border-[var(--gold-dim)] rounded-sm px-3 py-1.5 text-sm text-[#f3ede2] focus:outline-none"
+                            />
+                            <textarea
+                              id="editBody_${note.id}"
+                              rows="4"
+                              class="w-full bg-[#101316] border border-[var(--gold-dim)] rounded-sm px-3 py-2 text-sm text-[#f3ede2] focus:outline-none"
+                            >${escapeHtml(note.content || '')}</textarea>
+                            <div class="flex justify-end gap-2">
+                              <button type="button" data-cancel-edit class="px-3 py-1 text-xs rounded-sm bg-[#21252b] text-[var(--text-sub)]">取消</button>
+                              <button type="button" data-save-edit="${note.id}" class="px-3.5 py-1 text-xs font-bold rounded-sm bg-[var(--rust)] text-[#fff8ee]">保存修改</button>
+                            </div>
+                          </div>
+                        `
+                          : `
+                          ${
+                            note.title
+                              ? `<h3 class="font-serif-disco text-base font-bold text-[#f6efe3] tracking-wide">${escapeHtml(note.title)}</h3>`
+                              : ''
+                          }
+                          <div class="text-sm leading-7 text-[#e3dcd0] whitespace-pre-wrap break-words">${escapeHtml(note.content)}</div>
+                          ${
+                            imgs.length
+                              ? `
+                              <div class="flex flex-wrap gap-2.5 pt-1">
+                                ${imgs
+                                  .map(
+                                    (src) => `
+                                    <button type="button" data-lightbox-src="${src}" class="group relative w-28 h-24 rounded-sm overflow-hidden border border-[var(--gold-dim)] bg-[#0f1113]">
+                                      <img src="${src}" alt="手记贴图" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                    </button>
+                                  `
+                                  )
+                                  .join('')}
+                              </div>
+                            `
+                              : ''
+                          }
+                        `
+                      }
+
+                      <!-- 后续批注列表 -->
+                      ${
+                        followups.length
+                          ? `
+                          <div class="mt-3 pt-3 border-t border-[var(--gold-faint)] space-y-2">
+                            <div class="font-mono-disco text-[10px] tracking-widest uppercase text-[var(--gold)]">FOLLOW-UP · 后续批注</div>
+                            ${followups
+                              .map(
+                                (f) => `
+                                <div class="bg-[#121518] border-l-2 border-[var(--teal)] px-3 py-2 text-xs text-[#d6cfc2] flex items-start justify-between gap-2">
+                                  <div class="space-y-1 min-w-0">
+                                    <div class="whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(f.text)}</div>
+                                    <div class="font-mono-disco text-[10px] text-[var(--text-dim)]">${formatDateTime(f.createdAt)}</div>
+                                  </div>
+                                  ${
+                                    !isTrash
+                                      ? `<button type="button" data-del-followup="${note.id}|${f.id}" class="text-[var(--text-dim)] hover:text-[#e5736b] shrink-0" title="删除此条后续">×</button>`
+                                      : ''
+                                  }
+                                </div>
+                              `
+                              )
+                              .join('')}
+                          </div>
+                        `
+                          : ''
+                      }
+
+                      <!-- 新增后续输入框 -->
+                      ${
+                        showFollowupBox && !isTrash
+                          ? `
+                          <div class="mt-2 pt-2.5 border-t border-[var(--gold-faint)] flex gap-2">
+                            <input
+                              type="text"
+                              id="followupInput_${note.id}"
+                              placeholder="补一句后续想法..."
+                              class="flex-1 min-w-0 bg-[#101316] border border-[var(--gold-dim)] rounded-sm px-3 py-1.5 text-xs text-[#f3ede2] placeholder-[#6e6961] focus:outline-none"
+                            />
+                            <button
+                              type="button"
+                              data-submit-followup="${note.id}"
+                              class="px-3 py-1.5 text-xs font-bold rounded-sm bg-[var(--rust)] hover:bg-[var(--rust-hover)] text-[#fff8ee] shrink-0"
+                            >
+                              记下后续
+                            </button>
+                          </div>
+                        `
+                          : ''
+                      }
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="space-y-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono-disco text-xs font-bold tracking-wider px-2.5 py-0.5 bg-[#231917] border border-[var(--gold-dim)] text-[var(--gold-bright)] rounded-sm">
+                    ${dateLabel}
+                  </span>
+                  <div class="h-px flex-1 bg-[var(--gold-faint)]"></div>
+                </div>
+                <div class="space-y-3">${cardsHtml}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // VG百科高对比白底红头数据表格视图
+      function renderTableView(container, list, isTrash) {
+        const sortIcon = (field) => {
+          if (state.sortField !== field) return '↕';
+          return state.sortDir === 'asc' ? '↑' : '↓';
+        };
+
+        const rows = list
+          .map((note) => {
+            const v = getVoiceMeta(note.voice);
+            const titleText = note.title ? note.title : (note.content || '').slice(0, 22) + ((note.content || '').length > 22 ? '…' : '');
+            const snippet = (note.content || '').slice(0, 72) + ((note.content || '').length > 72 ? '…' : '');
+            const imgs = Array.isArray(note.images) ? note.images : [];
+            const follows = Array.isArray(note.followups) ? note.followups : [];
+
+            return `
+              <tr>
+                <td class="min-w-[180px]">
+                  <div class="font-serif-disco font-bold text-[#7c2619] text-sm">${escapeHtml(titleText)}</div>
+                  <div class="text-xs text-[#3b3732] mt-1 leading-relaxed break-words">${escapeHtml(snippet)}</div>
+                  ${
+                    follows.length
+                      ? `<div class="mt-1 text-[11px] text-[#286675] font-medium">含 ${follows.length} 条后续批注</div>`
+                      : ''
+                  }
+                </td>
+                <td class="whitespace-nowrap">
+                  <span class="voice-pill" style="background:${v.bg}; border:1px solid ${v.border}; color:${v.text};">${v.name}</span>
+                  <div class="font-mono-disco text-[10px] text-[#6d665c] mt-1">${v.en}</div>
+                </td>
+                <td class="whitespace-nowrap">
+                  ${
+                    imgs.length
+                      ? `<button type="button" data-lightbox-src="${imgs[0]}" class="w-11 h-11 rounded-sm overflow-hidden border border-[#8f241c] inline-block"><img src="${imgs[0]}" alt="缩略图" class="w-full h-full object-cover" /></button>`
+                      : `<span class="text-xs text-[#8a8275]">—</span>`
+                  }
+                </td>
+                <td class="whitespace-nowrap font-mono-disco text-xs text-[#286675]">
+                  ${formatDateTime(note.createdAt)}
+                </td>
+                <td class="whitespace-nowrap font-mono-disco text-xs text-[#3b3732]">
+                  ${(note.content || '').length} 字
+                </td>
+                <td class="whitespace-nowrap text-xs">
+                  ${
+                    isTrash
+                      ? `
+                      <button type="button" data-restore-id="${note.id}" class="text-[#1f6b43] hover:underline font-semibold mr-2">恢复</button>
+                      <button type="button" data-purge-id="${note.id}" class="text-[#9e2a22] hover:underline font-semibold">清除</button>
+                    `
+                      : `
+                      <button type="button" data-view-in-cards="${note.id}" class="text-[#286675] hover:underline font-semibold mr-2">展开</button>
+                      <button type="button" data-trash-id="${note.id}" class="text-[#9e2a22] hover:underline">删除</button>
+                    `
+                  }
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-sm border border-[var(--gold)] shadow-lg">
+            <table class="vg-table">
+              <thead>
+                <tr>
+                  <th>标题 / 摘录</th>
+                  <th class="cursor-pointer hover:bg-[#b8332a]" data-sort-col="voice">心声 ${sortIcon('voice')}</th>
+                  <th>贴图</th>
+                  <th class="cursor-pointer hover:bg-[#b8332a]" data-sort-col="createdAt">记录时间 ${sortIcon('createdAt')}</th>
+                  <th class="cursor-pointer hover:bg-[#b8332a]" data-sort-col="length">字数 ${sortIcon('length')}</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderRewind() {
+        const body = document.getElementById('rewindBody');
+        if (!state.rewindNoteId) {
+          body.innerHTML = `<p class="text-[var(--text-sub)]">从以前的日子里，翻一张纸条。</p>`;
+          return;
+        }
+        const found = state.notes.find((n) => n.id === state.rewindNoteId);
+        if (!found) {
+          state.rewindNoteId = null;
+          body.innerHTML = `<p class="text-[var(--text-sub)]">从以前的日子里，翻一张纸条。</p>`;
+          return;
+        }
+        const v = getVoiceMeta(found.voice);
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="voice-pill" style="background:${v.bg}; border:1px solid ${v.border}; color:${v.text};">${v.name}</span>
+              <span class="font-mono-disco text-[10px] text-[var(--text-dim)]">${formatDateCN(found.createdAt)}</span>
+            </div>
+            ${found.title ? `<div class="font-serif-disco font-bold text-sm text-[#f3ede2]">${escapeHtml(found.title)}</div>` : ''}
+            <p class="text-xs leading-relaxed text-[#dfd8cb] whitespace-pre-wrap break-words bg-[#101316] p-2.5 rounded-sm border-l-2 border-[var(--rust)]">${escapeHtml(found.content)}</p>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        const filtered = getFilteredNotes();
+        renderComposerVoices();
+        renderComposerImages();
+        renderSidebar();
+        renderStatsAndMeta(filtered);
+        renderNotes(filtered);
+        renderRewind();
+
+        // 同步视图切换按钮样式
+        const cardsBtn = document.getElementById('viewCardsBtn');
+        const tableBtn = document.getElementById('viewTableBtn');
+        if (state.viewMode === 'cards') {
+          cardsBtn.className = 'px-2.5 py-1 text-xs font-medium flex items-center gap-1 bg-[var(--rust)] text-[#fff8ee]';
+          tableBtn.className = 'px-2.5 py-1 text-xs font-medium flex items-center gap-1 text-[var(--text-sub)] hover:text-[#f3ede2]';
+        } else {
+          tableBtn.className = 'px-2.5 py-1 text-xs font-medium flex items-center gap-1 bg-[var(--rust)] text-[#fff8ee]';
+          cardsBtn.className = 'px-2.5 py-1 text-xs font-medium flex items-center gap-1 text-[var(--text-sub)] hover:text-[#f3ede2]';
+        }
+      }
+
+      // ---------- 业务动作 ----------
+      function saveNewNote() {
+        const bodyEl = document.getElementById('noteBodyInput');
+        const titleEl = document.getElementById('noteTitleInput');
+        const content = bodyEl.value.trim();
+        const title = state.showTitleInput ? titleEl.value.trim() : '';
+
+        if (!content && !state.pendingImages.length) {
+          showToast('先写下一句话，或贴一张图再收好吧。', 'warn');
+          bodyEl.focus();
+          return;
+        }
+
+        const now = Date.now();
+        const note = {
+          id: uid(),
+          title,
+          content: content || '（仅贴图记录）',
+          voice: state.selectedVoice,
+          images: [...state.pendingImages],
+          followups: [],
+          createdAt: now,
+          updatedAt: now
+        };
+
+        state.notes.unshift(note);
+        bodyEl.value = '';
+        titleEl.value = '';
+        state.pendingImages = [];
+        document.getElementById('composerCharCount').textContent = '0 字';
+        if (state.activeFilter.type === 'trash') {
+          state.activeFilter = { type: 'all', value: '' };
+        }
+        persistState();
+        renderAll();
+        showToast('已收好到今晚的手记档案。');
+      }
+
+      function handleImageFiles(files) {
+        Array.from(files || []).forEach((file) => {
+          if (!file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              // 压缩到最大边 1080px，避免撑爆 localStorage
+              const maxSide = 1080;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w > h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              state.pendingImages.push(dataUrl);
+              renderComposerImages();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function loadSampleNotes() {
+        const now = Date.now();
+        state.notes = [
+          {
+            id: uid(),
+            title: '马丁内斯海风与失眠的第三杯茶',
+            content:
+              '凌晨一点半，窗外的路灯在潮湿的路面上拉出一道像油画刮刀抹开的琥珀色反光。原本想整理本周的待办，最后还是把耳机音量调小，听着远处的风声发了二十分钟呆。',
+            voice: 'inland',
+            images: [],
+            followups: [
+              {
+                id: uid(),
+                text: '第二天早上回看：那阵风确实把脑子里的杂音吹散了不少。',
+                createdAt: now - 3600 * 1000 * 6
+              }
+            ],
+            createdAt: now - 3600 * 1000 * 24,
+            updatedAt: now - 3600 * 1000 * 6
+          },
+          {
+            id: uid(),
+            title: '关于“最后一盏灯”的备忘',
+            content:
+              '有些念头白天太吵听不清，只有等整栋楼都暗下来、屏幕和台灯成为最后的光源时，它们才会慢悠悠地浮出水面。留一处只存在本机的角落，不用发给任何人看，本身就很踏实。',
+            voice: 'necktie',
+            images: [],
+            followups: [],
+            createdAt: now - 3600 * 1000 * 72,
+            updatedAt: now - 3600 * 1000 * 72
+          }
+        ];
+        persistState();
+        renderAll();
+        showToast('已载入 2 条示例手记，可随时编辑、筛选或删除。');
+      }
+
+      function exportBackup() {
+        const now = Date.now();
+        state.lastBackupAt = now;
+        persistState();
+        renderStatsAndMeta(getFilteredNotes());
+
+        const payload = {
+          app: 'CROWNHEAD_HORRIFIC_NECKTIE',
+          version: 2,
+          exportedAt: new Date(now).toISOString(),
+          notes: state.notes,
+          trash: state.trash
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const pad = (n) => String(n).padStart(2, '0');
+        const d = new Date(now);
+        a.href = url;
+        a.download = `crownhead-backup-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSON 备份已导出（含图片、后续与废纸篓）。');
+      }
+
+      function normalizeImportedNote(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const text = raw.content || raw.text || raw.body || '';
+        const title = raw.title || '';
+        if (!text && !title && !(Array.isArray(raw.images) && raw.images.length)) return null;
+        const created = raw.createdAt
+          ? typeof raw.createdAt === 'number'
+            ? raw.createdAt
+            : Date.parse(raw.createdAt) || Date.now()
+          : Date.now();
+        return {
+          id: raw.id || uid(),
+          title,
+          content: text || '（空正文）',
+          voice: VOICES.some((v) => v.id === raw.voice) ? raw.voice : 'necktie',
+          images: Array.isArray(raw.images) ? raw.images : raw.image ? [raw.image] : [],
+          followups: Array.isArray(raw.followups)
+            ? raw.followups.map((f) =>
+                typeof f === 'string'
+                  ? { id: uid(), text: f, createdAt: created }
+                  : { id: f.id || uid(), text: f.text || f.content || '', createdAt: f.createdAt || created }
+              )
+            : [],
+          createdAt: created,
+          updatedAt: raw.updatedAt || created
+        };
+      }
+
+      function importBackupFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            let incomingNotes = [];
+            let incomingTrash = [];
+            if (Array.isArray(parsed)) {
+              // 兼容旧站纯数组 JSON
+              incomingNotes = parsed.map(normalizeImportedNote).filter(Boolean);
+            } else if (parsed && typeof parsed === 'object') {
+              const rawNotes = parsed.notes || parsed.entries || parsed.logs || parsed.items || [];
+              const rawTrash = parsed.trash || parsed.deleted || [];
+              incomingNotes = (Array.isArray(rawNotes) ? rawNotes : []).map(normalizeImportedNote).filter(Boolean);
+              incomingTrash = (Array.isArray(rawTrash) ? rawTrash : []).map(normalizeImportedNote).filter(Boolean);
+            }
+
+            if (!incomingNotes.length && !incomingTrash.length) {
+              showToast('未在 JSON 中识别到手记数据。', 'warn');
+              return;
+            }
+
+            const existingIds = new Set([...state.notes.map((n) => n.id), ...state.trash.map((n) => n.id)]);
+            let addedNotes = 0;
+            incomingNotes.forEach((n) => {
+              if (!existingIds.has(n.id)) {
+                state.notes.push(n);
+                existingIds.add(n.id);
+                addedNotes++;
+              }
+            });
+            incomingTrash.forEach((n) => {
+              if (!existingIds.has(n.id)) {
+                state.trash.push(n);
+                existingIds.add(n.id);
+              }
+            });
+
+            persistState();
+            renderAll();
+            showToast(`导入成功：新增 ${addedNotes} 篇手记。`);
+          } catch (err) {
+            showToast('JSON 文件格式无法解析，请检查文件。', 'error');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function rollWhiteCheck() {
+        const badge = document.getElementById('diceReadout');
+        badge.classList.remove('dice-rolling');
+        void badge.offsetWidth;
+        badge.classList.add('dice-rolling');
+
+        const d1 = Math.floor(Math.random() * 6) + 1;
+        const d2 = Math.floor(Math.random() * 6) + 1;
+        const sum = d1 + d2;
+        const pick = CHECK_PROMPTS[Math.floor(Math.random() * CHECK_PROMPTS.length)];
+        const resultLabel = sum >= 7 ? '检定成功' : '微弱低语';
+
+        badge.textContent = `${d1}+${d2}=${sum}`;
+        state.currentPromptText = pick.text.replace(/^“|”$/g, '');
+        document.getElementById('necktieWhisper').innerHTML =
+          `<span class="font-mono-disco text-[10px] text-[var(--teal)]">[${pick.voice} · ${resultLabel}]</span><br/>${escapeHtml(pick.text)}`;
+      }
+
+      function triggerRewind() {
+        if (!state.notes.length) {
+          showToast('还没有往日手记可翻，先丢一句吧。', 'warn');
+          return;
+        }
+        let pool = state.notes;
+        if (state.notes.length > 1 && state.rewindNoteId) {
+          pool = state.notes.filter((n) => n.id !== state.rewindNoteId);
+        }
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        state.rewindNoteId = chosen.id;
+        renderRewind();
+      }
+
+      // ---------- 事件绑定 ----------
+      function bindEvents() {
+        // 移动端目录抽屉
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+          document.getElementById('leftSidebar').classList.toggle('mobile-drawer-closed');
+        });
+
+        // 面包屑复位
+        document.querySelectorAll('[data-nav-reset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeFilter = { type: 'all', value: '' };
+            state.searchQuery = '';
+            document.getElementById('sidebarSearchInput').value = '';
+            document.getElementById('archiveSearchInput').value = '';
+            renderAll();
+          });
+        });
+
+        // 左侧目录折叠
+        document.querySelectorAll('[data-tree-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-tree-toggle');
+            const target = document.getElementById(targetId);
+            const chev = document.querySelector(`[data-chevron="${targetId}"]`);
+            if (target) target.classList.toggle('hidden');
+            if (chev) chev.classList.toggle('-rotate-90');
+          });
+        });
+
+        // 左侧目录筛选（事件委托）
+        document.getElementById('leftSidebar').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-filter-type]');
+          if (!btn) return;
+          state.activeFilter = {
+            type: btn.getAttribute('data-filter-type'),
+            value: btn.getAttribute('data-filter-value') || ''
+          };
+          renderAll();
+          if (window.innerWidth < 1024) {
+            document.getElementById('leftSidebar').classList.add('mobile-drawer-closed');
+          }
+        });
+
+        // 同步两个搜索框
+        const syncSearch = (val) => {
+          state.searchQuery = val;
+          document.getElementById('sidebarSearchInput').value = val;
+          document.getElementById('archiveSearchInput').value = val;
+          renderAll();
+        };
+        document.getElementById('sidebarSearchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+        document.getElementById('archiveSearchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+        document.getElementById('sidebarSearchBtn').addEventListener('click', () => {
+          syncSearch(document.getElementById('sidebarSearchInput').value);
+          document.getElementById('archiveHeading').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 撰写区：心声选择
+        document.getElementById('composerVoicePicker').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-pick-voice]');
+          if (!btn) return;
+          state.selectedVoice = btn.getAttribute('data-pick-voice');
+          renderComposerVoices();
+        });
+
+        // 撰写区：字数统计 & 快捷键
+        const bodyEl = document.getElementById('noteBodyInput');
+        bodyEl.addEventListener('input', () => {
+          document.getElementById('composerCharCount').textContent = `${bodyEl.value.length} 字`;
+        });
+        bodyEl.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            saveNewNote();
+          }
+        });
+
+        // 撰写区：加标题开关
+        document.getElementById('toggleTitleBtn').addEventListener('click', () => {
+          state.showTitleInput = !state.showTitleInput;
+          document.getElementById('titleInputWrap').classList.toggle('hidden', !state.showTitleInput);
+          document.getElementById('toggleTitleLabel').textContent = state.showTitleInput ? '收起标题' : '加标题';
+          if (state.showTitleInput) {
+            document.getElementById('noteTitleInput').focus();
+          }
+        });
+
+        // 撰写区：贴图上传与移除
+        document.getElementById('imageFileInput').addEventListener('change', (e) => {
+          handleImageFiles(e.target.files);
+          e.target.value = '';
+        });
+        document.getElementById('composerImagePreview').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-remove-pending-img]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-remove-pending-img'));
+          state.pendingImages.splice(idx, 1);
+          renderComposerImages();
+        });
+
+        // 收好按钮
+        document.getElementById('saveNoteBtn').addEventListener('click', saveNewNote);
+
+        // 视图切换
+        document.getElementById('viewCardsBtn').addEventListener('click', () => {
+          state.viewMode = 'cards';
+          renderAll();
+        });
+        document.getElementById('viewTableBtn').addEventListener('click', () => {
+          state.viewMode = 'table';
+          renderAll();
+        });
+
+        // 清除筛选
+        document.getElementById('clearFilterBtn').addEventListener('click', () => {
+          state.activeFilter = { type: 'all', value: '' };
+          syncSearch('');
+        });
+
+        // 清空废纸篓
+        document.getElementById('emptyTrashBtn').addEventListener('click', () => {
+          if (!state.trash.length) return;
+          openConfirm('清空废纸篓', `确定要彻底删除废纸篓中的 ${state.trash.length} 篇手记吗？此操作无法撤销。`, () => {
+            state.trash = [];
+            persistState();
+            renderAll();
+            showToast('废纸篓已清空。');
+          });
+        });
+
+        // 列表区事件委托（卡片与表格共用）
+        document.getElementById('notesContainer').addEventListener('click', (e) => {
+          const sampleBtn = e.target.closest('#loadSampleBtn');
+          if (sampleBtn) {
+            loadSampleNotes();
+            return;
+          }
+
+          // 表格列排序
+          const sortTh = e.target.closest('th[data-sort-col]');
+          if (sortTh) {
+            const field = sortTh.getAttribute('data-sort-col');
+            if (state.sortField === field) {
+              state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+              state.sortField = field;
+              state.sortDir = 'desc';
+            }
+            renderAll();
+            return;
+          }
+
+          // 从表格切回卡片展开
+          const viewCardBtn = e.target.closest('button[data-view-in-cards]');
+          if (viewCardBtn) {
+            state.viewMode = 'cards';
+            renderAll();
+            return;
+          }
+
+          // 灯箱看大图
+          const lbBtn = e.target.closest('button[data-lightbox-src]');
+          if (lbBtn) {
+            document.getElementById('lightboxImg').src = lbBtn.getAttribute('data-lightbox-src');
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            return;
+          }
+
+          // 移入废纸篓
+          const trashBtn = e.target.closest('button[data-trash-id]');
+          if (trashBtn) {
+            const id = trashBtn.getAttribute('data-trash-id');
+            const idx = state.notes.findIndex((n) => n.id === id);
+            if (idx > -1) {
+              const [removed] = state.notes.splice(idx, 1);
+              removed.deletedAt = Date.now();
+              state.trash.unshift(removed);
+              persistState();
+              renderAll();
+              showToast('已移入废纸篓，可随时恢复。');
+            }
+            return;
+          }
+
+          // 恢复
+          const restoreBtn = e.target.closest('button[data-restore-id]');
+          if (restoreBtn) {
+            const id = restoreBtn.getAttribute('data-restore-id');
+            const idx = state.trash.findIndex((n) => n.id === id);
+            if (idx > -1) {
+              const [restored] = state.trash.splice(idx, 1);
+              delete restored.deletedAt;
+              state.notes.unshift(restored);
+              persistState();
+              renderAll();
+              showToast('手记已恢复到往日档案。');
+            }
+            return;
+          }
+
+          // 彻底删除
+          const purgeBtn = e.target.closest('button[data-purge-id]');
+          if (purgeBtn) {
+            const id = purgeBtn.getAttribute('data-purge-id');
+            openConfirm('彻底删除', '确定彻底删除这篇手记吗？删除后将无法找回。', () => {
+              state.trash = state.trash.filter((n) => n.id !== id);
+              persistState();
+              renderAll();
+              showToast('已彻底删除。');
+            });
+            return;
+          }
+
+          // 编辑
+          const editBtn = e.target.closest('button[data-edit-id]');
+          if (editBtn) {
+            state.editingNoteId = editBtn.getAttribute('data-edit-id');
+            renderAll();
+            return;
+          }
+          if (e.target.closest('button[data-cancel-edit]')) {
+            state.editingNoteId = null;
+            renderAll();
+            return;
+          }
+          const saveEditBtn = e.target.closest('button[data-save-edit]');
+          if (saveEditBtn) {
+            const id = saveEditBtn.getAttribute('data-save-edit');
+            const note = state.notes.find((n) => n.id === id);
+            if (note) {
+              const tEl = document.getElementById(`editTitle_${id}`);
+              const bEl = document.getElementById(`editBody_${id}`);
+              const nextBody = (bEl ? bEl.value : '').trim();
+              if (!nextBody) {
+                showToast('正文不能为空。', 'warn');
+                return;
+              }
+              note.title = tEl ? tEl.value.trim() : '';
+              note.content = nextBody;
+              note.updatedAt = Date.now();
+              state.editingNoteId = null;
+              persistState();
+              renderAll();
+              showToast('修改已保存。');
+            }
+            return;
+          }
+
+          // 后续开关与提交
+          const toggleFol = e.target.closest('button[data-toggle-followup]');
+          if (toggleFol) {
+            const id = toggleFol.getAttribute('data-toggle-followup');
+            state.openFollowupNoteId = state.openFollowupNoteId === id ? null : id;
+            renderAll();
+            if (state.openFollowupNoteId) {
+              const inp = document.getElementById(`followupInput_${id}`);
+              if (inp) inp.focus();
+            }
+            return;
+          }
+          const submitFol = e.target.closest('button[data-submit-followup]');
+          if (submitFol) {
+            const id = submitFol.getAttribute('data-submit-followup');
+            const inp = document.getElementById(`followupInput_${id}`);
+            const text = (inp ? inp.value : '').trim();
+            if (!text) {
+              showToast('先写一句后续吧。', 'warn');
+              return;
+            }
+            const note = state.notes.find((n) => n.id === id);
+            if (note) {
+              if (!Array.isArray(note.followups)) note.followups = [];
+              note.followups.push({ id: uid(), text, createdAt: Date.now() });
+              note.updatedAt = Date.now();
+              state.openFollowupNoteId = null;
+              persistState();
+              renderAll();
+              showToast('已记下后续批注。');
+            }
+            return;
+          }
+          const delFol = e.target.closest('button[data-del-followup]');
+          if (delFol) {
+            const [noteId, folId] = delFol.getAttribute('data-del-followup').split('|');
+            const note = state.notes.find((n) => n.id === noteId);
+            if (note && Array.isArray(note.followups)) {
+              note.followups = note.followups.filter((f) => f.id !== folId);
+              persistState();
+              renderAll();
+              showToast('已移除该条后续。');
+            }
+            return;
+          }
+        });
+
+        // 2d6 白色检定与引用
+        document.getElementById('rollCheckBtn').addEventListener('click', rollWhiteCheck);
+        document.getElementById('usePromptBtn').addEventListener('click', () => {
+          const text = state.currentPromptText || '趁码头雾还没散，丢一句进本子里。';
+          const bodyEl = document.getElementById('noteBodyInput');
+          bodyEl.value = bodyEl.value ? `${bodyEl.value}\n> ${text}\n` : `> ${text}\n`;
+          document.getElementById('composerCharCount').textContent = `${bodyEl.value.length} 字`;
+          bodyEl.focus();
+          document.getElementById('composerSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 右栏：今晚翻到
+        document.getElementById('rewindBtn').addEventListener('click', triggerRewind);
+
+        // 右栏：旧手记与备份折叠
+        document.getElementById('backupToggleBtn').addEventListener('click', () => {
+          const body = document.getElementById('backupPanelBody');
+          const chev = document.getElementById('backupChevron');
+          const hidden = body.classList.toggle('hidden');
+          chev.classList.toggle('-rotate-90', hidden);
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', exportBackup);
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          importBackupFile(e.target.files[0]);
+          e.target.value = '';
+        });
+        document.getElementById('openTrashSideBtn').addEventListener('click', () => {
+          state.activeFilter = { type: 'trash', value: '1' };
+          renderAll();
+          document.getElementById('archiveHeading').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 悬浮回顶
+        document.getElementById('scrollTopBtn').addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 灯箱关闭
+        document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+          document.getElementById('lightboxModal').classList.add('hidden');
+        });
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+          if (e.target.id === 'lightboxModal') {
+            document.getElementById('lightboxModal').classList.add('hidden');
+          }
+        });
+
+        // 确认弹窗
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirm();
+        });
+      }
+
+      // ---------- 初始化 ----------
+      loadState();
+      updateClock();
+      setInterval(updateClock, 15000);
+      bindEvents();
+      renderAll();
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
