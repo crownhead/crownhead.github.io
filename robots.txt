@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# 本站不对外索引。所有页面另带 <meta name="robots" content="noindex, nofollow">。
