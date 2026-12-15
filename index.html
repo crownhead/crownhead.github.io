@@ -1,15 +1,84 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d1a25"><title>夜间随笔 · Crownhead</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d1a25"><title>夜间随笔 · Crownhead</title>
 <style>
 :root{color-scheme:dark;--bg:#1c1923;--panel:#27232f;--line:#49404e;--ink:#eee7e9;--soft:#c1b3c0;--pink:#edabc5;--paper:#f6efe4;--wine:#653d55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,56px) 60px}nav,header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:18px 0;font:600 15px "NaikaiFont",Consolas,monospace;letter-spacing:.14em}nav b,.label{color:var(--pink)}nav time{font-weight:400;color:var(--soft)}header{display:block;position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,48px);border-radius:8px;border:1px solid #634757}.scene,header:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}header:after{content:"";background:linear-gradient(90deg,#231626fa,#231626ed 25%,transparent 76%)}h1,h2,h3{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(40px,5vw,66px);letter-spacing:.08em;line-height:1.15;margin:6px 0 12px}h2{font-size:24px;margin:0}h3{font-size:19px;margin:0}header p{margin:0}.label,.meta{font:14px/1.6 "NaikaiFont",Consolas,"Microsoft YaHei",monospace}.label{letter-spacing:.16em}.meta,small,.hint{color:var(--soft)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:22px;margin-top:22px;align-items:start}.paper,article,.box{border-radius:7px}.paper{background:var(--paper);color:#302931;padding:clamp(18px,3vw,34px);color-scheme:light}.paper small{color:#746770}textarea,input{font:inherit;width:100%;min-width:0;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:8px}textarea{resize:vertical}.paper textarea{display:block;min-height:122px;line-height:2;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#ded4c7 calc(2em - 1px) 2em);margin:16px 0;padding:0;font-family:"Songti SC",SimSun,serif;font-size:18px}.paper input{border-color:#b9aaa9;margin-top:12px}.actions{flex-wrap:wrap;justify-content:flex-start}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 12px}button:hover{background:#ffffff10}.paper button{border-color:#b9aaa9}.primary,.paper .primary{background:var(--wine);color:#fff4f6;border-color:transparent;margin-left:auto}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:2px solid #cf82ae;outline-offset:3px}.box,article{background:var(--panel);border:1px solid var(--line);padding:19px}.box+.box{margin-top:16px}.box p,details p{font-size:14px}.box input{margin:5px 0}.box label{display:block;margin:8px 0}.archive{margin:26px 0 12px}.archive input{width:45%}.day{margin:20px 0 8px;color:#d9c4d0}article{margin:9px 0}article p,.reply p,#memory p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}article img,#preview,#memory img{display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:4px;margin:12px 0}.reply{border-left:2px solid #9d7089;padding-left:12px;margin:14px 0}.small{font-size:14px}.small button{padding:3px 9px}dialog{width:min(540px,94vw);max-height:86vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px}dialog::backdrop{background:#100c15bf}.box a{color:var(--pink)}.box summary{font-weight:600}#status,#notice{font-size:14px;margin:8px 0 0}#status:empty,#notice:empty,[hidden]{display:none!important}.drop{outline:2px dashed #955573}#memory{margin:14px 0}.muted{color:var(--soft)}@media(max-width:720px){.layout{grid-template-columns:1fr}.archive{margin-top:18px}.layout aside{grid-row:2}.actions{gap:8px}.box{padding:16px}nav{padding:14px 0}}
 </style><link rel="stylesheet" href="naikai.css">
 <style>
-:root{--font-naikai:'NaikaiFont',"Microsoft YaHei",system-ui,sans-serif}
-body{font-family:var(--font-naikai)}
-h1,h2,h3,.title,.body,.prologue-copy,.prologue-para,p,li,textarea,input,button{font-family:var(--font-naikai)}
-.paper textarea,.paper input,#body,#title,#search,textarea,input{font-family:var(--font-naikai)}
+:root{--font-naikai:"NaikaiFont","Kaiti SC","STKaiti","Microsoft YaHei",system-ui,sans-serif;--mono:Consolas,"Courier New",monospace;--line:#493c50;--panel:#27212e;--pink:#ffb3ce}
+body{font-family:var(--font-naikai);background:radial-gradient(ellipse at 60% 0,#392539,transparent 680px) no-repeat,#19161f}
+h1,h2,h3,.paper textarea{font-family:inherit;font-weight:400;font-synthesis:none}
+nav,.label,nav time{font:13px/1.6 var(--mono);letter-spacing:.15em}
+nav span{display:flex;align-items:center;gap:10px}
+nav b{width:15px;height:15px;border-radius:50%;box-shadow:-5px 2px var(--pink);transform:translate(4px,-2px) rotate(-18deg);margin-right:4px}
+nav time{color:#e2cad9}nav time:before{content:"";display:inline-block;width:6px;height:6px;background:#8cdbca;margin-right:10px;box-shadow:0 0 9px #80dacb90}
+header,.paper,.box,article{border-radius:12px}
+header{padding:clamp(24px,3.5vw,44px);border-color:#74516b}
+header:after{background:linear-gradient(90deg,#231527 0%,#241427dc 24%,transparent 68%)}
+h1{color:#fff0e7;margin:9px 0;letter-spacing:.12em;text-shadow:0 2px 14px #ff7ba533}
+header p{font-size:18px;color:#efd6de;letter-spacing:.04em}
+.label{font-size:12px;letter-spacing:.2em}
+.layout{gap:20px;margin-top:20px;grid-template-columns:minmax(0,1fr) minmax(276px,30%)}
+section,aside,article,.box,details{min-width:0;overflow-wrap:anywhere}
+.paper{padding:clamp(17px,2.3vw,30px);background:linear-gradient(115deg,#fff9ed,#f4e7d9);box-shadow:0 10px 30px #10091b33}
+.paper h2{color:#62344c;font-size:26px}
+.paper small{color:#6b5760;font-size:15px}
+.paper textarea{font-size:20px;min-height:6em;height:6em;margin:12px 0 20px;letter-spacing:.025em}
+.paper textarea:focus-visible{outline:none;background-color:#fff8}
+.paper textarea::placeholder,.paper input::placeholder{color:#776871}
+.paper input{font-size:20px;border:0;border-bottom:1px solid #cdb8b0;border-radius:0;padding-inline:0}
+button,input,dialog{border-radius:8px}
+button{min-height:40px;transition:background .16s,border-color .16s}
+button:hover{border-color:var(--pink)}
+.paper button{color:#693d53;border-color:#cdb6b3}
+.paper button:hover{background:#eedad8}
+.paper .primary{background:#703852;color:white;min-width:5em;border-color:transparent}
+.paper .primary:hover{background:#8d4667}
+#count{margin-right:auto;font-size:14px}
+.box{padding:20px;background:linear-gradient(125deg,#2e2534,#251f2c)}
+.box h2{margin-top:3px}.box p,details p{font-size:16px}
+#rewind{background:radial-gradient(circle at top right,#58354c88,transparent 68%),#2a2231;border-color:#69475e}
+#draw{color:var(--pink);border-color:#855571;width:100%;background:#fc9bc00b}
+#draw:hover{background:#fc9bc01c}
+#memory p{line-height:1.8;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.box a{text-underline-offset:4px;text-decoration-color:#99657e}
+.box summary{font-weight:400}
+.archive{margin:28px 0 10px}
+.archive input{padding:7px 12px;background:#100c1644}
+input::placeholder{color:#bbaebb}
+#today,article>small{font-variant-numeric:tabular-nums}
+#body:focus-visible{box-shadow:inset 0 -2px #965678}
+#memory img{max-height:210px}
+#status{overflow-wrap:anywhere}
+.filters{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+.filters button{padding:4px 10px;min-height:36px}
+.filters button[aria-pressed=true]{background:#563448;color:#ffcede;border-color:#ad708b}
+#total{margin-left:auto}
+.day{display:flex;align-items:center;gap:14px;font-size:17px;color:var(--pink)}
+.day:after{content:"";flex:1;height:1px;background:var(--line)}
+article{padding:clamp(16px,2vw,26px);margin:12px 0}
+article h3{font-size:23px;margin-top:4px}
+article p{font-size:19px;line-height:1.9;letter-spacing:.025em}
+article>small{font:13px var(--mono);letter-spacing:.08em}
+article>.actions{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;justify-content:space-between;color:var(--soft);font-size:16px}
+article summary{padding:7px 0}article details[open]{width:100%}
+.reply p{font-size:17px;color:#e2d6e2}
+#more{width:100%}#feed>.muted{border-block:1px dashed var(--line);padding:25px 0;text-align:center}
+dialog{overflow-wrap:anywhere}dialog .row button{flex:none}
+#jump{display:none}
+@media(max-width:780px){
+.layout{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+#jump{display:inline-block;color:var(--pink);font-size:15px;text-underline-offset:4px}
+.archive{margin-top:19px}.archive input{width:54%}
+header:after{background:linear-gradient(90deg,#211424f5,#21142495 50%,transparent 90%)}
+header p{font-size:16px}.paper textarea{font-size:18px;height:8em}
+.actions{gap:8px}.paper button{padding:6px 9px}.paper .primary{min-width:4em}
+#rewind{scroll-margin-top:18px}
+}
+@media(max-width:480px){.paper{position:relative;padding-bottom:27px}#count{position:absolute;bottom:3px;right:18px;font-size:13px}.paper small{font-size:14px}.filters{gap:5px;font-size:14px}.filters button{padding-inline:7px}article p{font-size:18px}}
+@media(max-width:355px){.archive h2{font-size:21px}.paper button{padding-inline:6px}.paper .primary{min-width:3em}.filters{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
-</head><body><main><nav><span><b>☾</b> CROWNHEAD</span><time id="clock"></time></nav><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true" class="scene">
+</head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true" class="scene">
 <defs><pattern id="rain" width="26" height="23" patternUnits="userSpaceOnUse"><path fill="#7b7aac" opacity=".5" d="M4 0h1v6H4zM3 6h1v3H3zM18 12h1v5h-1zM17 17h1v3h-1z"/></pattern><pattern id="wall" width="24" height="12" patternUnits="userSpaceOnUse"><path fill="#23152d" d="M0 0h24v1H0zM0 0h1v6H0zM12 6h1v6h-1z"/></pattern><g id="bottle"><path fill="#140e20" d="M4 0h6v5h-1v4h3v3h2v17h-2v2H2v-2H0V12h2V9h3V5H4z"/><path fill="currentColor" d="M5 1h4v3H5zM6 6h2v5h3v3h2v14H1V14h2v-3h3z"/><path fill="#f2cac8" opacity=".65" d="M3 15h8v6H3z"/><path fill="#fff2eb" opacity=".45" d="M2 14h1v12H2z"/></g></defs>
 <path fill="#311d38" d="M0 0h480v128H0z"/><path fill="url(#wall)" d="M0 0h480v97H0z"/><path fill="#4c294b" d="M0 5h480v3H0zM0 94h480v3H0z"/>
 <!-- Storm window -->
@@ -18,11 +87,11 @@ h1,h2,h3,.title,.body,.prologue-copy,.prologue-para,p,li,textarea,input,button{f
 <!-- Back bar -->
 <path fill="#120c1c" d="M330 15h133v71H330z"/><path fill="#70425e" d="M333 17h127v3H333zM333 20h3v63h-3zM457 20h3v63h-3z"/><path fill="#3d2641" d="M336 21h121v61H336z"/><path fill="#21182f" d="M346 22h2v60h-2zM384 22h2v60h-2zM422 22h2v60h-2z"/>
 <g transform="translate(0 48)"><use href="#bottle" x="343" color="#4f817c"/><use href="#bottle" x="361" color="#ad616e"/><use href="#bottle" x="395" color="#935e9d"/><use href="#bottle" x="413" color="#a77b54"/><use href="#bottle" x="436" color="#4a7388"/></g><path fill="#7b4a64" d="M334 78h125v4H334zM334 46h125v4H334z"/><path fill="#a5617d" d="M334 77h125v1H334zM334 45h125v1H334z"/>
-<path fill="#6a3d64" d="M364 24h65v19h-65z"/><path fill="#9d547f" d="M367 26h59v15h-59z"/><path fill="#24152a" d="M369 28h55v11h-55z"/><path fill="#ff9cce" d="M374 30h6v1h-5v2h4v1h-4v2h5v1h-6zM384 30h5v1h1v5h-1v1h-5v-1h-1v-5h1zm0 1v5h5v-5zM394 30h1v6h4v-6h1v7h-6zM404 30h7v1h-3v6h-1v-6h-3zM415 35h2v2h-2z"/>
+<path fill="#6a3d64" d="M364 24h65v19h-65z"/><path fill="#9d547f" d="M367 26h59v15h-59z"/><path fill="#24152a" d="M369 28h55v11h-55z"/><path fill="#ff9cce" d="M378 30h5v1h1v5h-1v1h-5v-1h-1v-5h1zm0 1v5h5v-5zM388 30h6v1h1v2h-1v1h-5v3h-1zm1 1v2h5v-2zM399 30h6v1h-5v2h4v1h-4v2h5v1h-6zM409 30h1v1h1v1h1v1h1v1h1v1h1v-5h1v7h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v5h-1z"/>
 <!-- Counter and a drink -->
 <path fill="#3a2241" d="M0 96h480v32H0z"/><path fill="#70465c" d="M0 98h480v5H0z"/><path fill="#b07788" d="M0 98h480v1H0z"/><path fill="#25172b" d="M0 105h480v4H0zM0 125h480v3H0z"/><path fill="#523049" d="M142 111h324v2H142zM311 113h3v12h-3zM388 113h3v12h-3zM463 113h3v12h-3z"/>
 <path fill="#28182e" d="M318 97h45v4h-45z"/><path fill="#a883a2" d="M325 68h29v3h-1v11h-2v10h-3v5h-18v-5h-2V82h-2V71h-1z"/><path fill="#382648" d="M328 71h23v10h-2v10h-2v3h-15v-3h-2V81h-2z"/><path fill="#ee8c89" d="M330 81h19v9h-2v4h-15v-4h-2z"/><path fill="#ffc18f" d="M330 81h19v2h-19zM335 84h4v3h-4zM342 87h4v3h-4z"/><path fill="#f5bbd1" d="M328 72h2v8h-2zM332 90h1v3h-1zM341 82h1V65h2v-8h-1v7h-2z"/>
-</svg><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p></header><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><button class="primary" id="save">收好</button></div><input id="imageFile" type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">手记只存在这台设备，不会上传。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。新版备份含图片、后续和废纸篓。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
+</svg><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p></header><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><small id="count"></small><button class="primary" id="save" title="Ctrl / ⌘ + Enter">收好</button></div><input id="imageFile" type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div class="filters"><button id="photos" aria-pressed="false">仅看有图</button><button id="order">最新在前</button><a id="jump" href="#rewind">翻一张 ↓</a><span id="total" role="status"></span></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box" id="rewind" tabindex="-1"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">手记只存在这台设备，不会上传。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。新版备份含图片、后续和废纸篓。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -51,17 +120,42 @@ function rebuild(){notes=new Map();const ordered=[...events.values()].sort(byTim
 function showError(err){$('status').textContent='操作未完成：'+(err.message||err)}
 async function doEvent(e){try{await add([e]);return true}catch(err){showError(err);return false}}
 function modal(title){$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();if(!$('modal').open)$('modal').showModal();return $('dialogBody')}
+$('modal').addEventListener('close',()=>{if(!$('modal').open)$('dialogBody').replaceChildren()});
 $('close').onclick=()=>$('modal').close();
 function appendReply(n){const panel=modal('后来呢？');panel.append(element('p',(n.title||n.text||'一张照片').slice(0,100),'muted'));const input=element('textarea');input.placeholder='现在再看这件事……';input.setAttribute('aria-label','后续');const save=action('记下后续',async()=>{if(!input.value.trim())return;save.disabled=true;if(await doEvent(event('reply',n.target,{text:input.value.trim()})))$('modal').close();save.disabled=false});panel.append(input,save);input.focus()}
 function card(n){const a=element('article');a.append(element('small',hour(n.time)));if(n.title)a.append(element('h3',n.title));if(n.text)a.append(element('p',n.text));if(n.photo)a.append(image(n.photo));for(const r of n.replies){const block=element('div',undefined,'reply');block.append(element('small',stamp(r.time)+' · 后来'),element('p',r.text));a.append(block)}const bar=element('div',undefined,'actions small');const menu=element('details');menu.append(element('summary','整理'));const tools=element('div',undefined,'actions');tools.append(action('编辑',()=>startEdit(n)),action(n.exclude?'允许随机翻到':'别随机翻到',()=>doEvent(event(n.exclude?'include':'exclude',n.target))),action('移入废纸篓',()=>doEvent(event('trash',n.target))));menu.append(tools);bar.append(action('后来呢？',()=>appendReply(n)),menu);a.append(bar);return a}
-function render(){rebuild();const q=$('search').value.trim().toLowerCase();const items=[...notes.values()].filter(n=>!n.trash&&[n.text,n.title,...n.replies.map(r=>r.text)].some(s=>s.toLowerCase().includes(q))).sort((a,b)=>byTime(b,a));const f=$('feed');f.replaceChildren();let day='';for(const n of items.slice(0,limit)){const d=stamp(n.time);if(day!==d){day=d;f.append(element('h3',d,'day'))}f.append(card(n))}if(!items.length)f.append(element('p',q?'没找到这句话。':'这里会按日期收好你写下的片刻。','muted'));$('more').hidden=items.length<=limit;if(lastDraw){const n=notes.get(lastDraw);if(!n||n.trash||n.exclude){lastDraw='';$('memory').replaceChildren()}else displayMemory(n)}}
+let onlyPhotos=false, oldestFirst=false;
+$('photos').onclick=()=>{
+  onlyPhotos=!onlyPhotos;
+  $('photos').setAttribute('aria-pressed',String(onlyPhotos));
+  limit=24;render();
+};
+$('order').onclick=()=>{
+  oldestFirst=!oldestFirst;
+  $('order').textContent=oldestFirst?'最早在前':'最新在前';
+  limit=24;render();
+};
+function updateCount(){
+  const count=Array.from($('body').value.replace(/\s/g,'')).length;
+  $('count').textContent=count?count+' 字':'';
+}
+$('body').addEventListener('input',updateCount);
+$('composer').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing&&!e.repeat){
+    e.preventDefault();
+    if(ready&&!busy)$('composer').requestSubmit();
+  }
+});
+function render(){rebuild();const q=$('search').value.trim().toLowerCase();const items=[...notes.values()].filter(n=>!n.trash&&(!onlyPhotos||n.photo)&&[n.text,n.title,...n.replies.map(r=>r.text)].some(s=>s.toLowerCase().includes(q))).sort((a,b)=>oldestFirst?byTime(a,b):byTime(b,a));
+$('total').textContent=(q||onlyPhotos?'找到 ':'共 ')+items.length+' 篇';
+const f=$('feed');f.replaceChildren();let day='';for(const n of items.slice(0,limit)){const d=stamp(n.time);if(day!==d){day=d;f.append(element('h3',d,'day'))}f.append(card(n))}if(!items.length)f.append(element('p',q?'没有匹配的手记，试试其他关键词。':onlyPhotos?'还没有附照片的手记。':'这里会按日期收好你写下的片刻。','muted'));$('more').hidden=items.length<=limit;if(lastDraw){const n=notes.get(lastDraw);if(!n||n.trash||n.exclude){lastDraw='';$('memory').replaceChildren()}else displayMemory(n)}}
 $('more').onclick=()=>{limit+=24;render()};$('search').oninput=()=>{limit=24;render()};
 function displayMemory(n){const m=$('memory');m.replaceChildren(element('small',stamp(n.time)),element('p',n.title||n.text||'一张照片'));if(n.title&&n.text)m.append(element('p',n.text));if(n.photo)m.append(image(n.photo));m.append(action('读这篇',()=>modal('旧日手记').append(card(n))))}
 $('draw').onclick=()=>{const all=[...notes.values()].filter(n=>!n.trash&&!n.exclude);const old=all.filter(n=>stamp(n.time)!==stamp(Date.now()));let pool=old.length?old:all;if(pool.length>1)pool=pool.filter(n=>n.target!==lastDraw);if(!pool.length){$('memory').textContent='还没有可以翻的手记。';return}const n=pool[Math.floor(Math.random()*pool.length)];lastDraw=n.target;displayMemory(n)};
 function preview(){const has=!!picture;$('preview').hidden=!has;$('unphoto').hidden=!has;if(has)$('preview').src=picture;else $('preview').removeAttribute('src')}
 function draft(){return {editing,title:$('title').value,text:$('body').value,photo:picture}}
 function saveDraft(){if(ready)return setSetting('draft',draft()).catch(showError)}
-function loadDraft(d={}){editing=d.editing||null;picture=d.photo||'';$('body').value=d.text||'';$('title').value=d.title||'';$('title').hidden=!d.title;$('heading').hidden=!!d.title;$('composeTitle').textContent=editing?'修改手记':'丢一句';$('cancel').hidden=!editing;preview()}
+function loadDraft(d={}){editing=d.editing||null;picture=d.photo||'';$('body').value=d.text||'';$('title').value=d.title||'';$('title').hidden=!d.title;$('heading').hidden=!!d.title;$('composeTitle').textContent=editing?'修改手记':'丢一句';$('cancel').hidden=!editing;updateCount();preview()}
 function startEdit(n){if(busy)return;if((editing||$('title').value||$('body').value||picture)&&!confirm('用这篇手记替换写作区当前的草稿？'))return;if($('modal').open)$('modal').close();loadDraft({editing:n.target,title:n.title,text:n.text,photo:n.photo});saveDraft();$('composer').scrollIntoView();$('body').focus()}
 $('heading').onclick=()=>{$('title').hidden=false;$('heading').hidden=true;$('title').focus()};$('cancel').onclick=()=>{loadDraft();saveDraft()};$('body').oninput=$('title').oninput=saveDraft;
 function lock(v){busy=v;for(const e of $('composer').elements)e.disabled=v}
