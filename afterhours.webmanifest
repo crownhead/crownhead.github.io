@@ -1,0 +1,19 @@
+{
+  "name": "余夜 · 夜间随笔",
+  "short_name": "余夜",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "background_color": "#19161f",
+  "theme_color": "#24172c",
+  "icons": [
+    {
+      "src": "nightcup.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
