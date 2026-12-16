@@ -1,4 +1,4 @@
-const version='afterhours-shell-20261216-5';
+const version='afterhours-shell-20261216-6';
 const shell=['./','./index.html','./fuel.html','./naikai.css','./nightcup.svg','./afterhours.webmanifest'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version);
@@ -12,7 +12,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
  const req=e.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==location.origin)return;
  url.search='';url.hash='';
- const portrait=/^\/council-[012]\.css$/.test(url.pathname);
+ const portrait=/^\/council-(?:24|[012])\.css$/.test(url.pathname);
  if(!portrait&&!shell.includes(url.href)&&!url.pathname.endsWith('.woff2'))return;
  e.respondWith((async()=>{
  const cache=await caches.open(version);
