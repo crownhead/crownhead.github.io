@@ -17,7 +17,7 @@ button[aria-pressed=true]{border-color:var(--tint);color:var(--tint);background:
 #pour{background:#ffb8c9;color:#411d36;width:100%;padding:10px;margin-top:5px;border:0;font-size:20px;letter-spacing:.1em}#pour:hover{background:#ffd1db}#message{display:block;color:#ffcfb6;margin-top:10px}#message:empty{display:none}
 details{margin:20px 0;border-block:1px solid #564054}summary{padding:16px 0;cursor:pointer}summary:before{content:"＋";color:#ffacc7}details[open] summary:before{content:"－"}summary small{margin-left:auto}article{padding:16px 0;border-top:1px dashed #574353;overflow-wrap:anywhere}article p{white-space:pre-wrap;margin:8px 0;color:#ffede8}article button,footer button{font-size:15px}article input{margin:6px 0}article small{display:block}footer{gap:12px}
 @media(max-width:760px){section{grid-template-columns:1fr}main{width:min(100% - 24px,540px)}nav{padding:13px 2px}figure{height:clamp(254px,35vh,340px)}#art{width:auto;height:110%;max-width:100%}figcaption{bottom:2%;font-size:14px}h1{font-size:31px}form{padding:18px}body{font-size:17px}.mono{font-size:10px}#motion{right:8px;top:8px}#palette{gap:6px}#palette button{padding:6px 4px}}
-</style></head>
+dialog{border:1px solid #805268;border-radius:12px;background:#251c2e;color:inherit;width:min(94vw,500px);max-height:88vh}dialog::backdrop{background:#100917cd}dialog h2{margin:0 0 12px}dialog button{font-size:16px}dialog textarea{min-height:70px}</style></head>
 <body><main>
 <nav><a href="./">← 夜间随笔</a><span class="mono">AFTER HOURS　 /　 01</span></nav>
 <section>
@@ -62,13 +62,13 @@ details{margin:20px 0;border-block:1px solid #564054}summary{padding:16px 0;curs
 <label for="note">刚刚发生了什么？</label>
 <textarea id="note" rows="3" maxlength="2000" placeholder="哪怕只是一句「我有点难过」。" required></textarea>
 <div id="palette" role="group" aria-label="选一种心情"></div>
-<label for="step">留给自己的下一步 <small>· 可留空</small></label>
+<input id="why" aria-label="为什么在意" placeholder="我为什么在意这件事？（可选）" maxlength="400"><label for="step">留给自己的下一步 <small>· 可留空</small></label>
 <input id="step" maxlength="200" placeholder="比如，今晚先好好睡一觉">
 <button id="pour">倒进杯里 ↓</button><output id="message" role="status"></output>
 </form></section>
 <details id="history"><summary>杯中往事 <small id="count"></small></summary><div id="list"></div></details>
-<footer><span>仅保存在当前浏览器，未加密。清除网站数据会丢失记录。</span><button id="backup">导出记录 ↓</button></footer>
-</main>
+<footer><span>本机明文保存。整站备份和同步请到首页设置。</span><button id="backup">导出记录 ↓</button></footer>
+<dialog id="brewBox"><h2>酿一瓶纪念酒</h2><label>酒名<input id="wine" maxlength="32" placeholder="比如，第一次上台"></label><label>我为什么在意<input id="reason" maxlength="400"></label><label>我做了什么<textarea id="act" maxlength="600"></textarea></label><label>后来呢？<textarea id="outcome" maxlength="600" placeholder="释怀了，也是一种结果。"></textarea></label><div class="line"><button id="stopBrew">取消</button><button id="unbrew">取下酒瓶</button><button id="bottleIt">放进酒柜</button></div></dialog></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg',key='night.fuel.v1.';
@@ -140,13 +140,13 @@ function read(){
  const data=[];
  for(let i=0;i<localStorage.length;i++){
  const id=localStorage.key(i);if(!id?.startsWith(key))continue;
- const v=JSON.parse(localStorage.getItem(id));if(valid(v))data.push({...v,id})
+ const v=JSON.parse(localStorage.getItem(id));if(v?.removed)continue;if(valid(v))data.push({...v,id})
  }
  items=data.sort((a,b)=>b.time-a.time);active=items.filter(x=>!x.done);blend();render();return true
  }catch{say('暂时读不到记录，请检查浏览器的本地存储设置。');return false}
 }
 function save(v,remove=false){
- try{if(remove)localStorage.removeItem(v.id);else localStorage.setItem(v.id,JSON.stringify(v))}
+ try{const updated=remove?{id:v.id,time:v.time,removed:true,changed:Date.now()}:{...v,changed:Date.now()};localStorage.setItem(v.id,JSON.stringify(updated))}
  catch{say('保存失败，请检查可用空间和浏览器权限。');return false}
  return read()
 }
@@ -156,12 +156,13 @@ function render(){
  for(const v of items){
  const row=element('article',''),head=element('small',new Date(v.time).toLocaleString('zh-CN')+'　'+v.mood+(v.done?'　· 已放下':''));
  head.style.setProperty('--tint',v.color);head.prepend(element('i',''));row.append(head,element('p',v.note));
- if(v.step)row.append(element('p','下一步 · '+v.step));
+ if(v.why)row.append(element('small','在意 · '+v.why));if(v.brew)row.append(element('p','🍾 '+v.brew.name+' · '+v.brew.end));if(v.step)row.append(element('p','下一步 · '+v.step));
  const actions=element('div','');actions.className='line';
  function action(label,fn){const b=element('button',label);b.onclick=fn;actions.append(b)}
  action(v.step?'改下一步':'补个下一步',()=>{const step=prompt('想为自己做点什么？',v.step);if(step!==null&&step.length<=200)save({...v,step:step.trim()});else if(step!==null)say('下一步请写在 200 字以内。')});
- action(v.done?'放回杯里':'放下这件事',()=>{if(save({...v,done:!v.done}))say(v.done?'已放回杯里。':'已从杯中移出，记录仍在。')});
- action('删除',()=>{if(confirm('永久删除这条记录？删除后无法撤销。')&&save(v,true))say('这条记录已删除。')});
+ action(v.brew?'查看酿造记录':'酿成纪念酒',()=>brew(v));
+ if(!v.brew)action(v.done?'放回杯里':'放下这件事',()=>{if(save({...v,done:!v.done}))say(v.done?'已放回杯里。':'已从杯中移出，记录仍在。')});
+ action('删除',()=>{if(confirm('删除这条记录及其纪念酒？旧备份仍可能保留副本。')&&save(v,true))say('这条记录已删除。')});
  row.append(actions);list.append(row)
  }
 }
@@ -169,10 +170,10 @@ $('mix').onsubmit=e=>{
  e.preventDefault();const note=$('note').value.trim();if(!note){say('写一个词也可以。');$('note').focus();return}
  const time=Date.now(),base=tones[mood],factor=.83+Math.random()*.34;
  const color='#'+[1,3,5].map(i=>Math.min(255,Math.floor(parseInt(base.slice(i,i+2),16)*factor+Math.random()*8)).toString(16).padStart(2,'0')).join('');
- const v={id:key+time+'.'+Math.random().toString(36).slice(2),time,note,mood,color,step:$('step').value.trim(),done:false};
+ const v={id:key+time+'.'+Math.random().toString(36).slice(2),time,note,mood,color,why:$('why').value.trim(),step:$('step').value.trim(),done:false};
  if(!save(v))return;
  if(!paused){$('stream').setAttribute('stroke',color);kick=pourAt=clock}
- $('note').value=$('step').value='';say(v.step?'记下了。下一步，等你准备好再做。':'收好了。今晚可以先到这里。')
+ $('why').value=$('note').value=$('step').value='';say(v.step?'记下了。下一步，等你准备好再做。':'收好了。今晚可以先到这里。')
 };
 $('backup').onclick=()=>{
  if(!items.length){say('还没有可导出的记录。');return}
@@ -180,5 +181,13 @@ $('backup').onclick=()=>{
 };
 window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(key))read()});
 window.addEventListener('pageshow',e=>{if(e.persisted)read()});
+function brew(v){
+ const box=$('brewBox');$('wine').value=v.brew?.name||'';$('reason').value=v.why||'';$('act').value=v.brew?.act||'';$('outcome').value=v.brew?.end||'';
+ $('stopBrew').onclick=()=>box.close();$('unbrew').hidden=!v.brew;$('unbrew').onclick=()=>{if(save({...v,brew:null,done:false}))box.close()};
+ $('bottleIt').onclick=()=>{const name=$('wine').value.trim(),end=$('outcome').value.trim();if(!name||!end){alert('写下酒名和后来的结果。');return}
+ if(save({...v,done:true,why:$('reason').value.trim(),brew:{name,end,act:$('act').value.trim(),date:v.brew?.date||Date.now()}})){box.close();say('已放入首页的私人酒柜。')}};
+ box.showModal()
+}
+if(location.hash==='#history')$('history').open=true;
 read();motion()
 </script></body></html>
