@@ -85,7 +85,7 @@ header{background:#211429;padding:clamp(20px,3vw,36px);min-height:min(33vw,348px
 header:after{display:none}.barStage{position:absolute;right:0;top:0;width:70%;height:100%;z-index:-1;overflow:hidden}
 #nightBar{width:100%;height:100%;object-fit:fill;object-position:60% center;display:block;image-rendering:pixelated}
 .barStage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#211429,transparent 24%)}
-#foxHello{position:absolute;left:46%;top:12%;width:18%;height:45%;background:transparent;border:none;cursor:pointer;z-index:2}
+#foxHello{position:absolute;left:49%;top:24%;width:13%;height:34%;background:transparent;border:none;cursor:pointer;z-index:2}
 #foxHello:focus-visible{outline:2px dashed #ffcbab}#barLine{pointer-events:none;position:absolute;right:55%;top:28%;z-index:3;width:max-content;max-width:40%;padding:8px 12px;background:#ffebd7;color:#492442;line-height:1.45;font-size:clamp(14px,1.6vw,19px);box-shadow:0 0 0 3px #32182f,0 5px #120c20aa}
 #barLine:after{content:"";position:absolute;right:-7px;top:55%;border:4px solid transparent;border-left:4px solid #ffebd7;border-bottom:4px solid #ffebd7}
 #barLine:empty{display:none}
@@ -101,7 +101,7 @@ header{display:flex;align-items:stretch}header .barStage{order:3}header #nightFu
 }
 @media(max-width:380px){header #nightFuel{top:8px;font-size:14px;padding:3px 8px}header h1{margin-top:8px}#barLine{padding:5px 7px;font-size:13px}}
 </style><link rel="stylesheet" href="skyline.css">
-</head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="1008" height="498" role="img" aria-label="雨夜酒馆，白发红瞳的机器人酒保莉莉丝轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="轻唤莉莉丝" title="轻唤莉莉丝" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><small id="count"></small><button class="primary" id="save" title="Ctrl / ⌘ + Enter">收好</button></div><input id="imageFile" type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div class="filters"><button id="photos" aria-pressed="false">仅看有图</button><button id="order">最新在前</button><a id="jump" href="#rewind">翻一张 ↓</a><span id="total" role="status"></span></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box" id="rewind" tabindex="-1"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">手记只存在这台设备，不会上传。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。新版备份含图片、后续和废纸篓。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
+</head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="336" height="166" role="img" aria-label="雨夜酒馆，白发狐狸娘酒保轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="和酒保打招呼" title="和酒保打招呼" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><small id="count"></small><button class="primary" id="save" title="Ctrl / ⌘ + Enter">收好</button></div><input id="imageFile" type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div class="filters"><button id="photos" aria-pressed="false">仅看有图</button><button id="order">最新在前</button><a id="jump" href="#rewind">翻一张 ↓</a><span id="total" role="status"></span></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box" id="rewind" tabindex="-1"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">手记只存在这台设备，不会上传。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。新版备份含图片、后续和废纸篓。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -227,6 +227,8 @@ function shelf(x,w){
  }}
 r(149,7,66,81,ink);r(152,10,60,75,'#572941');r(154,12,56,71,'#321c39');
 glow(182,55,44,'#bc567469');r(157,15,50,1,'#a15369');r(157,17,50,1,'#723850');
+for(let i=0;i<5;i++)bottle(159+i*10,37,15+i%3*2,['#358c91','#ad587d','#c07847'][i%3]);
+r(152,37,60,3,ink);r(153,37,59,1,'#bc7466');
 shelf(224,106);
 r(238,10,77,24,'#24122e');r(240,12,73,20,pink);r(241,13,71,18,'#371733');
 const letters=['01110100011000110001100011000101110','11110100011000111110100001000010000','11111100001000011110100001000011111','10001110011100110101100111001110001'];
@@ -238,108 +240,47 @@ for(const x of [52,122,219]){
 }
 const rain=Array.from({length:55},()=>[rand()*118,rand()*64,Math.ceil(rand()*4)]);
 c=canvas.getContext('2d');if(!c)return;
-// Lilith uses a finer grid than the furniture so her expression reads at banner scale.
-c.scale(3,3);c.imageSmoothingEnabled=false;
 let ack=false;
-const paths=new Map();
-function paint(d,fill,stroke,width=.55){
- if(!paths.has(d))paths.set(d,new Path2D(d));
- const p=paths.get(d);
- if(fill){c.fillStyle=fill;c.fill(p)}
- if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)}
-}
-function oval(x,y,a,b,col){c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fillStyle=col;c.fill()}
-function both(f){for(const side of [1,-1]){c.save();c.scale(side,1);f(side);c.restore()}}
 function fox(){
- const phase=t%9,shake=phase>1&&phase<4,pour=phase>=4&&phase<6.2;
- const milk='#fff5fd',shadow='#d9bcde',line='#965e83',deep='#42203c',face='#ffe8df',rose='#f6c4d2';
- c.lineJoin='round';c.lineCap='round';
- c.translate(0,.52*Math.sin(t*2));
- both(()=>{
- paint('M-24 46 Q-26 80 -34 92 L-28 89 L-31 96 H0 V50Z',shadow,deep,1);
- paint('M-22 53 Q-22 79 -30 90 L-25 86 L-27 92 Q-15 84 -15 58Z',milk);
- paint('M-16 60 Q-18 80 -22 87 L-17 83 L-14 94 L-7 67Z','#ae93c1')
- });
- paint('M-8 65 L-7 74 Q-22 75 -21 94 H21 Q22 75 7 74 L8 65Z','#25203b',deep,1);
- paint('M-6 68 V74 L0 78 L6 74 V68Z','#b58aab');r(-3,73,6,1,'#53364d');
- paint('M-10 74 L0 94 L10 74 L0 78Z',milk);
- both(()=>{
- paint('M-7 72 L-13 75 L-9 81 L-1 77Z','#fff8f0',line);
- paint('M-12 75 L-6 81 L-8 82 L0 93 L-14 84Z','#4d3c64');
- paint('M0 79 Q-10 73 -8 83 L-7 85 L0 81Z','#9d2047',deep);
- paint('M-1 79 L-7 78 L-6 81Z','#ff5772');
- });
- oval(0,80,1.7,2,gold);oval(0,89,1,1,gold);
- c.save();c.translate(0,48);c.rotate(ack?-.105:pour?.065:-.033+.014*Math.sin(t*1.6));c.translate(0,-48);
- both(side=>{
- c.save();c.translate(-19,41);c.rotate((ack?.18:0)+.028*Math.sin(t*2+side)+.11*Math.max(0,Math.sin(t*3.2+side)-.86)*6);c.translate(19,-41);
- paint('M-14 29 C-21 26 -29 28 -36 23 Q-36 30 -30 35 L-32 34 Q-26 44 -17 45Z',milk,deep,1.1);
- paint('M-33 27 Q-25 32 -18 32 L-21 42 Q-28 37 -33 27Z','#cf82a9');
- paint('M-31 30 L-22 35 L-24 36 L-19 40 L-22 42Z','#f9c4d9');
- paint('M-28 36 L-23 38 L-25 35 L-19 39 L-22 43Z',milk);
- c.restore();
- });
- paint('M-24 52 C-27 32 -13 21 0 22 C15 21 27 35 24 54 L23 65 L-22 66Z',milk,deep,1.1);
- paint('M-21 51 Q-21 70 0 72 Q21 70 21 51 L12 34 H-11Z',face,line,.8);
- both(side=>{
- paint('M-17 49 Q-12 45 -6 48',null,'#be7c95',.8);
- oval(-13,62,4,1.6,'#ffc8ce');
- for(let i=0;i<3;i++){c.save();c.translate(-15+i*1.5,61);paint('M0 0 L-.4 1.5',null,'#ed889b',.45);c.restore()}
- paint('M-14 61 L-13 64 L-10 66',null,'#bc8b9b',.48);
- if(t%4.6<.16){paint('M-15 56 Q-11 59 -5 56',null,deep,1.25)}
- else{
- paint('M-15 54 Q-11 49 -5 54 Q-4 62 -12 60 Q-15 59 -15 54Z','#fffaff');
- c.save();c.translate((pour?1:0)*side,0);
- oval(-9.5,55.8,3.95,4.65,'#861037');oval(-9.5,56.6,3.55,3.82,'#ef164c');
- oval(-9.5,55,1.8,2.55,'#ae0035');oval(-9.5,58.9,2.5,1.1,'#ff8491');
- oval(-10.8,53.6,1.15,1.2,'white');oval(-7.6,57.5,.58,.6,'white');c.restore();
- paint('M-4 54 Q-9 48 -14 51 L-16 50 L-15 52 L-17 52 Q-15 53 -14 57 Q-13 50 -4 54Z','#4a1834');
+ const p=t%9,shake=p>1&&p<4,pour=p>=4&&p<6.2;
+ const hair='#fff4ef',shade='#d7bcdf',edge='#916991',face='#ffceaf';
+ const bob=Math.round(.64*Math.sin(t*2));
+ at(pour?4:0,bob,()=>{
+ for(const mirror of [false,true])at(0,0,()=>{
+ poly(edge,-12,60,-17,90,-9,87,0,90,0,65);
+ poly(shade,-12,61,-15,86,-8,83,-5,71);
+ r(-13,65,2,15,hair)
+ },mirror);
+ box(-11,73,22,24,ink,3);r(-4,72,8,4,face);
+ poly(hair,-7,75,0,89,7,75,0,78);
+ r(-4,77,8,3,'#c03961');r(-1,77,2,2,gold);r(-1,90,2,2,gold);
+ for(const mirror of [false,true])at(0,0,()=>{
+ if(shake||(pour&&mirror)){box(-13,76,5,11,shade,1);r(-12,77,3,8,hair)}
+ else{box(-13,76,5,15,shade,1);r(-12,77,3,10,hair);r(-13,88,6,3,ink);box(-13,91,6,4,face,1)}
+ const tip=ack?39:42;
+ poly(ink,-18,tip,-3,50,-12,60,-17,51);
+ poly(hair,-17,tip+2,-5,51,-12,58,-16,51);
+ poly('#ee9dae',-15,tip+5,-9,52,-13,55);
+ },mirror);
+ box(-14,49,28,23,edge,4);box(-13,48,26,23,shade,4);
+ box(-10,56,20,17,face,3);r(-6,72,12,2,face);
+ poly(hair,-14,64,-13,54,-9,49,-5,47,6,47,12,51,14,63,10,59,8,56,8,60,4,60,2,56,1,61,-3,61,-5,56,-8,60,-10,59);
+ for(const mirror of [false,true])at(0,0,()=>{
+ r(-13,59,3,10,hair);r(-11,68,2,3,hair);
+ r(-8,62,5,1,ink);
+ if(t%4.4>.18){r(-7,63,3,4,'#862143');r(-7,65,3,2,'#df3857');r(-6,63,1,1,hair)}
+ r(-9,68,3,1,'#ef898d')
+ },mirror);
+ r(-1,70,2,1,'#b46768');
+ if(shake){
+ const x=-12+Math.round(2*Math.sin(t*17)),y=83+Math.round(3*Math.sin(t*17));
+ poly(shade,12,86,10,91,x,y+3,x,y-1);
+ at(x,y,()=>{r(-3,-5,7,11,'#69658a');r(-2,-5,2,10,'#dce3ff');r(-4,-5,9,1,white);r(-2,-7,5,2,'#a3aacc');r(-5,-2,4,4,face);r(2,1,4,3,face)})
+ }else if(pour){
+ poly(hair,9,84,11,89,19,84,18,80);
+ r(15,77,8,6,'#8784a1');r(15,78,8,2,'#e5f5ff');r(22,79,3,5,'#b7beda');r(16,81,4,4,face);r(24,84,1,11,'#ff9e7a')
  }
- });
- oval(0,65.3,1.03,.85,'#b47584');oval(0,65.55,.58,.43,'#ffd0ca');
- both(()=>{
- paint('M-17 30 Q-26 36 -26 53 L-29 56 L-25 55 Q-25 66 -16 69 L-18 66 Q-13 69 -10 66 Q-19 65 -16 48 L-10 35Z',shadow,line,.55);
- paint('M-16 30 Q-25 38 -24 52 L-27 55 L-23 53 Q-24 62 -16 66 L-18 63 L-13 66 Q-21 61 -15 45 L-10 35Z',milk);
- paint('M-24 42 L-26 47 L-25 53 L-23 51 L-22 45Z','#594965',deep,.5);
- paint('M-24 44 L-25 48 L-24 51',null,'#c3bad4',1);
- oval(-24.2,46, .85,1.25,ack?'#fff':'#ff5076');
- paint('M-21 47 Q-23 58 -20 60',null,'#e8ccde',.65);
- });
- paint('M-20 38 Q-13 22 0 23 Q18 24 21 43 L16 51 L13 43 L12 49 L8 50 L6 46 L6 51 L1 52 L-1 49 L-1 52 L-5 52 Q-8 49 -9 43 Q-10 48 -17 51 L-16 46 L-20 50Z',milk);
- paint('M-12 33 Q-16 39 -17 50 Q-11 48 -9 42 Q-8 49 -5 52 H-1 M-3 37 Q-2 47 1 52 L6 51 Q5 43 2 37 M7 35 Q11 39 12 49 M13 41 L16 51',null,'#d9a6c2',.62);
- paint('M-10 32 Q-6 26 -2 27 M1 26 Q6 26 10 30',null,'#e5b1c9',1.2);
- paint('M-18 38 L-12 35 M-10 35 L-8 34 M11 34 L15 37',null,'#fff',1.8);
- c.restore();
- // Sleeves follow the shaker. Keep the bow and face visible between movements.
- const motion=shake?Math.sin((phase-1)*16):0;
- const x=shake?-12+motion*2:23,y=shake?79+motion*4:77;
- both(side=>{
- const reach=(shake&&side===-1)||(pour&&side===1);
- paint('M-15 76 Q-21 77 -21 90 L-14 94 L-11 84Z','#fff2ea',deep,.85);
- if(shake||(pour&&side===-1)){
- const angle=pour?1.97:-.55+motion*.12;
- const hx=reach?-4:4,hy=reach?3:-4;
- const elbowX=reach?-12:-18,elbowY=reach?92:89;
- const dx=(x+hx*Math.cos(angle)-hy*Math.sin(angle))*side-elbowX,dy=y+hx*Math.sin(angle)+hy*Math.cos(angle)-elbowY,length=Math.hypot(dx,dy);
- c.save();c.translate(elbowX,elbowY);
- c.rotate(Math.atan2(dy,dx));c.scale(length/20,1);
- paint('M-1 -3 Q-4 0 -1 3 L17 3 L17 -3Z',reach?'#e2d4ea':milk,'#765376',.55);
- c.scale(20/length,1);c.translate(length-4,0);
- paint('M-3 -3.4 L1 -3 V3 L-3 3.4Z','#352942',deep,.6);
- oval(-1,0,.85,.85,gold);
- c.restore();
- }else{
- box(-21,87,9,5,'#3b304c',1);r(-19,89,3,1,pink);oval(-16,93,4,2.7,face)
- }
- });
- if(shake||pour){
- c.save();c.translate(x,y);c.rotate(pour?1.97:-.55+motion*.12);
- paint('M-5 -6 L-4 9 H4 L5 -6 L2 -10 H-2Z','#787293',deep,.85);
- r(-3,-6,2,14,'#edf4ff');r(2,-6,1,14,'#b0d0eb');r(-5,-7,10,1,white);r(-2,-12,4,3,'#fff4ea');
- paint('M-6 6 Q-9 4 -6 0 Q-2 -2 -1 2 L-2 5Z',face,line,.5);
- paint('M6 -7 Q9 -6 6 -1 Q2 1 1 -3 L2 -6Z',face,line,.5);
- c.restore();if(pour)r(34,81,2,13,'#ffa476')
- }
+ })
 }
 function drink(x,y,color,amount=6){
  r(x-5,y-11,10,10,'#acf4ff66');r(x-4,y-amount-1,8,amount,color);r(x-5,y-11,10,1,white);r(x-4,y-9,1,6,white);r(x-4,y-1,8,1,'#dedfff');r(x+2,y-13,4,4,gold)
@@ -353,7 +294,7 @@ function counter(){
  r(x-3,128,6,26,ink);r(x-1,130,1,22,'#784767');box(x-12,152,24,5,ink);box(x-17,122,34,10,ink);box(x-16,122,32,6,'#913859');r(x-13,122,26,1,'#ff8590')}
  for(const x of [52,121,255,307]){r(x-8,100,16,1,'#e2868e');drink(x,99,x===121?mint:'#ff8a64')}
  bottle(149,99,19,'#368e89');bottle(157,99,15,'#ac526a');
- drink(219,99,'#ff7898',Math.min(7,Math.max(1,Math.round((t%9-4)*3))));
+ drink(213,99,'#ff7898',Math.min(7,Math.max(1,Math.round((t%9-4)*3))));
  glow(217,102,15,'#fe57983a')
 }
 const outfits=[
