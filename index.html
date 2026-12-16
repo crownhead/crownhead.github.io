@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d1a25"><title>夜间随笔 · Crownhead</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.fastly.steamstatic.com https://cdn.akamai.steamstatic.com; media-src data: blob:; worker-src 'self'; manifest-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d1a25"><title>余夜 · 夜间随笔 · Crownhead</title>
 <style>
 :root{color-scheme:dark;--bg:#1c1923;--panel:#27232f;--line:#49404e;--ink:#eee7e9;--soft:#c1b3c0;--pink:#edabc5;--paper:#f6efe4;--wine:#653d55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,56px) 60px}nav,header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:18px 0;font:600 15px "NaikaiFont",Consolas,monospace;letter-spacing:.14em}nav b,.label{color:var(--pink)}nav time{font-weight:400;color:var(--soft)}header{display:block;position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,48px);border-radius:8px;border:1px solid #634757}.scene,header:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}header:after{content:"";background:linear-gradient(90deg,#231626fa,#231626ed 25%,transparent 76%)}h1,h2,h3{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(40px,5vw,66px);letter-spacing:.08em;line-height:1.15;margin:6px 0 12px}h2{font-size:24px;margin:0}h3{font-size:19px;margin:0}header p{margin:0}.label,.meta{font:14px/1.6 "NaikaiFont",Consolas,"Microsoft YaHei",monospace}.label{letter-spacing:.16em}.meta,small,.hint{color:var(--soft)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:22px;margin-top:22px;align-items:start}.paper,article,.box{border-radius:7px}.paper{background:var(--paper);color:#302931;padding:clamp(18px,3vw,34px);color-scheme:light}.paper small{color:#746770}textarea,input{font:inherit;width:100%;min-width:0;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:8px}textarea{resize:vertical}.paper textarea{display:block;min-height:122px;line-height:2;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#ded4c7 calc(2em - 1px) 2em);margin:16px 0;padding:0;font-family:"Songti SC",SimSun,serif;font-size:18px}.paper input{border-color:#b9aaa9;margin-top:12px}.actions{flex-wrap:wrap;justify-content:flex-start}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 12px}button:hover{background:#ffffff10}.paper button{border-color:#b9aaa9}.primary,.paper .primary{background:var(--wine);color:#fff4f6;border-color:transparent;margin-left:auto}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:2px solid #cf82ae;outline-offset:3px}.box,article{background:var(--panel);border:1px solid var(--line);padding:19px}.box+.box{margin-top:16px}.box p,details p{font-size:14px}.box input{margin:5px 0}.box label{display:block;margin:8px 0}.archive{margin:26px 0 12px}.archive input{width:45%}.day{margin:20px 0 8px;color:#d9c4d0}article{margin:9px 0}article p,.reply p,#memory p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}article img,#preview,#memory img{display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:4px;margin:12px 0}.reply{border-left:2px solid #9d7089;padding-left:12px;margin:14px 0}.small{font-size:14px}.small button{padding:3px 9px}dialog{width:min(540px,94vw);max-height:86vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px}dialog::backdrop{background:#100c15bf}.box a{color:var(--pink)}.box summary{font-weight:600}#status,#notice{font-size:14px;margin:8px 0 0}#status:empty,#notice:empty,[hidden]{display:none!important}.drop{outline:2px dashed #955573}#memory{margin:14px 0}.muted{color:var(--soft)}@media(max-width:720px){.layout{grid-template-columns:1fr}.archive{margin-top:18px}.layout aside{grid-row:2}.actions{gap:8px}.box{padding:16px}nav{padding:14px 0}}
 </style><link rel="stylesheet" href="naikai.css">
@@ -100,7 +100,40 @@ header{display:flex;align-items:stretch}header .barStage{order:3}header #nightFu
 #barMotion{top:auto;bottom:7px;width:28px;height:28px}
 }
 @media(max-width:380px){header #nightFuel{top:8px;font-size:14px;padding:3px 8px}header h1{margin-top:8px}#barLine{padding:5px 7px;font-size:13px}}
-</style></head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="336" height="166" role="img" aria-label="雨夜酒馆，白发狐狸娘酒保轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="和酒保打招呼" title="和酒保打招呼" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><small id="count"></small><button class="primary" id="save" title="Ctrl / ⌘ + Enter">收好</button></div><input id="imageFile" type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div class="filters"><button id="photos" aria-pressed="false">仅看有图</button><button id="order">最新在前</button><a id="jump" href="#rewind">翻一张 ↓</a><span id="total" role="status"></span></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box" id="rewind" tabindex="-1"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">手记只存在这台设备，不会上传。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。新版备份含图片、后续和废纸篓。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
+</style><link rel="manifest" href="afterhours.webmanifest"><link rel="icon" href="nightcup.svg">
+<style>
+#house{margin:12px 0 0}.strip,.doors,.tray,.crew,.choice{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.strip{font-size:14px;color:#e2c9d8;padding:0 2px 10px}.strip span{margin-right:auto}.strip button{font-size:14px;padding:3px 8px;min-height:30px}
+.doors{background:linear-gradient(115deg,#3d283d,#292031);border:1px solid #614257;border-radius:11px;padding:7px;display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.doors button{border:0;padding:7px 2px;font-size:clamp(14px,1.5vw,17px)}
+.doors button:hover,.doors button:focus-visible{background:#643c53;color:#ffefd7}
+#atlas,#voices,#shelfDoor{color:#ffbcd2}
+select{padding:6px 9px;background:var(--panel);color:var(--ink);border:1px solid #765269;border-radius:6px;font:inherit;max-width:100%}
+.paper select{background:#fff7ea;color:#592f42;font-size:15px;border-color:#caadb0}
+#extras{padding-top:8px;margin-bottom:10px;border-top:1px solid #c8ada6;font-size:15px}
+#extras input{margin:6px 0}#extras summary{color:#6a3d53}#extras .tray{margin-top:10px}
+#extras button{padding:4px 8px;min-height:34px}.tray img{width:80px;height:65px;object-fit:cover}.tray audio,audio{width:min(100%,320px);display:block;margin:7px 0}
+dialog{width:min(720px,94vw);padding:clamp(15px,3vw,30px);background:linear-gradient(150deg,#362638,#1f1c2b);border-color:#885670;box-shadow:0 15px 100px #090715aa}
+#dialogBody{overflow-wrap:anywhere;margin-top:16px}#dialogBody>button,#dialogBody>input,#dialogBody>textarea,#dialogBody>select{margin:5px 6px 6px 0}#dialogBody textarea{background:#161420;color:#f5dfed;min-height:110px;padding:12px;border-radius:7px;border:1px solid #74556e;width:100%;font:inherit}
+#dialogBody label{display:block;margin-top:10px}#dialogBody small{display:block;margin:6px 0}#dialogBody p{white-space:pre-wrap}
+#dialogBody h3{margin:16px 0 6px;color:#ffd3ae}#dialogBody a{color:#ffbcd2}
+#board{background:radial-gradient(ellipse at 20% 30%,#523b5f66,transparent 58%),radial-gradient(ellipse at 70% 70%,#2b576656,transparent 48%),#100e20;border-radius:9px;display:block;width:100%;height:320px;touch-action:pan-y}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:12px 0}.heat button{padding:3px 0}.heat [disabled]{opacity:.44}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch}.crew button{padding:5px 3px;font-size:14px;position:relative}
+.crew img,.crew .mask{width:100%;object-fit:cover;object-position:center;aspect-ratio:4/5;display:block;border-radius:4px;margin-bottom:5px}
+.crew .mask{display:grid;place-items:center;font-size:28px;background:radial-gradient(ellipse,#7a496f,#191320);color:#ffd9bd}
+.crew button[aria-pressed=true]{border-color:#f7b693;background:#523148}
+.folio{border-left:2px solid #cd87a6;padding:1px 14px;margin:12px 0;background:#201729}
+.bottles{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:9px}.bottles button{border-bottom:5px solid #784b52;overflow-wrap:anywhere;font-size:15px}.bottles svg{display:block;margin:auto}
+.md blockquote{border-left:3px solid #d28aaf;margin:10px 0;padding-left:12px;color:#d9bdce}.md p{white-space:pre-wrap}.md code{font-family:var(--mono);background:#1d1723;color:#ffd2cc}.md h3{margin-top:14px}
+#dialogBody .error,#warn{color:#ffb698}#warn:empty{display:none}#warn{padding:8px}
+@media(max-width:930px){.doors{grid-template-columns:repeat(4,1fr)}}@media(max-width:500px){.doors button{font-size:14px}.doors{padding:4px}.strip{gap:4px}.strip span{width:100%}.strip button{flex:1}.crew{grid-template-columns:repeat(3,1fr)}.strip{padding-top:3px}}
+</style></head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="336" height="166" role="img" aria-label="雨夜酒馆，白发狐狸娘酒保轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="和酒保打招呼" title="和酒保打招呼" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div id="house"><div class="strip"><span id="openDays"></span><button id="atmos">雨夜</button><button id="music">♫ 声音</button><button id="setup">安装</button></div>
+<div class="doors" aria-label="酒馆房间"><button id="atlas">记忆星图</button><button id="dates">日历</button><button id="annual">年鉴</button><button id="letter">时间胶囊</button><button id="shelfDoor">私人酒柜</button><button id="voices">内心议会</button><button id="vault">密室</button><button id="safe">备份与同步</button></div></div><small id="syncState"></small><div id="warn" role="status"></div><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><details id="extras"><summary>心情、标签与附件</summary><div class="tray">
+<select id="feel" aria-label="心情"><option>平静</option><option>开心</option><option>难熬</option><option>期待</option><option>想念</option></select>
+<select id="weight" aria-label="重要程度"><option value="1">普通</option><option value="2">重要</option><option value="3">珍藏</option></select>
+<button type="button" id="aud">＋ 音频</button><button type="button" id="mdHelp">排版</button></div>
+<input id="tags" placeholder="人物和主题，空格分开" maxlength="160" aria-label="人物和主题"><input id="wish" placeholder="留一个愿望（可选）" maxlength="220" aria-label="愿望"><label><input type="checkbox" id="met" style="width:auto"> 已实现</label><input type="file" accept="audio/*" hidden id="audFile"></details><div class="tray" id="mediaTray"></div><img id="preview" alt="待保存的照片" hidden><div class="actions"><button type="button" id="photo">＋ 贴图</button><button type="button" id="unphoto" hidden>移除图片</button><button type="button" id="heading">加标题</button><button type="button" id="cancel" hidden>取消编辑</button><small id="count"></small><button class="primary" id="save" title="Ctrl / ⌘ + Enter">收好</button></div><input id="imageFile" multiple type="file" accept="image/*" hidden><p id="status" role="status"></p></form><div class="row archive"><h2>往日手记</h2><input id="search" type="search" placeholder="找一句旧话…" aria-label="搜索标题、正文和后续"></div><div class="filters"><button id="photos" aria-pressed="false">仅看有图</button><button id="order">最新在前</button><a id="jump" href="#rewind">翻一张 ↓</a><span id="total" role="status"></span></div><div id="feed"></div><button id="more" hidden>再往前翻</button></section><aside><div class="box" id="rewind" tabindex="-1"><span class="label">REWIND</span><h2>今晚翻到</h2><div id="memory"><p class="muted">从以前的日子里，翻一张纸条。</p></div><button id="draw">翻一张</button></div><div class="box"><span class="label">GITHUB</span><h2>站点主页</h2><p class="hint">默认保存在这台设备。可在「备份与同步」导出。</p><div class="actions"><a href="https://github.com/crownhead/crownhead.github.io" target="_blank" rel="noopener noreferrer">打开仓库</a><a href="https://github.com/crownhead" target="_blank" rel="noopener noreferrer">GitHub 主页</a></div></div><div class="box"><details><summary>旧手记与备份</summary><p>可导入旧站的 JSON。此处只导出手记事件。含燃料的完整备份请用上方「备份与同步」。<a href="legacy.html">打开旧版</a></p><div class="actions"><button id="export">导出</button><button id="import">导入</button><button id="bin">废纸篓</button></div><input type="file" id="backupFile" accept=".json" hidden><p id="notice" role="status"></p></details></div></aside></div></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="dialogBody"></div></dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -119,20 +152,20 @@ async function openDB(){const req=indexedDB.open('crownhead-night-journal-v2',1)
 function transaction(store,work){return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('保存失败'));work(tx.objectStore(store))})}
 const setting=k=>request(db.transaction('settings').objectStore('settings').get(k));
 const setSetting=(k,v)=>transaction('settings',s=>s.put(v,k));
-function checked(e){const kinds=['entry','edit','reply','trash','restore','exclude','include'];return e&&/^[a-zA-Z0-9_-]{1,100}$/.test(e.id)&&typeof e.id==='string'&&typeof e.target==='string'&&e.target.length<=250&&e.target.length>0&&kinds.includes(e.kind)&&Number.isFinite(e.time)&&Number.isFinite(new Date(e.time).getTime())&&typeof e.text==='string'&&typeof e.title==='string'&&typeof e.photo==='string'&&(!e.photo||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(e.photo))}
+function checked(e){const kinds=['entry','edit','reply','trash','restore','exclude','include','letter','retire','sealed'];return e&&(!Object.hasOwn(e,'meta')||metaOK(e.meta))&&/^[a-zA-Z0-9_-]{1,100}$/.test(e.id)&&typeof e.id==='string'&&typeof e.target==='string'&&e.target.length<=250&&e.target.length>0&&kinds.includes(e.kind)&&Number.isFinite(e.time)&&Number.isFinite(new Date(e.time).getTime())&&typeof e.text==='string'&&typeof e.title==='string'&&typeof e.photo==='string'&&(!e.photo||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(e.photo))}
 function event(kind,target,fields={}){return {id:crypto.randomUUID(),kind,target,time:Date.now(),text:'',title:'',photo:'',...fields}}
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('afterhours-journal-refresh'):null;
-async function add(batch){const fresh=batch.filter(e=>!events.has(e.id));if(!fresh.length)return;if(!fresh.every(checked))throw Error('手记格式无法识别');await transaction('events',s=>fresh.forEach(e=>s.put(e)));fresh.forEach(e=>events.set(e.id,e));render();channel?.postMessage(true)}
+async function add(batch){const fresh=batch.filter(e=>!events.has(e.id));if(!fresh.length)return;if(!fresh.every(checked))throw Error('手记格式无法识别');await transaction('events',s=>fresh.forEach(e=>s.put(e)));fresh.forEach(e=>events.set(e.id,e));render();changed();channel?.postMessage(true)}
 async function reload(){const all=await request(db.transaction('events').objectStore('events').getAll());for(const e of all)events.set(e.id,e);render()}
 if(channel)channel.onmessage=()=>{if(ready)reload().catch(showError)};
-function rebuild(){notes=new Map();const ordered=[...events.values()].sort(byTime);for(const e of ordered){if(e.kind==='entry'&&!notes.has(e.target))notes.set(e.target,{...e,replies:[],trash:false,exclude:false})}for(const e of ordered){const n=notes.get(e.target);if(!n)continue;switch(e.kind){case 'edit':Object.assign(n,{text:e.text,title:e.title,photo:e.photo});break;case 'reply':n.replies.push(e);break;case 'trash':case 'restore':n.trash=e.kind==='trash';break;case 'exclude':case 'include':n.exclude=e.kind==='exclude'}}}
+function rebuild(){notes=new Map();const ordered=[...events.values()].sort(byTime);for(const e of ordered){if(e.kind==='entry'&&!notes.has(e.target))notes.set(e.target,{...e,replies:[],trash:false,exclude:false})}for(const e of ordered){const n=notes.get(e.target);if(!n)continue;switch(e.kind){case 'edit':Object.assign(n,{text:e.text,title:e.title,photo:e.photo,meta:e.meta||n.meta});break;case 'reply':n.replies.push(e);break;case 'trash':case 'restore':n.trash=e.kind==='trash';break;case 'exclude':case 'include':n.exclude=e.kind==='exclude'}}}
 function showError(err){$('status').textContent='操作未完成：'+(err.message||err)}
 async function doEvent(e){try{await add([e]);return true}catch(err){showError(err);return false}}
 function modal(title){$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();if(!$('modal').open)$('modal').showModal();return $('dialogBody')}
 $('modal').addEventListener('close',()=>{if(!$('modal').open)$('dialogBody').replaceChildren()});
 $('close').onclick=()=>$('modal').close();
 function appendReply(n){const panel=modal('后来呢？');panel.append(element('p',(n.title||n.text||'一张照片').slice(0,100),'muted'));const input=element('textarea');input.placeholder='现在再看这件事……';input.setAttribute('aria-label','后续');const save=action('记下后续',async()=>{if(!input.value.trim())return;save.disabled=true;if(await doEvent(event('reply',n.target,{text:input.value.trim()})))$('modal').close();save.disabled=false});panel.append(input,save);input.focus()}
-function card(n){const a=element('article');a.append(element('small',hour(n.time)));if(n.title)a.append(element('h3',n.title));if(n.text)a.append(element('p',n.text));if(n.photo)a.append(image(n.photo));for(const r of n.replies){const block=element('div',undefined,'reply');block.append(element('small',stamp(r.time)+' · 后来'),element('p',r.text));a.append(block)}const bar=element('div',undefined,'actions small');const menu=element('details');menu.append(element('summary','整理'));const tools=element('div',undefined,'actions');tools.append(action('编辑',()=>startEdit(n)),action(n.exclude?'允许随机翻到':'别随机翻到',()=>doEvent(event(n.exclude?'include':'exclude',n.target))),action('移入废纸篓',()=>doEvent(event('trash',n.target))));menu.append(tools);bar.append(action('后来呢？',()=>appendReply(n)),menu);a.append(bar);return a}
+function card(n){const a=element('article');a.append(element('small',hour(n.time)));if(n.title)a.append(element('h3',n.title));if(n.meta){a.append(E('small',' · '+n.meta.feel+'  '+'★'.repeat(n.meta.weight)+' '+n.meta.tags));if(n.meta.wish)a.append(E('p',(n.meta.met?'✓ ':'○ ')+n.meta.wish))}if(n.text)a.append(markdown(n.text));if(n.photo)a.append(image(n.photo));if(n.meta){for(const pic of n.meta.photos)a.append(image(pic));if(n.meta.sound)a.append(player(n.meta.sound))}for(const r of n.replies){const block=element('div',undefined,'reply');block.append(element('small',stamp(r.time)+' · 后来'),element('p',r.text));a.append(block)}const bar=element('div',undefined,'actions small');const menu=element('details');menu.append(element('summary','整理'));const tools=element('div',undefined,'actions');tools.append(action('编辑',()=>startEdit(n)),action(n.exclude?'允许随机翻到':'别随机翻到',()=>doEvent(event(n.exclude?'include':'exclude',n.target))),action('移入废纸篓',()=>doEvent(event('trash',n.target))));menu.append(tools);bar.append(B('议会',()=>council(n)),action('后来呢？',()=>appendReply(n)),menu);a.append(bar);return a}
 let onlyPhotos=false, oldestFirst=false;
 $('photos').onclick=()=>{
   onlyPhotos=!onlyPhotos;
@@ -155,32 +188,311 @@ $('composer').addEventListener('keydown',e=>{
     if(ready&&!busy)$('composer').requestSubmit();
   }
 });
-function render(){rebuild();const q=$('search').value.trim().toLowerCase();const items=[...notes.values()].filter(n=>!n.trash&&(!onlyPhotos||n.photo)&&[n.text,n.title,...n.replies.map(r=>r.text)].some(s=>s.toLowerCase().includes(q))).sort((a,b)=>oldestFirst?byTime(a,b):byTime(b,a));
+function render(){rebuild();houseInfo();const q=$('search').value.trim().toLowerCase();const items=[...notes.values()].filter(n=>!n.trash&&(!onlyPhotos||n.photo)&&[n.text,n.title,n.meta?.tags||'',n.meta?.wish||'',...n.replies.map(r=>r.text)].some(s=>s.toLowerCase().includes(q))).sort((a,b)=>oldestFirst?byTime(a,b):byTime(b,a));
 $('total').textContent=(q||onlyPhotos?'找到 ':'共 ')+items.length+' 篇';
 const f=$('feed');f.replaceChildren();let day='';for(const n of items.slice(0,limit)){const d=stamp(n.time);if(day!==d){day=d;f.append(element('h3',d,'day'))}f.append(card(n))}if(!items.length)f.append(element('p',q?'没有匹配的手记，试试其他关键词。':onlyPhotos?'还没有附照片的手记。':'这里会按日期收好你写下的片刻。','muted'));$('more').hidden=items.length<=limit;if(lastDraw){const n=notes.get(lastDraw);if(!n||n.trash||n.exclude){lastDraw='';$('memory').replaceChildren()}else displayMemory(n)}}
 $('more').onclick=()=>{limit+=24;render()};$('search').oninput=()=>{limit=24;render()};
 function displayMemory(n){const m=$('memory');m.replaceChildren(element('small',stamp(n.time)),element('p',n.title||n.text||'一张照片'));if(n.title&&n.text)m.append(element('p',n.text));if(n.photo)m.append(image(n.photo));m.append(action('读这篇',()=>modal('旧日手记').append(card(n))))}
 $('draw').onclick=()=>{const all=[...notes.values()].filter(n=>!n.trash&&!n.exclude);const old=all.filter(n=>stamp(n.time)!==stamp(Date.now()));let pool=old.length?old:all;if(pool.length>1)pool=pool.filter(n=>n.target!==lastDraw);if(!pool.length){$('memory').textContent='还没有可以翻的手记。';return}const n=pool[Math.floor(Math.random()*pool.length)];lastDraw=n.target;displayMemory(n)};
 function preview(){const has=!!picture;$('preview').hidden=!has;$('unphoto').hidden=!has;if(has)$('preview').src=picture;else $('preview').removeAttribute('src')}
-function draft(){return {editing,title:$('title').value,text:$('body').value,photo:picture}}
+function draft(){return {editing,title:$('title').value,text:$('body').value,photo:picture,meta:meta()}}
 function saveDraft(){if(ready)return setSetting('draft',draft()).catch(showError)}
-function loadDraft(d={}){editing=d.editing||null;picture=d.photo||'';$('body').value=d.text||'';$('title').value=d.title||'';$('title').hidden=!d.title;$('heading').hidden=!!d.title;$('composeTitle').textContent=editing?'修改手记':'丢一句';$('cancel').hidden=!editing;updateCount();preview()}
-function startEdit(n){if(busy)return;if((editing||$('title').value||$('body').value||picture)&&!confirm('用这篇手记替换写作区当前的草稿？'))return;if($('modal').open)$('modal').close();loadDraft({editing:n.target,title:n.title,text:n.text,photo:n.photo});saveDraft();$('composer').scrollIntoView();$('body').focus()}
+function loadDraft(d={}){loadMeta(d.meta);editing=d.editing||null;picture=d.photo||'';$('body').value=d.text||'';$('title').value=d.title||'';$('title').hidden=!d.title;$('heading').hidden=!!d.title;$('composeTitle').textContent=editing?'修改手记':'丢一句';$('cancel').hidden=!editing;updateCount();preview()}
+function startEdit(n){if(busy)return;if((editing||$('title').value||$('body').value||picture||sound||$('tags').value||$('wish').value)&&!confirm('用这篇手记替换写作区当前的草稿？'))return;if($('modal').open)$('modal').close();loadDraft({editing:n.target,title:n.title,text:n.text,photo:n.photo,meta:n.meta});saveDraft();$('composer').scrollIntoView();$('body').focus()}
 $('heading').onclick=()=>{$('title').hidden=false;$('heading').hidden=true;$('title').focus()};$('cancel').onclick=()=>{loadDraft();saveDraft()};$('body').oninput=$('title').oninput=saveDraft;
 function lock(v){busy=v;for(const e of $('composer').elements)e.disabled=v}
-$('composer').onsubmit=async e=>{e.preventDefault();if(!ready||busy)return;const d=draft();if(!d.text.trim()&&!d.photo&&!d.title.trim()){$('body').focus();return}lock(true);const target=editing||crypto.randomUUID();if(await doEvent(event(editing?'edit':'entry',target,{title:d.title.trim(),text:d.text.trim(),photo:d.photo}))){loadDraft();await saveDraft();$('status').textContent='已收好 · '+hour(Date.now())}lock(false)};
-$('photo').onclick=()=>$('imageFile').click();$('unphoto').onclick=()=>{picture='';preview();saveDraft()};
-async function attach(file){if(!file||busy||!ready)return;lock(true);const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1600/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);picture=canvas.toDataURL('image/jpeg',0.82);preview();await saveDraft();$('status').textContent='图片已加入草稿，点「收好」保存。'}catch{showError(Error('无法读取这张图片，可试试 JPG 或 PNG。'))}finally{URL.revokeObjectURL(url);lock(false)}}
-$('imageFile').onchange=e=>{attach(e.target.files[0]);e.target.value=''};$('composer').onpaste=e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();attach(f)}};$('composer').ondragover=e=>{e.preventDefault();$('composer').classList.add('drop')};$('composer').ondragleave=()=>$('composer').classList.remove('drop');$('composer').ondrop=e=>{e.preventDefault();$('composer').classList.remove('drop');attach(e.dataTransfer.files[0])};
+$('composer').onsubmit=async e=>{e.preventDefault();if(!ready||busy)return;const d=draft();if(!d.text.trim()&&!d.photo&&!d.title.trim()&&!sound&&!d.meta.wish.trim()){$('body').focus();return}lock(true);const target=editing||crypto.randomUUID();if(await doEvent(event(editing?'edit':'entry',target,{title:d.title.trim(),text:d.text.trim(),photo:d.photo,meta:d.meta}))){loadDraft();await saveDraft();$('status').textContent='已收好 · '+hour(Date.now())}lock(false)};
+$('photo').onclick=()=>$('imageFile').click();$('unphoto').onclick=()=>{picture=extraPhotos.shift()||'';mediaTray();preview();saveDraft()};
+async function attach(file){if(!file||busy||!ready)return;lock(true);const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1600/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',0.82);if(!picture)picture=data;else if(extraPhotos.length<8)extraPhotos.push(data);else throw Error('每篇最多九张照片');preview();mediaTray();await saveDraft();$('status').textContent='图片已加入草稿，点「收好」保存。'}catch{showError(Error('无法读取这张图片，可试试 JPG 或 PNG。'))}finally{URL.revokeObjectURL(url);lock(false)}}
+$('imageFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';for(const file of files)await attach(file)};$('composer').onpaste=e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();attach(f)}};$('composer').ondragover=e=>{e.preventDefault();$('composer').classList.add('drop')};$('composer').ondragleave=()=>$('composer').classList.remove('drop');$('composer').ondrop=e=>{e.preventDefault();$('composer').classList.remove('drop');attach(e.dataTransfer.files[0])};
 $('bin').onclick=()=>{const panel=modal('废纸篓');const trashed=[...notes.values()].filter(n=>n.trash);if(!trashed.length)panel.append(element('p','这里是空的。'));for(const n of trashed){const row=element('div',undefined,'row');row.append(element('p',(n.title||n.text||'照片').slice(0,40)),action('恢复',async()=>{if(await doEvent(event('restore',n.target)))$('bin').click()}));panel.append(row)}};
 async function legacy(list){const batch=[];for(const n of list){if(typeof n?.id!=='string'||!n.id||typeof n.title!=='string'||typeof n.body!=='string'||!Number.isFinite(n.time))throw Error('旧版备份格式有误');const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n.id));const id='legacy-'+[...new Uint8Array(hash)].map(v=>v.toString(16).padStart(2,'0')).join('');batch.push(event('entry',id,{id,title:n.title,text:n.body,time:n.created||n.time}));if(n.group==='trash')batch.push(event('trash',id,{id:id+'-trash',time:n.time}))}return batch}
 $('export').onclick=()=>{const a=element('a');const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,events:[...events.values()]})],{type:'application/json'}));a.href=url;a.download='夜间随笔-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
-$('import').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const data=JSON.parse(await f.text());const batch=data.version===2?data.events:data.version===1?await legacy(data.notes):null;if(!Array.isArray(batch)||!batch.every(checked))throw Error('不支持的备份格式');const before=events.size;await add(batch);$('notice').textContent='已导入 '+(events.size-before)+' 条新记录。'}catch(err){$('notice').textContent=err.message}finally{e.target.value=''}};
+$('import').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const data=JSON.parse(await f.text());if(data.version===3||data.format||Array.isArray(data))throw Error('请从「备份与同步」恢复整站或燃料记录');const batch=data.version===2?data.events:data.version===1?await legacy(data.notes):null;if(!Array.isArray(batch)||!batch.every(checked))throw Error('不支持的备份格式');const before=events.size;await add(batch);$('notice').textContent='已导入 '+(events.size-before)+' 条新记录。'}catch(err){$('notice').textContent=err.message}finally{e.target.value=''}};
 const wait=(p,ms,label)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Error(label)),ms))]);
 async function pullLegacy(){let old=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('afterhours.note.'))old.push(JSON.parse(localStorage.getItem(k)))}const early=JSON.parse(localStorage.getItem('liubai.journal.v1')||'null');if(early?.version===1&&Array.isArray(early.notes))old=old.concat(early.notes)}catch{return}
  if(!Array.isArray(old)||!old.length)return;
  try{await add(await legacy(old))}catch{$('notice').textContent='旧版有一部分手记没能读入，可从旧版导出 JSON 再导入。'}}
-async function boot(){lock(true);try{db=await wait(openDB(),8000,'存储初始化超时，可能被隐私模式或浏览器策略阻止');await reload();loadDraft(await setting('draft')||{});await pullLegacy();ready=true;lock(false)}catch(err){$('status').textContent='当前浏览器无法打开日记存储：'+(err.message||err)+'。请用 Chrome 或 Edge 打开，或关闭无痕/隐私模式后刷新。'}}
+async function boot(){lock(true);try{db=await wait(openDB(),8000,'存储初始化超时，可能被隐私模式或浏览器策略阻止');await reload();loadDraft(await setting('draft')||{});await pullLegacy();ready=true;lock(false);const pref=await setting('ambience');if(pref){climate=pref.climate;barTime=pref.barTime}houseInfo();changed();window.dispatchEvent(new Event('repaintbar'))}catch(err){$('status').textContent='当前浏览器无法打开日记存储：'+(err.message||err)+'。请用 Chrome 或 Edge 打开，或关闭无痕/隐私模式后刷新。'}}
+
+const E=element,B=action,allNotes=()=>[...notes.values()].filter(n=>!n.trash).sort((a,b)=>byTime(b,a));
+const pad=n=>String(n).padStart(2,'0'),dayKey=t=>{const d=new Date(t);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')};
+const todayKey=()=>dayKey(Date.now()),moods={未标记:'#c9c4d7',平静:'#89ced0',开心:'#ffc277',难熬:'#aa9be6',期待:'#f891ab',想念:'#88afff'};
+const str=x=>typeof x==='string',photoOK=x=>str(x)&&/^data:image\/(webp|jpeg|png);base64,[a-z0-9+/=]+$/i.test(x);
+function metaOK(m){return m&&Array.isArray(m.photos)&&m.photos.length<=8&&m.photos.every(photoOK)&&str(m.sound)&&(!m.sound||/^data:audio\/[\w.+-]+;base64,[a-z0-9+/=]+$/i.test(m.sound))&&str(m.tags)&&str(m.wish)&&Object.hasOwn(moods,m.feel)&&[1,2,3].includes(m.weight)&&typeof m.met==='boolean'}
+let extraPhotos=[],sound='';
+function meta(){return {photos:extraPhotos.slice(),sound,tags:$('tags').value,wish:$('wish').value,met:$('met').checked,weight:+$('weight').value,feel:$('feel').value}}
+function loadMeta(m){extraPhotos=m?.photos.slice()||[];sound=m?.sound||'';for(const k of ['tags','wish','weight','feel'])$(k).value=m?.[k]??({weight:1,feel:'平静'}[k]||'');$('met').checked=!!m?.met;mediaTray()}
+function player(src){const a=E('audio');a.controls=true;a.preload='none';a.src=src;return a}
+function mediaTray(){const p=$('mediaTray');p.replaceChildren();extraPhotos.forEach((src,i)=>p.append(image(src),B('移除 '+(i+2),()=>{extraPhotos.splice(i,1);mediaTray();saveDraft()})));if(sound)p.append(player(sound),B('移除音频',()=>{sound='';mediaTray();saveDraft()}))}
+$('aud').onclick=()=>$('audFile').click();
+$('audFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^audio\/[\w.+-]+$/.test(f.type)||f.size>12*1024*1024)return showError('请选择 12 MB 内的音频');const rd=new FileReader();lock(true);rd.onload=()=>{sound=rd.result;mediaTray();saveDraft()};rd.onerror=()=>showError('无法读取音频');rd.onloadend=()=>lock(false);rd.readAsDataURL(f)};
+for(const k of ['feel','weight','tags','wish','met'])$(k).addEventListener('input',saveDraft);
+$('mdHelp').onclick=()=>modal('轻量 Markdown').append(E('p','# 标题\n> 引用\n- 列表项\n**加粗**、*斜体*、\u0060行内代码\u0060\n--- 分隔线请单独占一行。'),markdown($('body').value));
+function markdown(s){const d=E('div',undefined,'md');let ul;for(let line of s.split('\n')){
+ const list=/^[-*] /.test(line);if(!list)ul=null;
+ if(line.trim()==='---'){d.append(E('hr'));continue}
+ const block=E(list?'li':/^#{1,3} /.test(line)?'h3':/^>/.test(line)?'blockquote':'p');
+ for(const x of line.replace(/^(#{1,3} |> ?|[-*] )/,'').split(/(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/)){
+ if(x.startsWith('**')&&x.endsWith('**')&&x.length>4)block.append(E('strong',x.slice(2,-2)));
+ else if(x.length>2&&['*','\x60'].includes(x[0])&&x.at(-1)===x[0])block.append(E(x[0]==='*'?'em':'code',x.slice(1,-1)));else block.append(x)}
+ if(list&&!ul){ul=E('ul');d.append(ul)}(ul||d).append(block)}return d}
+function field(p,label,kind='text',value=''){const l=E('label',label),i=E(kind==='area'?'textarea':'input');if(kind!=='area')i.type=kind;i.value=value;l.append(i);p.append(l);return i}
+function readCard(n,back){const p=modal(stamp(n.time));if(back)p.append(B('← 返回',back));p.append(card(n))}
+function noteTitle(n){return n.title||n.text.slice(0,35)||(n.photo?'照片':'声音')}
+function listNotes(p,ns,back){for(const n of ns)p.append(B(dayKey(n.time).slice(5)+' · '+noteTitle(n),()=>readCard(n,back)))}
+function months(p,year,rerun){const options=E('select');options.setAttribute('aria-label','年份');for(const y of [...new Set([new Date().getFullYear(),year,...allNotes().map(n=>new Date(n.time).getFullYear())])].sort((a,b)=>b-a))options.add(new Option(y+' 年',y));options.value=year;options.onchange=()=>rerun(+options.value);p.append(options)}
+function calendar(date=new Date()){
+ const p=modal('日历 · 一天一格'),y=date.getFullYear(),m=date.getMonth(),ns=allNotes(),grid=E('div',undefined,'heat'),pick=E('div');
+ const again=()=>calendar(date);
+ const show=k=>{pick.replaceChildren(E('h3',k));listNotes(pick,ns.filter(n=>dayKey(n.time)===k),again)};
+ months(p,y,v=>calendar(new Date(v,m,1)));p.append(B('‹',()=>calendar(new Date(y,m-1,1))),E('span',' '+(m+1)+' 月 '),B('›',()=>calendar(new Date(y,m+1,1))),B('今天',()=>calendar()));
+ for(const d of '一二三四五六日')grid.append(E('small',d));
+ for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)grid.append(E('span'));
+ const counts=new Map();for(const n of ns){const k=dayKey(n.time);counts.set(k,(counts.get(k)||0)+1)}
+ for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const k=dayKey(new Date(y,m,i)),v=counts.get(k)||0,b=B(i,()=>show(k));b.disabled=!v;b.title=k+' · '+v+' 篇';b.setAttribute('aria-label',b.title);if(v)b.style.background='rgba(221,100,153,'+Math.min(.25+v*.15,.92)+')';if(k===todayKey())b.style.borderColor='#ffc7a1';grid.append(b)}
+ p.append(grid,E('small','颜色越深，记录越多。点日期读当天手记。'),pick,E('h3','历史上的今天'));const past=ns.filter(n=>dayKey(n.time).slice(4)===todayKey().slice(4)&&dayKey(n.time)<todayKey()&&!n.exclude);if(!past.length)p.append(E('p','往年的今天还没有手记。'));listNotes(p,past,again)
+}
+$('dates').onclick=()=>calendar();
+function yearbook(y=new Date().getFullYear()){
+ const p=modal('人生年鉴'),ns=allNotes().filter(n=>new Date(n.time).getFullYear()===y),tags=new Map(),again=()=>yearbook(y);
+ months(p,y,yearbook);p.append(E('h3',y+' · '+ns.length+' 篇 / '+new Set(ns.map(n=>stamp(n.time))).size+' 天 / '+ns.reduce((a,n)=>a+Array.from(n.text.replace(/\s/g,'')).length,0)+' 字'));
+ for(const n of ns)for(const v of new Set((n.meta?.tags||'').split(/[\s,，、]+/).filter(Boolean)))tags.set(v,(tags.get(v)||0)+1);
+ p.append(E('h3','常出现的人与事'),E('p',[...tags].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>k+' × '+v).join('　')||'写手记时添加人物和主题，就能在这里看到。'));
+ for(const mood of ['开心','难熬']){const a=ns.filter(n=>n.meta?.feel===mood);p.append(E('h3',mood+' · '+a.length));listNotes(p,a,again)}
+ const wishes=ns.filter(n=>n.meta?.wish);p.append(E('h3','愿望 · 已实现 '+wishes.filter(n=>n.meta.met).length+' / '+wishes.length));for(const n of wishes)p.append(B((n.meta.met?'✓ ':'○ ')+n.meta.wish,()=>readCard(n,again)));
+ p.append(E('h3','十二个月的切片'),E('small','每月选取重要程度最高的一篇，同等重要时取最新一篇。'));
+ for(let m=0;m<12;m++){const n=ns.filter(n=>new Date(n.time).getMonth()===m).sort((a,b)=>(b.meta?.weight||1)-(a.meta?.weight||1))[0];if(n)p.append(B((m+1)+' 月 · '+noteTitle(n),()=>readCard(n,again)))}
+ if(!ns.length)p.append(E('p','这一年还没有手记。'))
+}
+$('annual').onclick=()=>yearbook();
+function atlas(y=new Date().getFullYear()){
+ const p=modal('记忆星图'),sky=E('canvas'),ns=allNotes().filter(n=>new Date(n.time).getFullYear()===y),back=()=>atlas(y);
+ months(p,y,atlas);p.append(E('small','从左上到右下，每团星星是一个月。越重要，星星越亮。点星星读手记。'));p.append(sky);sky.id='board';sky.width=1080;sky.height=640;
+ const c=sky.getContext('2d');c.scale(2,2);const pts=[],counts=Array(12).fill(0);
+ for(let j=0;j<380;j++){c.fillStyle='#efd9ff55';c.fillRect(j*113%539,Math.floor(Math.sin(j)*11000+13000)%319,1,1)}
+ for(let i=0;i<12;i++){c.fillStyle='#d2b6d8';c.fillText((i+1)+' 月',i%4*135+12,Math.floor(i/4)*106+17)}
+ for(const n of ns){const m=new Date(n.time).getMonth(),j=counts[m]++,r=43*Math.sqrt(j/(j+14)),x=68+m%4*135+r*1.28*Math.cos(2.4*j),z=56+Math.floor(m/4)*106+r*Math.sin(2.4*j),v=n.meta?.weight||1;
+ c.shadowBlur=6+v*4;c.fillStyle=c.shadowColor=moods[n.meta?.feel||'未标记'];c.beginPath();c.arc(x,z,1.7+v,0,7);c.fill();pts.push({x,z,n})}
+ sky.onclick=e=>{const rect=sky.getBoundingClientRect(),x=e.offsetX*540/rect.width,z=e.offsetY*320/rect.height;let best=15,hit;for(const q of pts){const d=Math.hypot(q.x-x,q.z-z);if(d<best){hit=q;best=d}}if(hit)readCard(hit.n,back)};
+ for(const [k,v] of Object.entries(moods)){const tag=E('span',' ● '+k+' ');tag.style.color=v;p.append(tag)}
+ const d=E('details');d.append(E('summary','按日期浏览 · '+ns.length+' 篇'));listNotes(d,ns,back);p.append(d);if(!ns.length)p.append(E('p','写下第一篇手记，点亮这一年的星空。'))
+}
+$('atlas').onclick=()=>atlas();
+const portraits=["https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/4911b05efd8f3c9868eae4a20f1f3e87e682568c.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/0d1e98c47847a1724f209585a06046aca0716522.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/3ecff279a8d71329086ea0517d8480a0392f1aff.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/a389136f17965b2130293d099cedfbc156d4499b.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/ccd22b2f2f89341d2fec21b99c07ea189e84cc0b.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/b01c630be4e956ba272161702c886205e58e32d9.jpg","https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/28912883/46f1e23925c15aec69bd057c5222407200483c60.jpg"];
+
+const seats=[
+ ['平心定气','Volition','先别给今天打分。你已经做了哪件自己能决定的事？','只挑一件明天愿意试的小事。'],
+ ['内陆帝国','Inland Empire','把这一刻画成一幅梦。窗外是什么颜色？','如果桌上那只杯子能替你说一句话呢？'],
+ ['通情达理','Empathy','如果说这句话的是你在乎的人，你会怎么回？','你希望被听见的，是哪一句？'],
+ ['争强好胜','Authority','你想赢得谁的认可？这件事值得你付出什么？','你想守住哪条界线？'],
+ ['循循善诱','Suggestion','试试把要求换成一句能说出口的请求。','有没有一种说法，让你和对方都能保留余地？'],
+ ['同舟共济','Esprit de Corps','此刻你最想和谁坐一会儿？','想想曾经帮过你的人。你记得哪个细节？'],
+ ['逻辑思维','Logic','能被旁观者证实的事实有哪些？剩下哪些是猜测？','还有哪种解释，同样说得通？']
+];
+function council(n){
+ const p=modal('内心议会'),crew=E('div',undefined,'crew'),answers=E('div'),selected=new Set([0,1,6]);
+ const source=n?.text||$('body').value||'';
+ const topic=field(p,'议题 · 也可以不写','area',source.slice(0,600));p.append(E('small','选择席位，听听不同角度。发言是本地预写的自问句，可以改写。'),crew);
+ const lines=new Map();let round=0;
+ seats.forEach(([name,en],i)=>{
+ const b=B('',()=>{if(selected.has(i))selected.delete(i);else selected.add(i);b.setAttribute('aria-pressed',selected.has(i));speak()});
+ const img=E('img');img.alt=name;img.referrerPolicy='no-referrer';img.onerror=()=>{if(img.src.includes('fastly')){img.src=portraits[i].replace('cdn.fastly','cdn.akamai');return}img.replaceWith(E('span',name[0],'mask'))};img.src=portraits[i];b.title=en;b.append(img,name);b.setAttribute('aria-pressed',selected.has(i));crew.append(b)
+ });
+ function speak(){answers.replaceChildren();for(const i of selected){const row=E('div',undefined,'folio');const input=field(row,seats[i][0],'area',lines.get(i)??seats[i][2+(round+i)%2]);input.oninput=()=>lines.set(i,input.value);answers.append(row)}}
+ p.append(B('换一轮提问',()=>{round++;speak()}),answers);speak();
+ const result=field(p,'散会前，留一句自己的话','area');
+ p.append(B(n?'作为后续收好':'另存一篇手记',async()=>{
+ const text=[!n&&topic.value,...Array.from(answers.querySelectorAll('textarea'),(a,j)=>seats[[...selected][j]][0]+' · '+a.value),result.value].filter(Boolean).join('\n\n');
+ if(!text)return;if(await doEvent(n?event('reply',n.target,{text}):event('entry',crypto.randomUUID(),{title:'内心议会',text})))$('modal').close()
+ }),E('small','技能名与静态肖像来自《极乐迪斯科》 · ZA/UM。联网从 Steam 加载头像，不发送议题。离线时显示席位字标。'))
+}
+$('voices').onclick=()=>council();
+const fk='night.fuel.v1.';
+function fuels(){
+ const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(fk)){const v=JSON.parse(localStorage.getItem(k));a.push({...v,id:k})}}return a
+}
+function bottles(){return fuels().filter(v=>v.brew?.name&&!v.removed).sort((a,b)=>b.brew.date-a.brew.date)}
+function cellar(){
+ const p=modal('私人酒柜'),s=E('div',undefined,'bottles'),a=bottles(),link=E('a','去燃料罐酿酒 ↗');link.href='./fuel.html#history';
+ p.append(E('small','从「杯中往事」挑一件事，写下后来的结果，给这瓶酒起名。'),link,s);
+ a.forEach((v,i)=>{
+ const b=B('',()=>{const d=modal(v.brew.name);d.append(B('← 酒柜',cellar),E('small',stamp(v.brew.date)+' · '+v.mood));for(const [k,x] of [['起因',v.note],['我在意的',v.why],['下一步',v.step],['我做了什么',v.brew.act],['后来',v.brew.end]])if(x)d.append(E('h3',k),E('p',x))});
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 36 48');icon.setAttribute('width','62');
+ const h=v.time%6,w=8+v.time%5;
+ for(const [x,y,width,height,fill] of [[14,3,8,5,'#dab37a'],[15,8,6,14,v.color],[12,16+h,12,6,v.color],[18-w,20+h,w*2,23-h,v.color],[19-w,22+h,2,17-h,'#fffded99'],[20-w,26+h,w*2-4,9,'#ffe3bd'],[15,29+h,6,3,'#63334a']]){
+ const rect=document.createElementNS(icon.namespaceURI,'rect');for(const [k,val] of Object.entries({x,y,width,height,fill}))rect.setAttribute(k,val);icon.append(rect)}
+ b.append(icon,E('small','№ '+String(a.length-i).padStart(3,'0')),v.brew.name);s.append(b)
+ })
+}
+$('shelfDoor').onclick=cellar;
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(arr){let s='';for(let i=0;i<arr.length;i+=8192)s+=String.fromCharCode(...arr.subarray(i,i+8192));return btoa(s)}
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+async function derive(pass,salt){
+ const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal(data,pass){
+ if(pass.length<8)throw Error('口令至少 8 个字符。建议用足够长的独立口令。');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},await derive(pass,salt),enc.encode(JSON.stringify(data)));
+ return {format:'afterhours-aes1',salt:b64(salt),iv:b64(iv),body:b64(new Uint8Array(buf))}
+}
+async function unseal(raw,pass){
+ try{if(raw.format!=='afterhours-aes1')throw Error();return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(raw.iv)},await derive(pass,bytes(raw.salt)),bytes(raw.body))))}
+ catch{throw Error('口令不匹配或文件已损坏。')}
+}
+function job(p,label,fn){
+ const msg=E('small','','error'),b=B(label,async()=>{b.disabled=true;msg.textContent='处理中…';try{msg.textContent=await fn()||'已完成'}catch(e){msg.textContent=e.message||'未完成'}finally{b.disabled=false}});p.append(b,msg)
+}
+function special(kind){
+ const removed=new Set([...events.values()].filter(e=>e.kind==='retire').map(e=>e.target));
+ return [...events.values()].filter(e=>e.kind===kind&&!removed.has(e.target)).sort((a,b)=>byTime(b,a))
+}
+function postbox(secret){
+ const kind=secret?'sealed':'letter',p=modal(secret?'密室 · 加密手记':'时间胶囊'),again=()=>postbox(secret);
+ p.append(E('small',secret?'仅此处新写的正文加密。时间可见，口令不保存，遗忘后无法恢复。普通日记和燃料仍保留在本机明文存储。':'按设备日期开启。日期锁只控制页面展示，不能防止查阅源数据。'));
+ const date=secret?null:field(p,'开信日','date',dayKey(Date.now()+86400000));if(date)date.min=dayKey(Date.now()+86400000);
+ const text=field(p,secret?'写一篇密记':'给未来的自己','area');text.autocomplete='off';
+ const pass=secret?field(p,'密记口令','password'):null;
+ job(p,secret?'加密收好':'封好这封信',async()=>{
+ if(!text.value.trim())throw Error('还没有写内容。');if(date&&(!date.value||date.value<=todayKey()))throw Error('请选择未来的日期。');
+ await add([event(kind,crypto.randomUUID(),{title:date?.value||'',text:secret?JSON.stringify(await seal(text.value,pass.value)):text.value})]);again()
+ });
+ for(const v of special(kind)){
+ const open=secret||v.title<=todayKey(),row=E('div',undefined,'folio');row.append(E('small',stamp(v.time)+(secret?' · 密记':' 寄出 · '+v.title+' 开启')));
+ if(open)job(row,secret?'用上方口令解锁':'拆信',async()=>{const data=secret?await unseal(JSON.parse(v.text),pass.value):v.text;if(secret)pass.value='';row.replaceChildren(E('p',String(data)),B('收起',again))});
+ else row.append(E('p','尚未到期'));
+ row.append(B('归档隐藏',async()=>{if(confirm('隐藏此条？事件备份仍保留原记录。')){await add([event('retire',v.target)]);again()}}));p.append(row)
+ }
+}
+$('letter').onclick=()=>postbox(false);$('vault').onclick=()=>postbox(true);
+
+function snapshot(){return {version:3,events:[...events.values()],fuel:fuels(),saved:Date.now()}}
+function verifyFuel(v){return v&&str(v.id)&&/^night\.fuel\.v1\.[\w.-]{1,100}$/.test(v.id)&&Number.isFinite(v.time)&&(!v.changed||Number.isFinite(v.changed))&&(v.removed===true||str(v.note)&&str(v.step)&&['难过','嫉妒','不甘','生气','孤单','委屈'].includes(v.mood)&&/^#[0-9a-f]{6}$/i.test(v.color)&&typeof v.done==='boolean'&&(!v.brew||str(v.brew.name)&&str(v.brew.act)&&str(v.brew.end)&&Number.isFinite(v.brew.date)))}
+async function unpack(d,pass){
+ if(d?.format==='afterhours-aes1')d=await unseal(d,pass);
+ if(Array.isArray(d))d={version:3,events:[],fuel:d};
+ if(d?.version===1)d={version:2,events:await legacy(d.notes)};
+ if(d?.version===2)d={...d,version:3,fuel:[]};
+ if(d?.version!==3||!Array.isArray(d.events)||!d.events.every(checked)||!Array.isArray(d.fuel)||!d.fuel.every(verifyFuel))throw Error('文件格式或记录不完整，未导入。');
+ return d
+}
+async function merge(d,manual=false){
+ const chosen=new Map(fuels().map(v=>[v.id,v])),updates=new Map();
+ for(const v of d.fuel){const old=chosen.get(v.id);if(manual&&old?.removed&&!v.removed){const recover={...v,changed:Date.now()};chosen.set(v.id,recover);updates.set(v.id,recover)}else if(!old||(v.changed||v.time)>(old.changed||old.time)){
+ if(manual&&v.removed)continue;chosen.set(v.id,v);updates.set(v.id,v)
+ }}
+ const fresh=[...new Map(d.events.filter(e=>!events.has(e.id)).map(e=>[e.id,e])).values()];
+ if(manual&&!confirm('合并 '+fresh.length+' 条手记事件与 '+updates.size+' 条燃料变更？相同事件跳过，燃料保留较新版本，并恢复已删除的燃料。'))return '已取消';
+ await add(fresh);for(const [id,v] of updates)localStorage.setItem(id,JSON.stringify(v));
+ if(updates.size){changed();window.dispatchEvent(new Event('shelfchange'))}return '已合并 '+fresh.length+' 条事件，'+updates.size+' 条燃料变更。'
+}
+function download(data){const a=E('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='余夜-'+todayKey()+(data.format?'-加密':'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+let alarm,folder=null,syncPass='',working=false,dirty=false;
+function warn(s){$('warn').textContent=s}
+function changed(){
+ if(!ready)return;
+ clearTimeout(alarm);alarm=setTimeout(async()=>{
+ try{
+ const x=snapshot();if(!x.events.length&&!x.fuel.length)return;
+ const fingerprint=[x.events.length,x.events.at(-1)?.id,...x.fuel.map(v=>v.id+'-'+(v.changed||v.time)).sort()].join('|');if(await setting('snapVersion')===fingerprint)return;
+ const ids=await setting('snapDays')||[],k=todayKey(),next=[k,...ids.filter(id=>id!==k)];
+ await transaction('settings',s=>{s.put(fingerprint,'snapVersion');s.put(x,'snap:'+k);s.put(next.slice(0,3),'snapDays');for(const old of next.slice(3))s.delete('snap:'+old)});
+ }catch{warn('本机快照保存失败，请先导出备份并检查设备空间。')}
+ if(folder)autoSync()
+ },1700)
+}
+window.addEventListener('storage',e=>{if(e.key?.startsWith(fk))changed()});
+async function syncFolder(){
+ if(working){dirty=true;return '已有同步正在进行'}
+ if(!folder)return '未连接';working=true;
+ const dir=folder,password=syncPass;
+ try{
+ const id=await setting('syncId')||crypto.randomUUID();await setSetting('syncId',id);
+ const files=[];for await(const [name,handle] of dir.entries())if(/^afterhours-[\da-f-]{36}\.json$/.test(name)&&handle.kind==='file')files.push(handle);
+ const incoming={events:[],fuel:[]};
+ for(const h of files){const raw=JSON.parse(await (await h.getFile()).text());if(raw?.format!=='afterhours-aes1')throw Error('同步文件格式不对。');const data=await unpack(raw,password);incoming.events=incoming.events.concat(data.events);incoming.fuel=incoming.fuel.concat(data.fuel)}
+ if(dir!==folder)return '已断开';
+ await merge(incoming);const raw=await seal(snapshot(),password);if(dir!==folder)return '已断开';
+ const h=await dir.getFileHandle('afterhours-'+id+'.json',{create:true});const out=await h.createWritable();await out.write(JSON.stringify(raw));await out.close();
+ const result='已同步 · '+hour(Date.now());$('syncState').textContent=result;return result
+ }finally{working=false;if(dirty&&folder){dirty=false;setTimeout(autoSync,2000)}}
+}
+async function autoSync(){if(!folder||!ready)return;try{await syncFolder()}catch(e){warn('文件夹同步暂停 · '+e.message);folder=null;syncPass='';$('syncState').textContent='同步已断开'}}
+window.addEventListener('focus',autoSync);
+async function safety(){
+ const p=modal('备份与同步');
+ if(!ready){p.append(E('p','存储尚未就绪。'));return}
+ p.append(E('small','整站备份包含已保存的手记、图片、声音、后续、废纸篓、胶囊、密记与燃料。草稿不外发。明文文件也会包含未到期的信。'));
+ const pw=field(p,'备份口令 · 加密时至少 8 个字符','password');pw.autocomplete='new-password';
+ p.append(E('small','请另存口令。忘记后无法解密。密室另有自己的口令。'));
+ job(p,'导出加密备份',async()=>download(await seal(snapshot(),pw.value)));
+ p.append(B('导出明文 JSON',()=>{if(confirm('文件含私人记录及历史版本，仍要导出明文？'))download(snapshot())}));
+ const file=field(p,'恢复 · 选择备份或燃料 JSON','file');file.accept='.json';
+ job(p,'检查并合并',async()=>{if(!file.files[0])throw Error('请先选择文件。');return merge(await unpack(JSON.parse(await file.files[0].text()),pw.value),true)});
+ p.append(E('h3','本机自动快照'),E('small','保留最近 3 个有变动日期的最后一次快照，与原数据同在浏览器内。清理网站数据会一起删除。快照可找回缺失记录，较新的更改优先。'));
+ for(const k of await setting('snapDays')||[]){const snap=await setting('snap:'+k);if(snap)job(p,k+' · '+snap.events.length+' 条事件，'+snap.fuel.length+' 条燃料',async()=>merge(await unpack(snap),true))}
+ p.append(E('h3','跨设备 · 加密文件夹'),E('small','在两台电脑上选择同一云盘同步的专用文件夹，填写相同备份口令。连接后合并并写入每台设备各自的加密文件，记录变更或窗口重新获得焦点时同步。仅本页打开期间有效。同步也会传递燃料删除记录。请先独立备份。'));
+ if(window.showDirectoryPicker){
+ job(p,'选择并连接',async()=>{if(pw.value.length<8)throw Error('先填好上方口令。');const dir=await showDirectoryPicker({mode:'readwrite'});folder=dir;syncPass=pw.value;try{return await syncFolder()}catch(e){folder=null;syncPass='';throw e}});
+ job(p,'立即同步',syncFolder);p.append(B('断开',()=>{folder=null;syncPass='';$('syncState').textContent='已断开';pw.value=''}))
+ }else p.append(E('p','本浏览器没有文件夹接口。可用加密导出和合并，在手机与电脑间传递记录。'))
+}
+$('safe').onclick=safety;
+const weatherNames=['自动','晴朗','小雨','飘雪','薄雾','雷雨'];
+let climate='自动',barTime='自动',soundscape=null,playing='';
+window.addEventListener('pageshow',e=>{if(e.persisted&&ready){changed();autoSync()}});
+const visitors=[['阿岚','总坐在窗边，喜欢拿杯垫折纸。'],['米娅','带一卷没拍完的胶片，只喝酸的。'],['老葛','刚下夜班，永远把帽子戴得很低。'],['小紫','来等末班车，随身带着一本诗集。'],['乔','赶路的耳机客，偶尔会停下来听一首歌。']];
+function skyNow(){
+ const d=new Date(),h=d.getHours(),m=d.getMonth(),season=['冬','冬','春','春','春','夏','夏','夏','秋','秋','秋','冬'][m];
+ const light=barTime==='自动'?(h<5?'深夜':h<9?'清晨':h<17?'白昼':h<20?'黄昏':'深夜'):barTime;
+ const type=climate==='自动'?['小雨','晴朗','薄雾',season==='冬'?'飘雪':'小雨','晴朗','雷雨'][Math.floor(Date.now()/3600000)%6]:climate;
+ return {season,light,type,h}
+}
+function houseInfo(){
+ const {light,type,season}=skyNow();
+ $('atmos').textContent=season+' · '+light+' / '+type;
+ const days=Math.max(1,Math.round((Date.parse(todayKey())-Date.parse('2026-12-16'))/86400000)+1);
+ $('openDays').textContent='余夜  /  营业第 '+days+' 天';
+ $('letter').textContent='时间胶囊'+(special('letter').some(v=>v.title<=todayKey())?' •':'')
+}
+function barSettings(){
+ const p=modal('窗外 · 酒馆常客');
+ p.append(E('small','时间跟随设备时钟，天气每小时在本地轮换。点击可手动切换。营业日从 2026 年 12 月 16 日算起。'));
+ function pick(label,choices,current,set){
+ const l=E('label',label+'　'),s=E('select');for(const a of choices)s.add(new Option(a,a));s.value=current;
+ s.onchange=()=>{set(s.value);houseInfo();setSetting('ambience',{climate,barTime}).catch(showError);window.dispatchEvent(new Event('repaintbar'))};l.append(s);p.append(l)}
+ pick('光线',['自动','清晨','白昼','黄昏','深夜'],barTime,v=>barTime=v);
+ pick('天气',weatherNames,climate,v=>climate=v);
+ p.append(E('h3','常客的时间表'));
+ visitors.forEach(([name,bio],i)=>p.append(E('p',name+' · '+['全天','全天','20:00 — 05:00','16:00 — 01:00','全天'][i]+'\n'+bio)))
+}
+$('atmos').onclick=barSettings;
+function hush(){if(soundscape){clearInterval(soundscape.timer);soundscape.ctx.close();soundscape=null}playing='';$('music').textContent='♫ 声音'}
+function playScene(mode){
+ hush();const ctx=new AudioContext(),master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination);ctx.resume();
+ function note(hz,delay,volume,duration,type='sine'){
+ const o=ctx.createOscillator(),g=ctx.createGain(),time=ctx.currentTime+delay;o.type=type;o.frequency.value=hz;o.connect(g);g.connect(master);g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(volume,time+.025);g.gain.exponentialRampToValueAtTime(.0001,time+duration);o.start(time);o.stop(time+duration+.05)}
+ if(mode!=='夜曲'){
+ const buf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),samples=buf.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()-.5;
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter();src.buffer=buf;src.loop=true;filter.frequency.value=1700;src.connect(filter);filter.connect(master);src.start()
+ }
+ let ix=0;function beat(){
+ if(mode!=='雨声'){const chords=[[38,53,57,60,64],[43,53,59,62,69],[36,52,55,59,62],[41,52,57,60,67]],ch=chords[ix%4];
+ ch.forEach((n,k)=>note(440*2**((n-69)/12),k*.045,k?.19:.34,3.4));note(440*2**((ch[3]+12-69)/12),1.25,.12,1.1);note(440*2**((ch[2]+12-69)/12),1.67,.09,1.3)}
+ if(mode==='吧台'&&ix%5===2){note(1640,.2,.13,.56);note(2470,.23,.06,.34)}ix++
+ }beat();soundscape={ctx,master,timer:setInterval(beat,3050)};playing=mode;$('music').textContent='♫ '+mode
+}
+$('music').onclick=()=>{const p=modal('唱机 · 夜班');p.append(E('p','本地合成的短曲和环境声。关掉面板后继续播放。'));for(const s of ['夜曲','雨声','吧台'])p.append(B(s,()=>{playScene(s);vol.value=12}));p.append(B('停止',hush));const vol=field(p,'音量','range',soundscape?soundscape.master.gain.value*100:12);vol.max=40;vol.oninput=()=>{if(soundscape)soundscape.master.gain.value=vol.value/100}};
+let installOffer;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installOffer=e});
+$('setup').onclick=async()=>{if(installOffer){await installOffer.prompt();installOffer=null;return}modal('把余夜放到桌面').append(E('p','iPhone / iPad 用 Safari 的分享菜单，选「添加到主屏幕」。安卓和电脑可在浏览器菜单找「安装应用」或「添加到主屏幕」。'),E('small','首次联网打开后再试离线访问。安装前先导出备份，独立应用和浏览器的存储可能不同。'))};
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./night-worker.js').catch(()=>warn('离线缓存未启用。'));
+setInterval(houseInfo,60000);
+
 boot();
 </script><script>
 (()=>{
@@ -271,6 +583,7 @@ function fox(){
  r(-9,68,3,1,'#ef898d')
  },mirror);
  r(-1,70,2,1,'#b46768');
+ if(!shake&&!pour&&p>6.5){const xx=8+Math.round(4*Math.cos(t*5));r(xx,90,8,4,'#a4d5d2');r(xx+1,88,6,3,face)}
  if(shake){
  const x=-12+Math.round(2*Math.sin(t*17)),y=83+Math.round(3*Math.sin(t*17));
  poly(shade,12,86,10,91,x,y+3,x,y-1);
@@ -284,7 +597,7 @@ function fox(){
 function drink(x,y,color,amount=6){
  r(x-5,y-11,10,10,'#acf4ff66');r(x-4,y-amount-1,8,amount,color);r(x-5,y-11,10,1,white);r(x-4,y-9,1,6,white);r(x-4,y-1,8,1,'#dedfff');r(x+2,y-13,4,4,gold)
 }
-function counter(){
+let stock=[];function refreshShelf(){try{stock=bottles().slice(0,5).map(v=>v.color)}catch{}}refreshShelf();window.addEventListener('storage',refreshShelf);window.addEventListener('pageshow',refreshShelf);window.addEventListener('shelfchange',refreshShelf);function counter(){
  r(0,94,336,72,'#1a1026');r(0,94,336,10,'#71354b');r(0,95,336,1,'#c67972');r(0,102,336,2,'#fe9393');
  for(let x=0;x<336;x+=12)r(x,109,11,32,'#432035');
  r(0,111,336,2,'#7c314c');r(0,140,336,2,'#8e4053');r(0,144,336,22,'#302036');
@@ -331,15 +644,33 @@ function visitor(start,seat,phase,i){
  const k=(t+phase)%17;if(k>=14)return;
  let f=Math.min(1,k/3,(14-k)/3);
  const walking=f<1,dir=(seat>start)===(k<11);
- guest(start+(seat-start)*f,153+Math.round(7*(1-f)),i,walking,!dir)
+ guest(start+(seat-start)*f,153+Math.round(7*(1-f)),i,walking,!dir);if(!walking&&i===1&&Math.floor(t/17)%4===1){r(seat+10,81,4,1,white);r(seat+12,82,1,2,white);r(seat+10,84,4,1,white)}
 }
 function draw(){
- c.drawImage(layer,0,0);
- for(const [x,y,n] of rain)r(16+x,14+((y+t*(22+5*n))%63),1,n,'#c7cdff52');
+ c.drawImage(layer,0,0);stock.forEach((color,i)=>{r(158+i*10,18,9,19,'#321c39');bottle(159+i*10,37,15+i%3*2,color)});
+  const {type,season,light,h}=skyNow();
+ const tint={'清晨':'#ffc18770','白昼':'#8ce0ff77','黄昏':'#ff744f60','深夜':'#19173822'}[light];
+ r(15,13,121,72,tint);
+ if(light!=='深夜')glow(63,light==='黄昏'?52:32,32,'#fff5bbbe');
+ if(type==='薄雾')for(let k=0;k<4;k++)r(16,39+k*6+Math.sin(t+k)*3,119,10,'#e7e0ff19');
+ if(type==='雷雨'&&!reduced.matches&&t%29<.35)r(15,13,121,72,'#ffffff40');
+ for(const [x,y,n] of rain){
+ if(type==='小雨'||type==='雷雨')r(16+x,14+((y+t*(22+5*n))%63),1,n,'#c7cdff52');
+ if(type==='飘雪')r(20+x*.92+Math.sin(x+t)*4,14+(y+t*n*2)%68,2,2,'#fff8edb5');
+ if(x<32&&(season==='秋'||season==='春'))r(20+x*3+Math.sin(x+t)*6,15+(y+t*6)%67,3,1,season==='春'?pink:gold)
+ }
+ if(season==='冬')for(let j=0;j<19;j++)r(15+j*7,14+4*Math.sin(j/6),2,2,[gold,pink,mint][j%3]);
+ if(light!=='深夜')r(0,0,336,166,light==='白昼'?'#ffd7ae1f':'#fd8a5912');
+ const storyTime=t+Math.floor(Date.now()/3600000)%5*24;
+ const episode=Math.floor(storyTime/24),moment=storyTime%24;
+ if(episode%4===2&&moment<6)r(0,0,336,166,'#0e0b2466');
  glow(277,22,29,'rgba(255,82,141,'+(.2+.12*Math.sin(t*2))+')');
- at(185,0,fox);counter();
+ at(185,0,fox);counter(); if(episode%4===1&&moment<12)at(69,98,()=>{
+ box(-10,-8,20,8,ink);box(-5,-16,12,11,ink);r(-5,-18,3,4,ink);r(4,-18,3,4,ink);r(-2,-11,2,1,gold);r(4,-11,2,1,gold);r(-12,-8,3,7,ink);r(-15,-10+Math.sin(t*3),5,3,ink)
+ });
+ if(episode%4===3&&moment<7){for(let j=0;j<3;j++)r(150+j*3,88-(t*8+j*3)%12,2,2,'#ffe1b9')}
  visitor(361,264,7,1);visitor(-23,117,4,0);
- visitor(362,318,15,2);visitor(-20,52,12,3);
+ if(h>=20||h<5)visitor(362,318,15,2);if(h>=16||h<1)visitor(-20,52,12,3);
  const k=(t+1)%14;if(k<6.8)guest(364-58*k,165,4,true,true);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -360,7 +691,7 @@ document.getElementById('foxHello').onclick=()=>{
  ack=true;draw();clearTimeout(timer);timer=setTimeout(()=>{bubble.textContent='';ack=false;draw()},2200)
 };
 toggle.onclick=()=>{paused=!paused;sync()};
-document.addEventListener('visibilitychange',sync);
+window.addEventListener('repaintbar',sync);document.addEventListener('visibilitychange',sync);
 reduced.addEventListener?.('change',e=>{paused=e.matches;sync()});
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
 sync()
