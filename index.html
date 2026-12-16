@@ -128,7 +128,51 @@ dialog{width:min(720px,94vw);padding:clamp(15px,3vw,30px);background:linear-grad
 .md blockquote{border-left:3px solid #d28aaf;margin:10px 0;padding-left:12px;color:#d9bdce}.md p{white-space:pre-wrap}.md code{font-family:var(--mono);background:#1d1723;color:#ffd2cc}.md h3{margin-top:14px}
 #dialogBody .error,#warn{color:#ffb698}#warn:empty{display:none}#warn{padding:8px}
 @media(max-width:930px){.doors{grid-template-columns:repeat(4,1fr)}}@media(max-width:500px){.doors button{font-size:14px}.doors{padding:4px}.strip{gap:4px}.strip span{width:100%}.strip button{flex:1}.crew{grid-template-columns:repeat(3,1fr)}.strip{padding-top:3px}}
-</style></head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="336" height="166" role="img" aria-label="雨夜酒馆，白发狐狸娘酒保轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="和酒保打招呼" title="和酒保打招呼" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div id="house"><div class="strip"><span id="openDays"></span><button id="atmos">雨夜</button><button id="music">♫ 声音</button><button id="setup">安装</button></div>
+</style><style>
+#modal:has(.psy){width:min(1030px,96vw);max-height:94dvh;color:#eee5d0;border:1px solid #665e50;border-radius:3px;padding:0 22px 22px;background:radial-gradient(ellipse at 72% 5%,#47393166,transparent 55%),repeating-linear-gradient(114deg,#fff1cd03 0 1px,transparent 1px 6px),#14181a;scrollbar-color:#767060 #16191b}
+#modal:has(.psy)>.row{position:sticky;top:0;background:#16191bf7;padding:12px 0 9px;z-index:4;border-bottom:1px solid #6b6659}
+#modal:has(.psy) h2{letter-spacing:.15em;font-size:25px}
+#modal:has(.psy) h2:after{content:'  /  24 VOICES';font:11px var(--mono);letter-spacing:.18em;color:#b4a185}
+#modal:has(.psy) button{border-radius:2px;min-height:34px}
+.psy{--cream:#f3e1ba;--coal:#171818;--faded:#bcb09d}
+.psy .topline,.psy .invitations{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.psy .topline{margin-bottom:14px}
+.psy .topline span{font:14px var(--mono);letter-spacing:.07em;color:var(--cream)}
+.psy .go,.psy .join,.psy .saveCouncil{background:var(--cream);color:var(--coal);border:none;padding:7px 18px;font-weight:bold}
+.psy button:hover{filter:brightness(1.18)}
+.psy .roster{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(235px,1fr);gap:22px;align-items:start}
+.psy .group{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:9px}
+.psy .gname{grid-column:1/-1;color:var(--tone);font:12px/1.5 var(--mono);letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.psy .gname:before{content:'';width:15px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 6%,85% 95%,0 100%)}
+.psy .gname:after{content:'';height:1px;flex:1;background:currentColor;opacity:.36}
+.psy .seat{background:#0b0d0e;color:#e3dccd;border:1px solid #47423c;min-width:0;font-size:clamp(13px,1.42vw,16px);line-height:1.7;position:relative;padding:0 0 2px;white-space:nowrap}
+.psyPortrait{display:block;position:relative;width:100%;aspect-ratio:150/153;background-color:#212529;filter:brightness(1.18);isolation:isolate}
+.psyPortrait:after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,transparent 10%,var(--tone) 110%);mix-blend-mode:color;opacity:.68}
+.psy .seat[data-in=yes]{border-color:var(--tone);color:var(--tone)}
+.psy .seat[data-in=yes]:after{content:'✓';position:absolute;right:0;top:0;background:var(--tone);color:#13191c;font:700 13px/18px system-ui;width:18px}
+.psy .seat[aria-pressed=true]{outline:2px solid #ffecc8;outline-offset:1px;z-index:1}
+.psy .profile{position:sticky;top:79px;padding:15px 16px 17px;border:1px solid #50473e;background:linear-gradient(155deg,#272726,#181b1e);border-top:3px solid var(--tone)}
+.psy .profile .psyPortrait{max-width:183px;margin:0 auto 10px;clip-path:polygon(0 1%,99% 0,100% 97%,78% 99%,60% 97%,36% 100%,1% 98%)}
+#dialogBody .psy h3{font-size:26px;line-height:1.3;margin:0;color:var(--tone)}
+#dialogBody .psy small{color:var(--faded);line-height:1.5;font-size:14px}
+#dialogBody .psy .profile p{font-size:16px;margin:8px 0 12px}
+.psy .join{width:100%;background:var(--tone)}
+.psy .invitations{justify-content:flex-start;margin:12px 0}
+.psy .chip{border-color:var(--tone);color:var(--tone);font-size:15px;padding:3px 8px}
+.psy .talk,.psy .roster{scroll-margin-top:76px}
+.psy .talk{border-top:1px solid #81725d;margin:18px 0;padding-top:12px}
+.psy .speech{border-left:3px solid var(--tone);padding-left:12px;color:var(--tone)}
+#dialogBody .psy textarea{background:#111517;color:#efe3d2;border:1px solid #514a40;min-height:75px;display:block;margin:6px 0 12px}
+.psy .say{display:flex;align-items:center;justify-content:space-between}
+.psy .say button{font-size:14px;color:var(--cream);padding:2px 9px}
+@media(max-width:760px){
+#modal:has(.psy){padding:0 10px 14px}.psy .roster{display:flex;flex-direction:column;gap:8px}.psy .grid{width:100%}.psy .group{gap:4px;grid-template-columns:repeat(3,1fr)}.psy .group .psyPortrait{aspect-ratio:150/153}.psy .profile{position:static;width:100%;padding:10px;scroll-margin-top:76px}
+.psy .profile .psyPortrait{float:left;width:29%;margin:0 12px 6px 0}
+.psy .join{clear:both;display:block}.psy .seat{font-size:15px}
+.psy .group:not(.active){display:none}.psy .group .gname{display:none}.psy .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 9px}
+.psy .tabs button{padding:5px;color:var(--tone);border-bottom:2px solid var(--tone)}.psy .tabs button[aria-pressed=true]{color:#111;background:var(--tone)}}
+@media(min-width:761px){.psy .tabs{display:none}}
+.psy .topline{scroll-margin-top:76px}</style></head><body><main><nav><span><b aria-hidden="true"></b> CROWNHEAD</span><time id="clock"></time></nav><header><div class="barStage"><canvas id="nightBar" width="336" height="166" role="img" aria-label="雨夜酒馆，白发狐狸娘酒保轻动狐耳，摇壶倒酒，客人陆续走进来坐下。"></canvas><button id="foxHello" aria-label="和酒保打招呼" title="和酒保打招呼" type="button"></button><span id="barLine" role="status"></span><button id="barMotion" type="button" aria-label="暂停酒馆动画">Ⅱ</button></div><span class="label">AFTER HOURS</span><h1>夜间随笔</h1><p>留一盏灯，写给自己。</p><a id="nightFuel" href="./fuel.html"><svg viewBox="0 0 20 22" aria-hidden="true"><path fill="#e797b4" d="M4 11Q9 8 16 11L15 18H5Z"/><path d="M2 4H18L16 20H4Z" stroke="#ffdfeb" fill="none"/><circle fill="#ffc479" cx="15" cy="4" r="4"/></svg>燃料罐　↗</a></header><div id="house"><div class="strip"><span id="openDays"></span><button id="atmos">雨夜</button><button id="music">♫ 声音</button><button id="setup">安装</button></div>
 <div class="doors" aria-label="酒馆房间"><button id="atlas">记忆星图</button><button id="dates">日历</button><button id="annual">年鉴</button><button id="letter">时间胶囊</button><button id="shelfDoor">私人酒柜</button><button id="voices">内心议会</button><button id="vault">密室</button><button id="safe">备份与同步</button></div></div><small id="syncState"></small><div id="warn" role="status"></div><div class="layout"><section><form class="paper" id="composer"><div class="row"><h2 id="composeTitle">丢一句</h2><small id="today"></small></div><input id="title" maxlength="180" placeholder="标题（可留空）" aria-label="标题" hidden><textarea id="body" placeholder="今天想留住哪一刻？" aria-label="手记正文"></textarea><details id="extras"><summary>心情、标签与附件</summary><div class="tray">
 <select id="feel" aria-label="心情"><option>平静</option><option>开心</option><option>难熬</option><option>期待</option><option>想念</option></select>
 <select id="weight" aria-label="重要程度"><option value="1">普通</option><option value="2">重要</option><option value="3">珍藏</option></select>
@@ -281,32 +325,59 @@ function atlas(y=new Date().getFullYear()){
 $('atlas').onclick=()=>atlas();
 
 
-const seats=[
- ['平心定气','Volition','先别给今天打分。你已经做了哪件自己能决定的事？','只挑一件明天愿意试的小事。'],
- ['内陆帝国','Inland Empire','把这一刻画成一幅梦。窗外是什么颜色？','如果桌上那只杯子能替你说一句话呢？'],
- ['通情达理','Empathy','如果说这句话的是你在乎的人，你会怎么回？','你希望被听见的，是哪一句？'],
- ['争强好胜','Authority','你想赢得谁的认可？这件事值得你付出什么？','你想守住哪条界线？'],
- ['循循善诱','Suggestion','试试把要求换成一句能说出口的请求。','有没有一种说法，让你和对方都能保留余地？'],
- ['同舟共济','Esprit de Corps','此刻你最想和谁坐一会儿？','想想曾经帮过你的人。你记得哪个细节？'],
- ['逻辑思维','Logic','能被旁观者证实的事实有哪些？剩下哪些是猜测？','还有哪种解释，同样说得通？']
-];
+const seats=[["逻辑思维","Logic","冷静的拆解者","把亲眼所见与自己的推测分别摆好，再找出推理中缺失的一环。","如果只写摄像机能拍到的事，这段话还剩下什么？","哪一条新证据会让你改变判断？"],["博学多闻","Encyclopedia","爱翻旧档案的学者","从过去的经验和知识里找相似处，也留意这次的不同。","哪一次相似的经历，后来有了意外的结局？","你还缺哪条信息？去哪里能找到它？"],["能说会道","Rhetoric","好辩的提问者","抓住一句话背后的前提，试着从对方的立场论证。","你说的「应该」，是谁定下的规矩？","如果替另一方辩护，最有力的一句话是什么？"],["故弄玄虚","Drama","看穿表演的演员","观察语气和停顿，留心自己为了体面扮演的角色。","今天哪一刻，你说了「没事」却希望有人再问一句？","要是没人看着，你会换掉哪句台词？"],["标新立异","Conceptualization","不肯照旧的创作者","换个角度命名眼前的困境，试着为它想象另一种结尾。","如果给今天画一张唱片封面，你会画什么？","把那个听起来最荒唐的办法缩小十倍，能试试吗？"],["见微知著","Visual Calculus","重建现场的观察者","按先后顺序还原位置、动作和因果，找到转折的一瞬。","把事情拆成三帧，哪一帧开始不对劲？","回到那个房间，你当时漏看了哪个角落？"],["平心定气","Volition","守住方向的声音","当其他人都在催促时，先找回自己仍能做主的那一小部分。","把今天的评分表收起来。还有什么是你自己想做的？","今晚可以先放下哪一件事？"],["内陆帝国","Inland Empire","听见物件低语的梦游者","通过梦、意象和联想接近还说不出口的感受。","假如吧台上的空杯能替你说话，它会说什么？","如果这份预感是一种天气，窗外现在是什么样？"],["通情达理","Empathy","耐心的倾听者","辨认自己和旁人的感受，给不确定的部分留一点余地。","如果朋友把这件事讲给你听，你会先对他说什么？","你最希望对方理解的，是哪一刻的感受？"],["争强好胜","Authority","看重尊严的领队","关注比较、尊重和界线，找出自己到底想争取什么。","你想赢得谁的认可？那个人有资格给你打分吗？","即使这次没有赢，你仍想守住什么？"],["同舟共济","Esprit de Corps","记得同伴的值夜人","把视线移向共同经历这件事的人，想想彼此能怎样照应。","现在最想和谁坐一会儿，哪怕不说话？","哪件事可以开口请人搭把手？"],["循循善诱","Suggestion","懂分寸的斡旋者","留心交流的时机与措辞，把试探换成对方能听懂的请求。","你希望对方做什么？试着只说一句。","什么时候开口，你们两个都会轻松一点？"],["钢筋铁骨","Endurance","耐得住长夜的长跑者","把眼前的任务放到更长的时间里，衡量还能维持多久。","按今天的节奏再过一周，你会是什么状态？","想走得远一点，今晚要给自己留什么？"],["坚忍不拔","Pain Threshold","认得痛感的守门人","分辨可以承受的代价，以及提醒你该停下的信号。","今天最难捱的是哪几分钟？","下一次走到这里，什么信号意味着该休息了？"],["强身健体","Physical Instrument","偏爱动手的行动派","把抽象的压力落到身体和一个可执行的动作上。","现在站起来，哪件五分钟的小事能让局面动一下？","今天哪次亲手尝试让你学到了东西？"],["食髓知味","Electrochemistry","追逐快感的享乐家","辨认冲动许诺的奖励，再看这种满足能留下多久。","那一刻你真正想得到的是兴奋、安慰，还是陪伴？","今天哪种快乐，结束以后依然让你舒服？"],["天人感应","Shivers","听城里风声的旅人","让环境的声音、温度和气味带回那一刻的心境。","如果这座城市看见了今天的你，它会记得哪条街？","写下一个声音，让未来的你立刻回到今晚。"],["疑神疑鬼","Half Light","对危险敏锐的哨兵","听见警报之后，再核对眼前的风险和心里的担忧。","有什么让你突然进入防备？当时实际发生了什么？","如果先不回应，你能给自己争取多少空间？"],["眼明手巧","Hand/Eye Coordination","讲究准头的工匠","把行动拆成能反复练习的小步骤，为手上的动作找反馈。","哪一步只要再练几次，就能明显顺手？","做完后，什么细节能证明你进步了？"],["五感发达","Perception","留意细节的侦察者","从看见、听见和触到的东西入手，暂时放下解释。","你还记得对方当时的原话吗？","今天有什么不起眼的小东西，值得写进这篇手记？"],["反应速度","Reaction Speed","抓住瞬间的接球手","回看下意识的第一反应，找出触发它的那个瞬间。","事情发生后第一秒，你最想做什么？","如果多出三秒钟，你会怎样回应？"],["鬼祟玲珑","Savoir Faire","懂得转身的舞者","寻找阻力更小的路径，也给自己保留体面退场的余地。","换条路走，哪一步其实可以省下？","如果今天就到这里，怎样收尾才算从容？"],["能工巧匠","Interfacing","爱拆东西的修理师","顺着流程寻找卡点，试着只改变一个小环节。","让你反复受挫的那个步骤，能交给工具吗？","明天只改一个变量，你打算先改哪个？"],["从容自若","Composure","沉静的读脸人","观察表情、姿势和呼吸，看见镇定外表下藏着的情绪。","你今天一直绷着的地方在哪里？","如果不用表现得很从容，你想承认什么？"]];
 function council(n){
- for(let i=0;i<3;i++){if($('portrait'+i))continue;const link=E('link');link.id='portrait'+i;link.rel='stylesheet';link.href='./council-'+i+'.css';document.head.append(link)}
- const p=modal('内心议会'),crew=E('div',undefined,'crew'),answers=E('div'),selected=new Set([0,1,6]);
- const source=n?.text||$('body').value||'';
- const topic=field(p,'议题 · 也可以不写','area',source.slice(0,600));p.append(E('small','选择席位，听听不同角度。发言是本地预写的自问句，可以改写。'),crew);
- const lines=new Map();let round=0;
- seats.forEach(([name,en],i)=>{
- const b=B('',()=>{if(selected.has(i))selected.delete(i);else selected.add(i);b.setAttribute('aria-pressed',selected.has(i));speak()});
- const img=E('span',name[0],'mask seat'+i);img.setAttribute('role','img');img.setAttribute('aria-label',name);b.setAttribute('aria-label',name);b.title=en;b.append(img,name);b.setAttribute('aria-pressed',selected.has(i));crew.append(b)
+ if(!$('portraits24')){const link=E('link');link.id='portraits24';link.rel='stylesheet';link.href='./council-24.css';document.head.append(link)}
+ const dlg=$('modal'),p=modal('内心议会'),root=E('div',undefined,'psy'),grid=E('div',undefined,'grid'),profile=E('div',undefined,'profile'),roster=E('div',undefined,'roster'),tabs=E('div',undefined,'tabs'),top=E('div',undefined,'topline'),num=E('span'),invites=E('div',undefined,'invitations'),talk=E('div',undefined,'talk'),lines=E('div');
+ const groups=['智力','精神','体格','身手'],en=['INTELLECT','PSYCHE','PHYSIQUE','MOTORICS'],colors=['#78cef5','#c29cff','#ff8079','#f8cb61'];
+ const selected=new Set([6,7,0]),order=[...selected],drafts=seats.map(s=>s[4]),rounds=seats.map(()=>0),buttons=[],sections=[];
+ let current=7;
+ function tone(el,i){el.style.setProperty('--tone',colors[Math.floor(i/6)]);return el}
+ function pic(i){
+ const img=E('span',undefined,'psyPortrait');img.setAttribute('role','img');img.setAttribute('aria-label',seats[i][0]);img.dataset.index=i;
+ img.style.setProperty('--px',(352+173*(i%6))/1770*100+'%');img.style.setProperty('--py',(80+230*Math.floor(i/6))/927*100+'%');return img}
+ function jump(el){el.scrollIntoView({block:'start',behavior:'instant'})}
+ const go=B('进入议会 ↓',()=>{jump(talk);topic.focus({preventScroll:true})});go.className='go';
+ top.append(num,go);p.append(root);root.append(top,tabs,roster,invites,talk);roster.append(grid,profile);
+ const heading=E('div',undefined,'topline');heading.append(E('span','会议记录'),B('↑ 选择席位',()=>jump(top)));talk.append(heading);
+ const topic=field(talk,'议题 · 可留空','area',n?.text||$('body').value||'');
+ talk.append(E('small','每位成员提供两条本地提问。可以改写成自己的内心独白。'),lines);
+ const result=field(talk,'散会前，留一句自己的话','area');
+ function speak(){
+ lines.replaceChildren();invites.replaceChildren();
+ num.textContent='已入席  '+String(selected.size).padStart(2,'0')+' / 24';
+ for(const i of selected){
+ const a=seats[i],chip=tone(B(a[0]+' ×',()=>toggle(i)),i);chip.className='chip';chip.setAttribute('aria-label','撤下'+a[0]);invites.append(chip);
+ const row=tone(E('div',undefined,'speech'),i),bar=E('div',undefined,'say'),input=E('textarea');input.rows=2;input.value=drafts[i];input.setAttribute('aria-label',a[0]+'发言');input.oninput=()=>drafts[i]=input.value;
+ bar.append(E('span',a[0]),B('换一句',()=>{
+ if(drafts[i]!==a[4+rounds[i]]&&!confirm('用新提问替换这段改写？'))return;
+ rounds[i]=1-rounds[i];input.value=drafts[i]=a[4+rounds[i]]
+ }));row.append(bar,input);lines.append(row)
+ }
+ if(!selected.size)lines.append(E('small','还没有成员入席。可以先写下议题。'))
+ buttons.forEach((b,i)=>{b.dataset.in=selected.has(i)?'yes':'no';b.setAttribute('aria-label',seats[i][0]+(selected.has(i)?'，已入席':''))})
+ }
+ function detail(i){
+ current=i;const a=seats[i],g=Math.floor(i/6);
+ sections.forEach((b,j)=>{b.classList.toggle('active',g===j);tabs.children[j].setAttribute('aria-pressed',String(g===j))});
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ profile.replaceChildren();tone(profile,i);
+ const join=B(selected.has(i)?'撤下此席':'＋ 邀请入席',()=>toggle(i));join.className='join';
+ profile.append(pic(i),E('small',groups[g]+' / '+a[1]),E('h3',a[0]),E('p',a[2]),E('small',a[3]),E('p','「'+a[4+rounds[i]]+'」'),join)
+ }
+ function toggle(i){if(selected.has(i))selected.delete(i);else {if(!order.includes(i))order.push(i);selected.add(i);const active=order.filter(j=>selected.has(j));selected.clear();active.forEach(j=>selected.add(j));}speak();detail(current)}
+ groups.forEach((name,g)=>{
+ const group=tone(E('div',undefined,'group'),g*6);group.append(E('div',name+'   /   '+en[g],'gname'));grid.append(group);sections.push(group);
+ tabs.append(tone(B(name,()=>detail(g*6)),g*6));
+ for(let i=g*6;i<g*6+6;i++){const b=B('',()=>{detail(i);if(innerWidth<=760&&profile.getBoundingClientRect().bottom>dlg.getBoundingClientRect().bottom)jump(profile)});b.className='seat';b.append(pic(i),seats[i][0]);buttons.push(b);group.append(b)}
  });
- function speak(){answers.replaceChildren();for(const i of selected){const row=E('div',undefined,'folio');const input=field(row,seats[i][0],'area',lines.get(i)??seats[i][2+(round+i)%2]);input.oninput=()=>lines.set(i,input.value);answers.append(row)}}
- p.append(B('换一轮提问',()=>{round++;speak()}),answers);speak();
- const result=field(p,'散会前，留一句自己的话','area');
- p.append(B(n?'作为后续收好':'另存一篇手记',async()=>{
- const text=[!n&&topic.value,...Array.from(answers.querySelectorAll('textarea'),(a,j)=>seats[[...selected][j]][0]+' · '+a.value),result.value].filter(Boolean).join('\n\n');
- if(!text)return;if(await doEvent(n?event('reply',n.target,{text}):event('entry',crypto.randomUUID(),{title:'内心议会',text})))$('modal').close()
- }),E('small','技能名与静态肖像来自《极乐迪斯科》 · ZA/UM。头像由本站加载，议题只在本地处理。'))
+ const save=B(n?'作为后续收好':'另存一篇手记',async()=>{
+ const text=[(!n||topic.value!==n.text)&&topic.value,...[...selected].filter(i=>drafts[i].trim()).map(i=>seats[i][0]+' · '+drafts[i]),result.value].filter(Boolean).join('\n\n');
+ if(!text.trim())return;save.disabled=true;
+ if(await doEvent(n?event('reply',n.target,{text}):event('entry',crypto.randomUUID(),{title:'内心议会',text})))dlg.close();save.disabled=false
+ });save.className='saveCouncil';
+ talk.append(save,E('small','技能与肖像 © ZA/UM · 《极乐迪斯科》｜图源 VG 百科、Steam。介绍与提问为本站撰写。'));
+ speak();detail(current);dlg.scrollTop=0
 }
 $('voices').onclick=()=>council();
 const fk='night.fuel.v1.';
