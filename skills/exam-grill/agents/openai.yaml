@@ -1,0 +1,4 @@
+interface:
+  display_name: "期末追问"
+  short_description: "用一道道追问定位知识漏洞，分级提示，换题复测，留下可继续的复习记录"
+  default_prompt: "用 $exam-grill 考我线性代数中的秩和方程组，一次一题，先别给答案。"
