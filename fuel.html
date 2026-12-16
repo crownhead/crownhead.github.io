@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#19151f">
+<title>燃料罐 · 夜间随笔</title><link rel="stylesheet" href="naikai.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8e7e3;background:radial-gradient(ellipse at 32% 20%,#392339,transparent 65%),#18151f;min-height:100vh;font:18px/1.6 NaikaiFont,"Microsoft YaHei",sans-serif;color-scheme:dark}
+main{width:min(100% - 36px,1020px);margin:auto;padding-bottom:60px}nav,footer,.line,summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:24px 0}a,button{color:#ffbad0;cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}button,input,textarea{font:inherit;color:inherit}button{border:1px solid #64465c;border-radius:8px;background:#302235;padding:6px 14px}button:hover{border-color:#ffb6c9;background:#463046}:focus-visible{outline:2px solid #87ebed;outline-offset:3px}
+.mono{font:12px/1.5 Consolas,monospace;letter-spacing:.19em;color:#e8a9c8}
+section{display:grid;grid-template-columns:1.1fr 1fr;border-radius:17px;border:1px solid #67435e;overflow:hidden;background:#28202f;box-shadow:0 24px 55px #1009185c}
+figure{margin:0;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(#15162d 25%,#1a162b 75%);isolation:isolate;overflow:hidden}
+#art{width:100%;display:block;cursor:pointer}figcaption{position:absolute;bottom:4%;text-align:center;width:100%;color:#eed1de;font-size:16px;pointer-events:none}
+#motion{position:absolute;top:14px;right:14px;font-size:14px;padding:3px 10px;background:#1a142999}
+form{padding:clamp(20px,3.5vw,40px)}h1{font-size:40px;font-weight:400;line-height:1.3;letter-spacing:.12em;margin:0}p{margin:4px 0 16px;color:#d1bbce}small,footer{font-size:15px;color:#cbb4c9}input,textarea{width:100%;background:#1d1825;border:1px solid #594155;border-radius:8px;padding:11px 14px;margin:5px 0 12px;display:block}textarea{resize:vertical;min-height:90px}::placeholder{color:#ac94aa}#palette{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 17px}#palette button{font-size:16px;padding:5px 10px}i{display:inline-block;background:var(--tint);width:11px;height:11px;border-radius:50%;box-shadow:0 0 10px var(--tint);margin-right:8px}
+button[aria-pressed=true]{border-color:var(--tint);color:var(--tint);background:#1c1724}
+#pour{background:#ffb8c9;color:#411d36;width:100%;padding:10px;margin-top:5px;border:0;font-size:20px;letter-spacing:.1em}#pour:hover{background:#ffd1db}#message{display:block;color:#ffcfb6;margin-top:10px}#message:empty{display:none}
+details{margin:20px 0;border-block:1px solid #564054}summary{padding:16px 0;cursor:pointer}summary:before{content:"＋";color:#ffacc7}details[open] summary:before{content:"－"}summary small{margin-left:auto}article{padding:16px 0;border-top:1px dashed #574353;overflow-wrap:anywhere}article p{white-space:pre-wrap;margin:8px 0;color:#ffede8}article button,footer button{font-size:15px}article input{margin:6px 0}article small{display:block}footer{gap:12px}
+@media(max-width:760px){section{grid-template-columns:1fr}main{width:min(100% - 24px,540px)}nav{padding:13px 2px}figure{height:clamp(254px,35vh,340px)}#art{width:auto;height:110%;max-width:100%}figcaption{bottom:2%;font-size:14px}h1{font-size:31px}form{padding:18px}body{font-size:17px}.mono{font-size:10px}#motion{right:8px;top:8px}#palette{gap:6px}#palette button{padding:6px 4px}}
+</style></head>
+<body><main>
+<nav><a href="./">← 夜间随笔</a><span class="mono">AFTER HOURS　 /　 01</span></nav>
+<section>
+<figure>
+<svg id="art" viewBox="0 0 480 480" role="img" aria-label="夜色中的玻璃杯，点击轻晃" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15162d"/><stop offset=".56" stop-color="#733958"/><stop offset=".76" stop-color="#ed8072"/><stop offset="1" stop-color="#21162b"/></linearGradient>
+<linearGradient id="pane"><stop stop-color="#ffcae8" stop-opacity=".58"/><stop offset=".08" stop-color="#dea0cf" stop-opacity=".15"/><stop offset=".32" stop-color="#dddfff" stop-opacity=".03"/><stop offset=".74" stop-color="#a9caff" stop-opacity=".12"/><stop offset=".93" stop-color="#8a8eed" stop-opacity=".12"/><stop offset="1" stop-color="#bbffff" stop-opacity=".6"/></linearGradient>
+<linearGradient id="blend" x2=".25" y2="1"><stop id="top"/><stop id="mid" offset=".53"/><stop id="base" offset="1"/></linearGradient>
+<linearGradient id="ice" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset=".5" stop-color="#d7fcff" stop-opacity=".14"/><stop offset="1" stop-color="#8092ff" stop-opacity=".43"/></linearGradient>
+<radialGradient id="glow"><stop id="light" stop-color="#ff8dac" stop-opacity=".6"/><stop offset="1" stop-color="#ed619d" stop-opacity="0"/></radialGradient>
+<clipPath id="cup"><path d="M127 135 Q240 159 353 135L322 353Q240 387 158 353Z"/></clipPath>
+<g id="cube"><rect x="-36" y="-34" width="72" height="68" rx="11" stroke="#fffafa" stroke-opacity=".65" stroke-width="2" fill="url(#ice)"/><path d="M-34 -18L-23 -30H27L9 -16L-14 -12L-25 23Z" fill="#fff" opacity=".26"/><path d="M27 -18L26 19L11 26" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/></g>
+<path id="star" d="M0-8L1-1L6 0L1 1L0 8L-1 1L-6 0L-1-1Z" fill="#ffe2be"/>
+</defs>
+<rect width="480" height="480" fill="url(#sky)"/>
+<g id="stars"></g><path d="M92 55a25 25 0 1 0 24 37A28 28 0 0 1 92 55" fill="#ffe1af"/>
+<g id="town"></g>
+<path fill="#1a162b" d="M0 342H480V480H0Z"/><path stroke="#a45670" d="M0 342H480M0 354H480M0 408H480"/>
+<ellipse cx="240" cy="387" rx="217" ry="45" fill="url(#glow)"/>
+<ellipse cx="240" cy="386" rx="105" ry="14" fill="#100e258c"/>
+<ellipse cx="240" cy="135" rx="121" ry="16" fill="#faccef12" stroke="#ffdcdf" stroke-width="2"/>
+<path d="M119 135L151 368Q153 394 240 394T329 368L361 135" fill="url(#pane)" stroke="#ffc9e5" stroke-width="2.5"/>
+<g clip-path="url(#cup)">
+<path id="fluid" fill="url(#blend)" opacity=".94"/>
+<g id="drift"></g>
+<path id="surface" stroke="#fff3dd" stroke-opacity=".8" stroke-width="2" fill="none"/>
+<g id="float"><use href="#cube" transform="translate(195 0) rotate(-17)"/><use href="#cube" transform="translate(278 17) rotate(24)"/><use href="#cube" transform="translate(236 75) rotate(12)"/></g>
+<g id="fizz" fill="#fff7de"></g>
+</g>
+<path d="M119 135Q240 167 361 135M155 368Q240 401 325 368" stroke="#ffe5ec" stroke-width="3" fill="none"/>
+<path d="M135 154L146 157L164 313L158 305Z M169 364Q206 376 239 376L204 381L171 372Z" fill="#fff" opacity=".65"/>
+<path d="M349 156L335 258M332 276L325 325" stroke="#a0faff" opacity=".78" stroke-width="4"/>
+<g transform="translate(341 128) rotate(20)"><path d="M-58 0A58 58 0 0 1 58 0Z" fill="#f7834e" stroke="#ffb478" stroke-width="4"/><path d="M-50 -3A50 50 0 0 1 50 -3Z" fill="#ffbb64" stroke="#ffedac" stroke-width="4"/><path d="M-42 -27L0 -3L-19 -48M12 -51L0 -3L40 -32" fill="none" stroke="#fff2bb" stroke-width="3"/></g>
+<use href="#star" x="132" y="147"/><use href="#star" x="321" y="345"/><use href="#star" x="390" y="185"/>
+<path id="stream" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>
+<button id="motion" type="button">暂停动画</button><figcaption id="caption"></figcaption></figure>
+<form id="mix" autocomplete="off">
+<div class="line"><h1>燃料罐</h1><span class="mono">NIGHTCAP</span></div>
+<p>先放进杯子里，明天再想也行。</p>
+<label for="note">刚刚发生了什么？</label>
+<textarea id="note" rows="3" maxlength="2000" placeholder="哪怕只是一句「我有点难过」。" required></textarea>
+<div id="palette" role="group" aria-label="选一种心情"></div>
+<label for="step">留给自己的下一步 <small>· 可留空</small></label>
+<input id="step" maxlength="200" placeholder="比如，今晚先好好睡一觉">
+<button id="pour">倒进杯里 ↓</button><output id="message" role="status"></output>
+</form></section>
+<details id="history"><summary>杯中往事 <small id="count"></small></summary><div id="list"></div></details>
+<footer><span>仅保存在当前浏览器，未加密。清除网站数据会丢失记录。</span><button id="backup">导出记录 ↓</button></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg',key='night.fuel.v1.';
+const tones={'难过':'#82baff','嫉妒':'#63e5bb','不甘':'#ffbd64','生气':'#ff776e','孤单':'#c8a1ff','委屈':'#ff99c5'};
+let mood='难过',items=[],active=[],paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=881;
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function node(p,tag,attrs){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);$(p).append(el);return el}
+for(let i=0;i<55;i++)node('stars','circle',{cx:rand()*480,cy:rand()*173,r:rand()*1.35,fill:'#ffdedf',opacity:rand()*.7+.2});
+for(let j=0;j<2;j++)for(let x=-10;x<480;){
+ const y=Math.floor(150+j*70+rand()*100),w=25+Math.floor(rand()*45);
+ node('town','rect',{x,y,width:w,height:342-y,fill:j?'#231d36':'#43294b'});
+ for(let a=x+6;a<x+w-6;a+=10)for(let b=y+8;b<339;b+=14)if(rand()>.58)node('town','rect',{x:a,y:b,width:4,height:6,fill:rand()>.5?'#ffaaa5':'#a69bdd',opacity:rand()*.6+.15});
+ x+=w-1
+}
+const bits=Array.from({length:23},()=>node('fizz','circle',{cx:161+rand()*158,r:.8+rand()*2,opacity:.35+rand()*.5}));
+const streaks=Array.from({length:6},()=>node('drift','path',{'stroke-width':25,opacity:.23,fill:'none'}));
+function say(s){$('message').textContent=s}
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function colorButton(name){
+ const b=element('button',name);b.type='button';b.style.setProperty('--tint',tones[name]);b.prepend(element('i',''));
+ b.onclick=()=>{mood=name;for(const el of $('palette').children)el.setAttribute('aria-pressed',el===b)};
+ $('palette').append(b)
+}
+Object.keys(tones).forEach(colorButton);$('palette').firstChild.click();
+let level=356,goal=356,clock=0,previous=0,pourAt=-5000,kick=-5000,raf;
+function tint(arr,scale=1){
+ return 'rgb('+[1,3,5].map(i=>Math.round(Math.min(255,scale*arr.reduce((s,c)=>s+parseInt(c.slice(i,i+2),16),0)/arr.length))).join(',')+')'
+}
+function blend(){
+ const colors=active.map(x=>x.color),n=colors.length;
+ goal=n?Math.max(172,301-137*(1-Math.exp(-(n-1)/5))):360;
+ for(const id of ['fluid','fizz','surface','drift'])$(id).style.visibility=n?'visible':'hidden';
+ const palette=n?colors:['#64456f'];
+ $('top').setAttribute('stop-color',palette[0]);$('mid').setAttribute('stop-color',tint(palette));$('base').setAttribute('stop-color',tint([palette.at(-1),'#502078'],.9));
+ $('light').setAttribute('stop-color',tint(palette));
+ streaks.forEach((el,i)=>el.setAttribute('stroke',palette[i%palette.length]));
+ $('caption').textContent=n?'杯中有 '+n+' 件心事'+(paused?'':'　·　轻点杯子晃一晃'):'空杯　·　今晚，慢慢来';
+ $('count').textContent=items.length+' 条记录';
+ if(paused||!previous)level=goal;
+ draw()
+}
+function draw(){
+ const t=clock/1000,age=(clock-pourAt)/1000,impulse=Math.exp(-Math.max(0,clock-kick)/950)*Math.cos(t*8)*15;
+ let d='';
+ for(let x=120;x<=360;x+=5){
+ const y=level+Math.sin((x-120)/240*Math.PI)*6+Math.sin(x*.032+t*2.3)*3+impulse*Math.sin((x-240)*.013);
+ d+=(d?'L':'M')+x+' '+y.toFixed(2)
+ }
+ $('fluid').setAttribute('d',d+'V394H120Z');$('surface').setAttribute('d',d);
+ $('float').setAttribute('transform','translate(0 '+Math.min(301,level+18+Math.sin(t*2)*3)+') rotate('+impulse*.38+' 240 10)');
+ bits.forEach((e,i)=>e.setAttribute('cy',362-((t*.13+i*.315)%1)*(360-level)));
+ streaks.forEach((e,i)=>{let y=level+20+(350-level)*i/6,dy=(Math.sin(t*1.4+i)*18+impulse);e.setAttribute('d','M120 '+y+'q65 '+dy+' 120 0t120 0')});
+ $('stream').setAttribute('d',age<.85?'M205 '+(age>.48?(age-.48)/.37*level:0)+'V'+Math.min(level+6,age*1000):'');
+}
+function frame(now){
+ let dt=Math.min(48,now-previous);previous=now;clock+=dt;
+ level+=(goal-level)*(1-Math.exp(-dt/320));draw();raf=requestAnimationFrame(frame)
+}
+function motion(){
+ cancelAnimationFrame(raf);$('motion').textContent=paused?'开启动画':'暂停动画';
+ if(paused){level=goal;pourAt=kick=-5000;draw()}else{previous=performance.now();raf=requestAnimationFrame(frame)}
+}
+$('motion').onclick=()=>{paused=!paused;blend();motion()};
+$('art').onclick=()=>{if(!paused)kick=clock};
+function valid(v){return v&&typeof v.note==='string'&&typeof v.step==='string'&&typeof v.mood==='string'&&Object.hasOwn(tones,v.mood)&&/^#[0-9a-f]{6}$/i.test(v.color)&&Number.isFinite(v.time)&&typeof v.done==='boolean'}
+function read(){
+ try{
+ const data=[];
+ for(let i=0;i<localStorage.length;i++){
+ const id=localStorage.key(i);if(!id?.startsWith(key))continue;
+ const v=JSON.parse(localStorage.getItem(id));if(valid(v))data.push({...v,id})
+ }
+ items=data.sort((a,b)=>b.time-a.time);active=items.filter(x=>!x.done);blend();render();return true
+ }catch{say('暂时读不到记录，请检查浏览器的本地存储设置。');return false}
+}
+function save(v,remove=false){
+ try{if(remove)localStorage.removeItem(v.id);else localStorage.setItem(v.id,JSON.stringify(v))}
+ catch{say('保存失败，请检查可用空间和浏览器权限。');return false}
+ return read()
+}
+function render(){
+ const list=$('list');list.replaceChildren();
+ if(!items.length)list.append(element('p','还没有记录。'));
+ for(const v of items){
+ const row=element('article',''),head=element('small',new Date(v.time).toLocaleString('zh-CN')+'　'+v.mood+(v.done?'　· 已放下':''));
+ head.style.setProperty('--tint',v.color);head.prepend(element('i',''));row.append(head,element('p',v.note));
+ if(v.step)row.append(element('p','下一步 · '+v.step));
+ const actions=element('div','');actions.className='line';
+ function action(label,fn){const b=element('button',label);b.onclick=fn;actions.append(b)}
+ action(v.step?'改下一步':'补个下一步',()=>{const step=prompt('想为自己做点什么？',v.step);if(step!==null&&step.length<=200)save({...v,step:step.trim()});else if(step!==null)say('下一步请写在 200 字以内。')});
+ action(v.done?'放回杯里':'放下这件事',()=>{if(save({...v,done:!v.done}))say(v.done?'已放回杯里。':'已从杯中移出，记录仍在。')});
+ action('删除',()=>{if(confirm('永久删除这条记录？删除后无法撤销。')&&save(v,true))say('这条记录已删除。')});
+ row.append(actions);list.append(row)
+ }
+}
+$('mix').onsubmit=e=>{
+ e.preventDefault();const note=$('note').value.trim();if(!note){say('写一个词也可以。');$('note').focus();return}
+ const time=Date.now(),base=tones[mood],factor=.83+Math.random()*.34;
+ const color='#'+[1,3,5].map(i=>Math.min(255,Math.floor(parseInt(base.slice(i,i+2),16)*factor+Math.random()*8)).toString(16).padStart(2,'0')).join('');
+ const v={id:key+time+'.'+Math.random().toString(36).slice(2),time,note,mood,color,step:$('step').value.trim(),done:false};
+ if(!save(v))return;
+ if(!paused){$('stream').setAttribute('stroke',color);kick=pourAt=clock}
+ $('note').value=$('step').value='';say(v.step?'记下了。下一步，等你准备好再做。':'收好了。今晚可以先到这里。')
+};
+$('backup').onclick=()=>{
+ if(!items.length){say('还没有可导出的记录。');return}
+ const a=element('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='night-fuel-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(key))read()});
+window.addEventListener('pageshow',e=>{if(e.persisted)read()});
+read();motion()
+</script></body></html>
